@@ -1,0 +1,102 @@
+/* ============ 제목 다시 짓기 · 섹션 합치기 (docs/mockups/ext-merge C): sections as names with a side bar that lights up instead of
+   tick boxes; in 합치기 the picked run is one unbroken bar (rounded only at its ends), so "only touching sections" shows */
+.na_sp_bar .na_sp_s .na_sp_ck { display: none; }
+.na_sp_bar .na_sp_s { position: relative; padding: 9px 14px 9px 28px; --c-bwt: 0; --c-bst: none; --c-bct: currentcolor; }
+.na_sp_bar .na_sp_s::before { content: ""; position: absolute; left: 14px; top: 4px; bottom: 4px; width: 4px; border-radius: 4px; background: var(--na-line); }
+.na_sp_bar .na_sp_s:has(input:checked)::before { background: var(--na-accent-fg, var(--na-accent)); }
+.na_sp_bar .na_sp_s .na_sp_tt b { font-weight: 500; color: var(--na-dim); }
+.na_sp_bar .na_sp_s:has(input:checked) .na_sp_tt b { font-weight: 600; color: var(--na-ink); }
+.na_sp_bar .na_sp_secs { padding: 6px 0; }
+.na_sp_bar .na_sp_head b { font-weight: 600; }
+.na_mg_pickhead { margin: 2px 4px 0; }
+.na_mg_pickhead b { flex: 1; font-size: 12.5px; font-weight: 600; color: var(--na-dim); }
+.na_mg_list { padding: 6px 0; border: 0; border-radius: 18px; --axr: 18px; background: var(--na-card); box-shadow: 0 1px 2px rgba(70, 52, 40, 0.05), 0 6px 16px rgba(70, 52, 40, 0.07)}
+body.na_darkui .na_mg_list { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 20px rgba(0, 0, 0, 0.35); }
+.na_mg_row { position: relative; padding: 9px 14px 9px 28px; --c-bwt: 0; --c-bst: none; --c-bct: currentcolor; --c-bg: transparent; }
+.na_mg_row > input { position: absolute; opacity: 0; pointer-events: none; }
+.na_mg_row::before { content: ""; position: absolute; left: 14px; top: 4px; bottom: 4px; width: 4px; border-radius: 4px; background: var(--na-line); }
+.na_mg_row.on::before { top: 0; bottom: 0; border-radius: 0; background: var(--na-accent-fg, var(--na-accent)); }
+.na_mg_row.on.first::before { top: 4px; border-radius: 4px 4px 0 0; }
+.na_mg_row.on.last::before { bottom: 4px; border-radius: 0 0 4px 4px; }
+.na_mg_row.on.first.last::before { border-radius: 4px; }
+.na_mg_row .na_rt_txt { gap: 1px; }
+.na_mg_row .na_rt_txt > span { font-size: 14px; --axfs: 14px; font-weight: 500; color: var(--na-dim)}
+.na_mg_row.on .na_rt_txt > span { font-weight: 600; color: var(--na-ink); }
+.na_mg_row .na_rt_txt small { font-size: 11.5px; }
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup:has(.na_popup) .na_popup input.na_mg_q:not(#na_x) { width: 100%; box-sizing: border-box; height: 44px; margin: 0; border: 0; --c-bw: 0; --c-bs: none; --c-bc: currentcolor; --c-bwt: 0; --c-bst: none; --c-bct: currentcolor; border-radius: 999px; --c-r: 999px; background: var(--na-card); --c-bg: var(--na-card); box-shadow: 0 1px 2px rgba(70, 52, 40, 0.06); --c-sh: 0 1px 2px rgba(70, 52, 40, 0.06); color: var(--na-ink); --c-fg: var(--na-ink); font: inherit}
+.na_mg_foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.na_mg_foot .na_mg_info { flex: 1; min-width: 0; font-size: 12px; --axfs: 12px; color: var(--na-dim); --axfg: var(--na-dim)}
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup:has(.na_popup) .na_popup button.na_mg_go:not(#na_x) { flex: none; height: 42px; margin: 0; padding: 0 18px; border: 0; --c-bw: 0; --c-bs: none; --c-bc: currentcolor; --c-bwt: 0; --c-bst: none; --c-bct: currentcolor; border-radius: 999px; --axr: 999px; --c-r: 999px; background: var(--na-accent); --c-bg: var(--na-accent); color: var(--na-onaccent, #fff); --axfg: var(--na-onaccent, #fff); --c-fg: var(--na-onaccent, #fff); font: inherit; --axfs: inherit; --axff: inherit; font-size: 14px; --axfs: 14px; font-weight: 700; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2); --c-sh: inset 0 1px 0 rgba(255, 255, 255, 0.2)}
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup:has(.na_popup) .na_popup button.na_mg_go:disabled:not(#na_x) { opacity: 0.5; cursor: default; }
+/* ticks on the cream accent in dark */
+.na_sp_ck.part::after { background: var(--na-onaccent, #fff); }
+body.na_darkui .na_sp > .checkbox_label input:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%231B1B1F' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+
+/* ============ 압축 마법사 (docs/mockups/ext-wizard B + 가): as tall as its content; the range's first and last message
+   above the numbers (hold one to read it whole in a sheet from the bottom) */
+.na_wz3_msgs { display: flex; flex-direction: column; margin-bottom: 12px; }
+.na_wz3_msgs:empty { display: none; }
+.na_wz3_msg { padding: 10px 12px; border-radius: 14px; --axr: 14px; background: var(--na-card); box-shadow: 0 1px 2px rgba(70, 52, 40, 0.05), 0 4px 12px rgba(70, 52, 40, 0.05); cursor: pointer; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none}
+body.na_darkui .na_wz3_msg { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 6px 16px rgba(0, 0, 0, 0.3); }
+.na_wz3_msg b { display: block; margin-bottom: 2px; font-size: 11.5px; font-weight: 700; color: var(--na-accent-fg, var(--na-accent)); }
+.na_wz3_msg span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12.5px; --axfs: 12.5px; line-height: 1.5; color: var(--na-mute)}
+.na_wz3_msg:active { transform: scale(0.985); }
+.na_wz3_gap { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 3px 0; font-size: 11.5px; --axfs: 11.5px; color: var(--na-dim); --axfg: var(--na-dim)}
+.na_wz3_gap i { width: 0; height: 8px; border-left: 1.5px dashed var(--na-line); }
+.na_wz3_cover { position: absolute; inset: 0; z-index: 50; display: flex; align-items: flex-end; padding: 10px; background: rgba(30, 20, 14, 0.45); border-radius: inherit; --axr: inherit; box-sizing: border-box}
+body.na_darkui .na_wz3_cover { background: rgba(0, 0, 0, 0.55); }
+.na_wz3_sheet { text-align: left; width: 100%; max-height: 80%; display: flex; flex-direction: column; padding: 12px 16px 16px; border-radius: 22px; --axr: 22px; box-sizing: border-box; background: var(--na-card, #F7EEE7); color: var(--na-ink); --axfg: var(--na-ink); box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25)}
+body:not(.na_darkui) .na_wz3_sheet { background: #F7EEE7; color: #463428; --axfg: #463428}
+body.na_darkui .na_wz3_sheet { background: #232328; color: #ECEAE6; --axfg: #ECEAE6}
+.na_wz3_grip { width: 36px; height: 4px; margin: 0 auto 12px; border-radius: 4px; --axr: 4px; background: var(--na-line, #D9C8BC)}
+.na_wz3_shead { display: flex; align-items: baseline; justify-content: space-between; }
+.na_wz3_shead b { font-size: 15px; }
+.na_wz3_shead small { font-size: 11.5px; color: var(--na-dim, #9A8A80); }
+.na_wz3_sbody { flex: 1; min-height: 0; overflow-y: auto; margin-top: 10px; font-size: 13.5px; --axfs: 13.5px; line-height: 1.65; white-space: pre-wrap; word-break: break-word}
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup button.na_wz3_sclose:not(#na_x) { flex: none; height: 42px; margin: 14px 0 0; border: 0; --c-bw: 0; --c-bs: none; --c-bc: currentcolor; --c-bwt: 0; --c-bst: none; --c-bct: currentcolor; border-radius: 999px; --axr: 999px; --c-r: 999px; font: inherit; --axfs: inherit; --axff: inherit; font-size: 13.5px; --axfs: 13.5px; font-weight: 600; cursor: pointer; box-shadow: none; --c-sh: none}
+body:not(.na_darkui) dialog.popup button.na_wz3_sclose:not(#na_x) { background: #EADCD0; --c-bg: #EADCD0; color: #463428; --axfg: #463428; --c-fg: #463428}
+body.na_darkui dialog.popup button.na_wz3_sclose:not(#na_x) { background: #2E2E34; --c-bg: #2E2E34; color: #ECEAE6; --axfg: #ECEAE6; --c-fg: #ECEAE6}
+/* 마법사 2 · 4단계 (docs/mockups/ext-wizard A): what goes over as a small table, what grading looks for as a list; the step's one
+   action is the orange button below, .txt and skipping are links */
+.na_wiz2 .na_wz3_hide { display: none; }
+.na_wz3_pk { padding: 2px 14px; border-color: transparent; box-shadow: 0 1px 2px rgba(70, 52, 40, 0.05), 0 6px 16px rgba(70, 52, 40, 0.07); }
+.na_wz3_pk > div { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 10px 0; font-size: 13.5px; }
+.na_wz3_pk > div + div { border-top: 1px solid var(--na-line2, var(--na-line)); }
+.na_wz3_pk small { font-size: 12px; color: var(--na-dim); text-align: right; }
+.na_wz3_pk b { font-size: 13.5px; }
+.na_wz3_chk { padding: 0; overflow: hidden; border-color: transparent; box-shadow: 0 1px 2px rgba(70, 52, 40, 0.05), 0 6px 16px rgba(70, 52, 40, 0.07); }
+.na_wz3_chk > div { display: flex; align-items: flex-start; gap: 12px; padding: 11px 14px; }
+.na_wz3_chk > div + div { border-top: 1px solid var(--na-line2, var(--na-line)); }
+.na_wz3_chk b { display: block; font-size: 13.5px; font-weight: 600; }
+.na_wz3_chk small { display: block; font-size: 11.5px; color: var(--na-dim); }
+.na_wz3_ic { width: 28px; height: 28px; flex: none; border-radius: 9px; --axr: 9px; display: grid; place-items: center; background: var(--na-card2); color: var(--na-mute); --axfg: var(--na-mute)}
+body.na_darkui :is(.na_wz3_pk, .na_wz3_chk) { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 20px rgba(0, 0, 0, 0.35); }
+.na_wiz2 .na_wz3_txt { align-self: center; font-size: 13px; --axfs: 13px; font-weight: 600; --c-fg: var(--na-mute)}
+.na_wiz2 .na_wz_gradeout { margin-top: 10px; }
+.na_wiz2 .na_wz3_back { display: inline-flex; align-items: center; gap: 2px; align-self: center; font-size: 14px; --axfs: 14px; font-weight: 600; --c-fg: var(--na-ink); opacity: 1}
+.na_wz2_nav.na_wz3_pair .na_wz2_prev { flex: 1; } .na_wz2_nav.na_wz3_pair .na_wz2_next { flex: 1; }
+/* the wizard's plain buttons (이전 · 건너뛰고 추가) as in the mockup: a filled cream pill, no outline */
+body:is(.na_darkui, :not(.na_darkui)) .na_wiz2 .na_wz2_nav .na_v2_btn:not(.primary) { --c-bc: transparent; --c-bct: transparent; --c-sh: 0 1px 2px rgba(70, 52, 40, 0.08); }
+body.na_darkui .na_wiz2 .na_wz2_nav .na_v2_btn:not(.primary) { --c-bg: #2E2E34; --c-sh: none; }
+body:is(.na_darkui, :not(.na_darkui)) .na_wiz2 .na_wz2_pane .na_v2_btn:not(.primary) { --c-bc: transparent; --c-bct: transparent; --c-sh: 0 1px 2px rgba(70, 52, 40, 0.08); }
+body.na_darkui .na_wiz2 .na_wz2_pane .na_v2_btn:not(.primary) { --c-bg: #2E2E34; --c-sh: none; }
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup:has(.na_popup) .na_wiz2 textarea.na_wz_out:is(*, :focus, :focus-visible):not(#na_x) { border-color: transparent; --c-bc: transparent; --c-bct: transparent; outline: none; box-shadow: 0 1px 2px rgba(70, 52, 40, 0.06); --c-sh: 0 1px 2px rgba(70, 52, 40, 0.06); }
+
+/* ============ 원문 뽑기 (docs/mockups/ext-extract B): range card with filled chips and a thin whole-chat bar, the text as it will be
+   copied right under it (fading out), options, then .txt | 전체 복사 — no outlines, one orange button */
+body:is(.na_darkui, :not(.na_darkui)) .na_ex2 .na_v2_chips button { --c-bw: 0; --c-bs: none; --c-bc: currentcolor; --c-bwt: 0; --c-bst: none; --c-bct: currentcolor; padding: 6px 12px; --c-r: 999px; font-weight: 600; --c-sh: none; }
+body:not(.na_darkui) .na_ex2 .na_v2_chips button:not(.on) { background: #E9DCD1; --c-bg: #E9DCD1; color: #6B5A50; --axfg: #6B5A50; --c-fg: #6B5A50}
+body.na_darkui .na_ex2 .na_v2_chips button:not(.on) { background: #2E2E34; --c-bg: #2E2E34; color: #B9B7BD; --axfg: #B9B7BD; --c-fg: #B9B7BD}
+.na_ex2_card .na_cp_bar { height: 6px; gap: 2px; background: transparent; }
+.na_ex2_card .na_cp_bar > span { border-radius: 4px !important; }
+.na_ex2_preview { position: relative; height: 150px; border: 0; box-shadow: 0 1px 2px rgba(70, 52, 40, 0.05), 0 6px 16px rgba(70, 52, 40, 0.07); -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+body:not(.na_darkui) .na_ex2_preview { background: #FBF7F3; }
+body.na_darkui .na_ex2_preview { background: #232328; box-shadow: none; }
+body:is(.na_darkui, :not(.na_darkui)) .na_ex2_btns .na_v2_btn:not(.primary) { --c-bc: transparent; --c-bct: transparent; --c-sh: 0 1px 2px rgba(70, 52, 40, 0.08); }
+body.na_darkui .na_ex2_btns .na_v2_btn:not(.primary) { --c-bg: #2E2E34; --c-sh: none; }
+.na_ex2_btns .na_v2_btn { --c-r: 999px; }
+/* range number fields (원문 뽑기 · 마법사) without an outline, focus shown by a soft lift instead */
+.na_wz2_range label > span, .na_wz2_range label > span:focus-within { border-color: transparent; }
+body:not(.na_darkui) .na_wz2_range label > span { box-shadow: 0 1px 2px rgba(70, 52, 40, 0.06); }
+.na_wz2_range label > span:focus-within { box-shadow: 0 0 0 2px color-mix(in srgb, var(--na-accent) 35%, transparent); }
+

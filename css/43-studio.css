@@ -1,0 +1,203 @@
+/* ============ 압축 작업실: a messenger in 아카이브에 추가's colours. Answers are cream cards with a shadow, my lines soft apricot,
+   the scene tabs separate rounded blocks, the next step a pill floating over the conversation, the ask field and + menu at the bottom.
+   Controls are painted through --c-bg / --c-fg / --c-r / --c-sh (the control shield in 69-components.css applies them over any theme),
+   so nothing here needs !important. Control rules start with .na_st to outrank `.na_st button { font: inherit }`. */
+
+/* ---- colours */
+.na_st {
+    --st-bg: #F0E4DB; --st-bub: #FCF6F1; --st-w: #FFFFFF; --st-ink: #2E241E; --st-dim: #9C8B80; --st-line: #EADBD0; --st-seg: #E9DCD1;
+    --st-acc: #B8541F; --st-acc2: #CF6430; --st-accsoft: #FBE2D3; --st-ok: #2F6B47; --st-oksoft: #E2F1E7; --st-warn: #A86A12; --st-warnline: #F1DDBB; --st-q: #9A4416;
+    --st-soft: #F6E1D3; --st-softink: #A84A17; --st-onacc: #fff; --st-onok: #fff;
+    display: flex; flex-direction: column; height: min(86dvh, 860px); margin: -4px; color: var(--st-ink); --axfg: var(--st-ink); text-align: left; font-size: 14px; --axfs: 14px}
+body.na_darkui .na_st {
+    --st-bg: #17171A; --st-bub: #232328; --st-w: #232328; --st-ink: #ECEAE6; --st-dim: #9A989F; --st-line: #3A3A41; --st-seg: #2E2E34;
+    --st-acc: #E9DFCF; --st-acc2: #F0CF8E; --st-accsoft: #2E2E34; --st-ok: #6CC495; --st-oksoft: #2E2E34; --st-warn: #E3B058; --st-warnline: #5A5040; --st-q: #F0CF8E;
+    --st-soft: #2E2E34; --st-softink: #F0CF8E; --st-onacc: #1B1B1F; --st-onok: #13261B;
+}
+/* the header's × closes it; the popup's own button row would only take room from the conversation */
+dialog.popup:has(.na_st) .popup-controls { display: none; }
+.na_st button { font: inherit; --axfs: inherit; --axff: inherit; --c-fg: inherit}
+
+/* ---- header: icon, title, 추가하기, × */
+.na_st_hd { padding: 4px 4px 10px; border-bottom: 1px solid var(--st-line); }
+.na_st_hrow { display: flex; align-items: center; gap: 10px; }
+.na_st_av { width: 38px; height: 38px; flex: none; border-radius: 12px; --axr: 12px; display: grid; place-items: center; color: var(--st-onacc); --axfg: var(--st-onacc); background: linear-gradient(135deg, var(--st-acc2), var(--st-acc))}
+.na_st_ht { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.na_st_ht b { font-size: 1.1em; }
+.na_st_ht small { font-size: 0.85em; color: var(--st-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.na_st .na_st_add { flex: none; padding: 8px 14px; font-weight: 700; font-size: 0.93em; --axfs: 0.93em; cursor: pointer; outline: none; --c-bg: var(--st-soft); --c-fg: var(--st-softink); --c-r: 999px}
+.na_st .na_st_add:disabled { opacity: 0.45; cursor: default; }
+.na_st .na_st_x { flex: none; width: 34px; height: 34px; margin-right: -4px; display: grid; place-items: center; cursor: pointer; --c-fg: var(--st-dim); --c-r: 50%; }
+
+/* ---- scene tabs: to do = tray colour, answered = deeper tray, locked = green, this one = brown (dark: grey / cream) */
+.na_st_seg { display: flex; gap: 4px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; }
+.na_st_seg::-webkit-scrollbar { display: none; }
+.na_st_seg span { flex: 1 0 30px; text-align: center; font-size: 0.78em; --axfs: 0.78em; font-weight: 700; padding: 5px 0; border-radius: 8px; background: #E9DCD1; color: #9C8B80}
+.na_st_seg span.l { background: #E3EFE6; color: #2F6B47; }
+.na_st_seg span.d { background: #DDCDC1; color: #5C4C42; }
+.na_st_seg span.on { background: #6E5D52; color: #F7EEE7; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14); }
+body.na_darkui .na_st_seg span { background: var(--st-seg); color: var(--st-dim); }
+body.na_darkui .na_st_seg span.l { background: var(--st-oksoft); color: var(--st-ok); }
+body.na_darkui .na_st_seg span.d { background: #3A3A41; color: #ECEAE6; }
+body.na_darkui .na_st_seg span.on { background: var(--st-ink); color: var(--st-bg); box-shadow: none; }
+.na_st_gap { margin-top: 6px; font-size: 0.8em; --axfs: 0.8em; color: var(--st-warn); --axfg: var(--st-warn)}
+
+/* ---- conversation */
+.na_st_logwrap { position: relative; flex: 1; min-height: 0; }
+.na_st_log { height: 100%; overflow-y: auto; padding: 12px 2px 64px; display: flex; flex-direction: column; gap: 6px; }
+.na_st_mark { align-self: center; font-size: 0.78em; --axfs: 0.78em; color: var(--st-dim); --axfg: var(--st-dim); margin: 8px 0 4px; text-align: center}
+.na_st_mark b { color: var(--st-ink); opacity: 0.75; }
+.na_st_bub { align-self: flex-start; max-width: 92%; background: var(--st-bub); border-radius: 20px 20px 20px 7px; --axr: 20px 20px 20px 7px; padding: 12px 14px 10px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; font-size: 0.95em; --axfs: 0.95em; box-shadow: 0 1px 2px rgba(70, 52, 40, 0.05), 0 6px 16px rgba(70, 52, 40, 0.07)}
+body.na_darkui .na_st_bub { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 20px rgba(0, 0, 0, 0.35); }
+.na_st .na_st_bub.na_st_typing { box-shadow: none; }
+.na_st_bub:has(.na_st_card) { white-space: normal; }
+.na_st_bub:has(.na_st_amenu:not([hidden])) { position: relative; z-index: 3; }
+.na_st_bub hr { border: 0; border-top: 1px solid var(--st-line); margin: 10px 0; }
+.na_st_bub.na_st_edit { padding: 10px; }
+.na_st_pre { font-size: 0.82em; --axfs: 0.82em; font-family: ui-monospace, var(--monoFontFamily, monospace); --axff: ui-monospace, var(--monoFontFamily, monospace)}
+.na_st_me { align-self: flex-end; max-width: 80%; margin-top: 6px; padding: 9px 15px; border-radius: 20px 20px 7px 20px; --axr: 20px 20px 7px 20px; background: var(--st-soft); color: var(--st-softink); --axfg: var(--st-softink); white-space: pre-wrap; word-break: break-word; line-height: 1.45}
+.na_st .na_st_tonote { align-self: flex-end; padding: 0 4px; font-size: 0.75em; --axfs: 0.75em; cursor: pointer; margin-bottom: 4px; --c-fg: var(--st-dim)}
+.na_st_typing { display: flex; align-items: center; gap: 4px; white-space: normal; }
+.na_st_typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--st-dim); animation: na_st_dot 1.2s infinite ease-in-out; }
+.na_st_typing i:nth-child(2) { animation-delay: 0.15s; } .na_st_typing i:nth-child(3) { animation-delay: 0.3s; }
+.na_st_typing small { margin-left: 6px; font-size: 0.78em; color: var(--st-dim); }
+@keyframes na_st_dot { 0%, 60%, 100% { opacity: 0.3; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+
+/* ---- a section card inside an answer */
+.na_st_ctop { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
+.na_st_rg { font-size: 0.72em; --axfs: 0.72em; font-weight: 700; color: var(--st-dim); --axfg: var(--st-dim); background: var(--st-w); padding: 2px 8px; border-radius: 999px; --axr: 999px; font-variant-numeric: tabular-nums}
+.na_st_ctop b { font-size: 1.05em; }
+.na_st_where { font-size: 0.8em; --axfs: 0.8em; color: var(--st-dim); --axfg: var(--st-dim); margin-top: 2px}
+.na_st_card ul { margin: 7px 0 0; padding-left: 17px; }
+.na_st_card li { margin: 0 0 5px; }
+.na_st_card li::marker { color: var(--st-dim); }
+.na_st_qt { color: var(--st-q); --axfg: var(--st-q); font-weight: 500}
+.na_st_cite { font-size: 0.75em; --axfs: 0.75em; color: var(--st-dim); --axfg: var(--st-dim)}
+.na_st .na_st_msg { display: inline; padding: 0; text-decoration: underline dotted; text-underline-offset: 2px; cursor: pointer; }
+.na_st_tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 9px; }
+.na_st_tag { font-size: 0.76em; --axfs: 0.76em; font-weight: 500; padding: 3px 9px; border-radius: 999px; --axr: 999px; background: var(--st-w); color: var(--st-warn); --axfg: var(--st-warn); box-shadow: inset 0 0 0 1px var(--st-warnline)}
+.na_st_tag.ok { color: var(--st-ok); --axfg: var(--st-ok); --c-fg: var(--st-ok); box-shadow: inset 0 0 0 1px var(--st-oksoft); --c-sh: inset 0 0 0 1px var(--st-oksoft)}
+.na_st_lks { margin-left: auto; display: flex; flex-wrap: nowrap; gap: 5px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.na_st_lks::-webkit-scrollbar { display: none; }
+/* the answer's small buttons: one line each */
+.na_st .na_st_lks > button { flex: 0 0 auto; width: auto; min-width: 0; min-height: 0; height: auto; margin: 0; padding: 4px 9px; line-height: 1.35; white-space: nowrap; }
+.na_st .na_st_lks > .na_st_ib { display: inline-flex; align-items: center; padding: 4px 7px; }
+.na_st_edta { width: 100%; box-sizing: border-box; --axfs: 0.92em; --c-r: 12px; resize: vertical}
+.na_st_edhint { color: var(--st-dim); --axfg: var(--st-dim); font-size: 0.74em; --axfs: 0.74em}
+.na_st :is(.na_st_pen, .na_st_edcancel, .na_st_edsave, .na_st_copy, .na_st_ko, .na_st_lk, .na_st_fix, .na_st_unfix) { font-size: 0.8em; font-weight: 700; cursor: pointer; --c-bg: var(--st-w); --c-fg: var(--st-dim); --c-r: 999px; }
+.na_st :is(.na_st_ko, .na_st_lk, .na_st_fix, .na_st_unfix) { padding: 4px 10px; }
+.na_st .na_st_edsave { --c-bg: var(--st-acc); --c-fg: var(--st-onacc); }
+.na_st .na_st_lk { display: inline-flex; align-items: center; gap: 5px; }
+.na_st .na_st_lk.on { --c-bg: var(--st-ok); --c-fg: var(--st-onok); }
+.na_st .na_st_ko.on, .na_st .na_st_fix { --c-fg: var(--st-acc); }
+.na_st .na_st_fix:disabled { opacity: 0.6; cursor: default; }
+
+/* ---- the answer's action row (docs/mockups/ext-studio-acts B): one line under a hairline — the check as plain text on the left,
+   한국어 and 확정 on the right, the rest behind ⋯ */
+.na_st3_bar { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--st-line, var(--na-line2)); }
+.na_st3_tags { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.na_st3_tags .na_st_tag { background: transparent; box-shadow: none; padding: 0; font-size: 11.5px; --axfs: 11.5px}
+.na_st3_tags .na_st_tag.ok::before { content: "✓ "; }
+.na_st3_right { flex: none; display: flex; align-items: center; gap: 4px; }
+.na_st .na_st3_right > .na_st_ko { margin: 0; padding: 5px 6px; font-size: 12px; --axfs: 12px; font-weight: 600; white-space: nowrap; --c-bg: transparent}
+.na_st .na_st3_right > .na_st_lk { margin: 0; padding: 5px 11px; font-size: 12px; --axfs: 12px; font-weight: 700; white-space: nowrap; --c-bg: var(--st-soft); --c-fg: var(--st-softink)}
+.na_st .na_st3_right > .na_st_lk.on { --c-bg: var(--st-ok); --c-fg: var(--st-onok); }
+.na_st_more { position: relative; display: inline-flex; }
+.na_st .na_st_dots { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; min-height: 0; margin: 0; padding: 0; cursor: pointer; --c-fg: var(--st-dim); --c-r: 999px; }
+.na_st_amenu { position: absolute; right: -14px; top: calc(100% + 16px); z-index: 6; display: flex; flex-direction: column; min-width: 150px; padding: 4px; border-radius: 14px; --axr: 14px; background: #FBF7F3; box-shadow: 0 8px 24px rgba(70, 52, 40, 0.2)}
+body.na_darkui .na_st_amenu { background: #2E2E34; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
+.na_st_amenu[hidden] { display: none; }
+.na_st .na_st_amenu > button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 0; height: auto; margin: 0; padding: 9px 10px; font: inherit; --axfs: inherit; --axff: inherit; font-size: 13px; --axfs: 13px; font-weight: 500; text-align: left; white-space: nowrap; cursor: pointer; --c-bg: transparent; --c-fg: var(--na-ink, inherit); --c-r: 10px}
+
+/* ---- next scene pill */
+.na_st .na_st_float { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 10px 16px 10px 18px; font-weight: 700; font-size: 0.93em; --axfs: 0.93em; white-space: nowrap; cursor: pointer; --c-bg: var(--st-ink); --c-fg: var(--st-bg); --c-r: 999px; --c-sh: 0 8px 22px rgba(46, 36, 30, 0.28)}
+.na_st_float small { color: inherit; font-weight: 500; opacity: 0.6; }
+.na_st .na_st_float[hidden] { display: none; }
+
+/* ---- bottom: quick chips, then + and the ask field (the field pill is the only box) */
+.na_st_dock { position: relative; padding: 10px 0 2px; border-top: 1px solid var(--st-line); }
+.na_st_quick { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-bottom: 10px; padding: 2px; }
+.na_st_quick::-webkit-scrollbar { display: none; }
+.na_st .na_st_qk { flex: none; padding: 6px 12px; font-size: 0.86em; --axfs: 0.86em; white-space: nowrap; cursor: pointer; --c-bg: var(--st-w); --c-fg: var(--st-ink); --c-r: 999px; --c-sh: 0 1px 3px rgba(46, 36, 30, 0.08), inset 0 0 0 1px var(--st-line)}
+.na_st .na_st_qk:disabled { opacity: 0.45; cursor: default; }
+/* same 2px inset as the chip row, so the + and the field's ends don't touch the window's clip edge */
+.na_st_inrow { display: flex; align-items: flex-end; gap: 8px; padding: 0 2px; }
+.na_st .na_st_plus { position: relative; flex: none; width: 40px; height: 40px; display: grid; place-items: center; cursor: pointer; --c-bg: var(--st-bub); --c-fg: var(--st-ink); --c-r: 50%; }
+.na_st_plus i { position: absolute; top: 1px; right: 1px; width: 10px; height: 10px; border-radius: 50%; background: var(--st-acc2); border: 2px solid var(--st-bg); }
+.na_st_plus i[hidden] { display: none; }
+.na_st_field { flex: 1; min-width: 0; display: flex; align-items: flex-end; gap: 6px; min-height: 40px; padding: 5px 5px 5px 15px; border-radius: 20px; --axr: 20px; background: var(--st-w); box-shadow: inset 0 0 0 1px var(--st-line)}
+.na_st_field:focus-within { box-shadow: inset 0 0 0 1.5px var(--st-acc); }
+.na_st .na_st_field .na_st_q { flex: 1; min-width: 0; height: 30px; max-height: 120px; margin: 0; outline: none; -webkit-appearance: none; appearance: none; font: inherit; --axfs: inherit; --axff: inherit; --axfs: 0.95em; line-height: 1.55; resize: none; overflow-y: auto; scrollbar-width: none; --c-fg: var(--st-ink); --c-bw: 0; --c-bs: none; --c-bc: currentcolor}
+.na_st .na_st_field .na_st_q:not(#na_x):not(#na_y) { --c-r: 0; } /* square inside the pill, over the shared field-corner sweep (it carries an id) */
+.na_st .na_st_field .na_st_q::-webkit-scrollbar { display: none; }
+.na_st .na_st_field .na_st_q::placeholder { color: var(--st-dim); opacity: 1; }
+.na_st .na_st_send { flex: none; width: 30px; height: 30px; display: grid; place-items: center; cursor: pointer; --c-bg: var(--st-acc); --c-fg: var(--st-onacc); --c-r: 50%; }
+.na_st .na_st_send:disabled { opacity: 0.5; cursor: wait; }
+
+/* ---- + menu: phone-menu rows (tall, regular names) */
+.na_st_menu { position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5; width: min(300px, 100%); padding: 4px 0; overflow: hidden; border-radius: 16px; --axr: 16px; background: var(--st-w); box-shadow: 0 12px 32px rgba(46, 36, 30, 0.22), inset 0 0 0 1px var(--st-line); display: flex; flex-direction: column}
+.na_st_menu[hidden] { display: none; }
+.na_st .na_st_mi { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; margin: 0; padding: 12px 14px; text-align: left; cursor: pointer; }
+.na_st .na_st_mi:hover { --c-bg: var(--st-bub); }
+.na_st .na_st_mi[hidden] { display: none; }
+.na_st_mi > span:first-child { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.na_st_mi > :not(:first-child) { flex: none; }
+.na_st_mi b { font-size: 0.93em; }
+.na_st_mi small { margin-top: 2px; font-size: 11.5px; color: var(--st-dim); }
+.na_st_reset b { color: var(--na-bad, #B3261E); }
+.na_st .na_st_psel { width: auto; max-width: 140px; margin: 0; --axfs: 0.85em}
+.na_st_nt { display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.na_st_nt .na_st_ntta { width: 100%; box-sizing: border-box; margin: 0; resize: vertical; }
+.na_ss { gap: 10px; }
+.na_ss_list { display: flex; flex-direction: column; gap: 6px; max-height: 55vh; overflow-y: auto; }
+.na_ss_row { display: flex; align-items: flex-start; gap: 10px; margin: 0; padding: 9px 11px; --c-bw: 1px; --c-bs: solid; --c-bc: var(--na-line); --c-bwt: 1px; --c-bst: solid; --c-bct: var(--na-line); --c-r: 12px; --c-bg: var(--na-card); cursor: pointer; }
+.na_ss_row.on { border-color: var(--na-accent); --c-bc: var(--na-accent); --c-bct: var(--na-accent); background: var(--na-accent-soft); --c-bg: var(--na-accent-soft); }
+.na_ss_row input { margin-top: 3px; flex: none; }
+.na_ss_row span { display: flex; flex-direction: column; gap: 2px; min-width: 0; line-height: 1.35; }
+.na_ss_row b { font-size: 0.9em; }
+.na_ss_row small { font-size: 0.8em; color: var(--na-dim); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.na_ss_row:not(.on) { border-color: transparent; --c-bc: transparent; --c-bct: transparent; }
+body:not(.na_darkui) .na_ss_row { --c-sh: 0 1px 2px rgba(70, 52, 40, 0.06); }
+
+/* ---- 3.69: 회상 · STATE · OOC, 설정 찾기, 말투 지문, 원문 대조 */
+#na_settings .na_cfg_hide { display: none !important; }
+.na_cfg_search { margin: 4px 0 10px; }
+#na_recall_opts { display: flex; flex-direction: column; }
+#na_recall_opts[hidden] { display: none; }
+#na_recall_opts .na_set_row { padding-left: 22px; }
+.na_cfg_val .na_cfg_depth + .na_toggle, .na_cfg_val .na_cfg_depth { margin-right: 6px; }
+.na_vc_sub { display: block; font-size: 0.75em; --axfs: 0.75em; font-weight: 700; color: var(--na-dim); --axfg: var(--na-dim); margin: 8px 0 4px; letter-spacing: 0.02em; --axls: 0.02em}
+.na_vc_core_view { display: flex; flex-direction: column; gap: 4px; }
+.na_vc_core_view .na_vc_sub { margin-top: 0; }
+.na_vc_coreline { padding: 6px 10px; border-radius: 10px; --axr: 10px; background: var(--na-card2); font-size: 0.88em; --axfs: 0.88em; line-height: 1.45}
+.na_vc_samples { display: flex; flex-direction: column; gap: 4px; }
+.na_vc_samples i { font-size: 0.88em; color: var(--na-dim); padding: 0 4px; line-height: 1.45; }
+.na_vc_card textarea.na_vc_core { margin-bottom: 6px; }
+.na_ask2_whole { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+.na_ask2_whole input { margin: 0; }
+.na_diff_head .na_src_check { margin-left: auto; }
+.na_src_checkout { margin: 8px 0; }
+
+.na_src_kept { font-size: 0.8em; --axfs: 0.8em; color: var(--na-accent-fg, var(--na-accent)); --axfg: var(--na-accent-fg, var(--na-accent))}
+
+.na_ap2 .na_ap_tools .na_v2_btn { flex: 1; }
+.na_ap2 .na_ap_outinfo:empty { display: none; }
+
+.na_dr2_unbacked { opacity: 0.55; }
+.na_dr2_ev_ok, .na_dr2_ev_no { margin-left: auto; font-size: 0.75em; --axfs: 0.75em; padding: 1px 8px; border-radius: 999px; --axr: 999px; white-space: nowrap}
+.na_dr2_ev_ok { color: var(--na-ok, #3f9a5a); --axfg: var(--na-ok, #3f9a5a); background: var(--na-ok-soft, color-mix(in srgb, #2e8b57 14%, transparent))}
+.na_dr2_ev_no { color: var(--na-dim); --axfg: var(--na-dim); background: var(--na-card2)}
+
+#na_settings .na_off_row { flex-wrap: wrap; row-gap: 8px; }
+#na_settings .na_off_row > span:first-child { flex: 1 1 100%; }
+.na_off_chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.na_off_chip { --c-bw: 1px; --c-bs: solid; --c-bc: var(--na-line); --c-bwt: 1px; --c-bst: solid; --c-bct: var(--na-line); --c-bg: transparent; --c-fg: var(--na-dim); --c-r: 999px; padding: 4px 12px; font-size: 0.85em; --axfs: 0.85em; cursor: pointer}
+.na_off_chip.on { background: var(--na-accent-soft); --c-bg: var(--na-accent-soft); border-color: transparent; --c-bc: transparent; --c-bct: transparent; color: var(--na-accent-fg, var(--na-accent)); --axfg: var(--na-accent-fg, var(--na-accent)); --c-fg: var(--na-accent-fg, var(--na-accent)); font-weight: 600}
+#na_settings .na_off_row .na_off_chips { display: flex !important; flex-direction: row !important; flex-wrap: wrap; align-items: center; gap: 6px; width: 100%; }
+#na_settings .na_off_row .na_off_chip { width: auto; flex: 0 0 auto; margin: 0; }
+
+.na_qc_more { margin-top: 6px; }
+.na_qc_more > summary { cursor: pointer; font-size: 0.85em; color: var(--na-dim); padding: 4px 0; }
+.na_qc_more[open] > summary { margin-bottom: 6px; }
+#toast-container :is(.na_undo_auto, .na_tr_undo) { margin-left: 6px; padding: 2px 10px; --c-r: 999px; --c-bw: 1px; --c-bs: solid; --c-bc: rgba(255,255,255,0.7); --c-bwt: 1px; --c-bst: solid; --c-bct: rgba(255,255,255,0.7); --c-bg: transparent; --c-fg: inherit; font-weight: 600; cursor: pointer; }
+

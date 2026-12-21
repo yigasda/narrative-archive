@@ -1,0 +1,138 @@
+/* ============ 휴대폰 홈 · 클리어 글래스 (v3.113): the user's two boards as two themes — 컬러 젤 (Gel.dc.html, .cg_gel) and
+   화이트 그레이 (Main.dc.html, .cg_mono) — values as drawn there.
+   Drawn at 390 × 844 and scaled by --k (the screen's width / 390). */
+.na_ph_scr.cg { display: block; background: #eceef1; color: #161b22; --axfg: #161b22; font-family: -apple-system, 'SF Pro Text', 'Noto Sans KR', sans-serif; --axff: -apple-system, 'SF Pro Text', 'Noto Sans KR', sans-serif; letter-spacing: normal; --axls: normal; line-height: normal; font-size: 16px; --axfs: 16px}
+.cg_canvas { position: absolute; left: 0; top: 0; width: 390px; height: 844px; overflow: hidden; transform-origin: 0 0; transform: scale(var(--k, 0.81)); }
+.cg :where(button) { font: inherit; color: inherit; cursor: pointer; padding: 0; border: 0; background: none; text-align: left; margin: 0; width: auto; height: auto; min-height: 0; box-shadow: none; }
+.cg_num { font-family: 'Inter Tight', -apple-system, sans-serif; --axff: 'Inter Tight', -apple-system, sans-serif; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1, "cv11" 1}
+.cg_bg1, .cg_bg2 { position: absolute; left: -345px; width: 1080px; } /* gradients that match a 540px circle under blur(80px); some phone browsers do not draw filter: blur (3.238.11) */
+.cg_bg1 { top: -440px; height: 960px; background: radial-gradient(closest-side, rgba(169, 180, 192, 0.993) 0%, rgba(169, 180, 192, 0.991) 6.25%, rgba(169, 180, 192, 0.981) 12.5%, rgba(169, 180, 192, 0.958) 18.75%, rgba(169, 180, 192, 0.913) 25%, rgba(169, 180, 192, 0.839) 31.25%, rgba(169, 180, 192, 0.729) 37.5%, rgba(169, 180, 192, 0.589) 43.75%, rgba(169, 180, 192, 0.436) 50%, rgba(169, 180, 192, 0.293) 56.25%, rgba(169, 180, 192, 0.175) 62.5%, rgba(169, 180, 192, 0.092) 68.75%, rgba(169, 180, 192, 0.043) 75%, rgba(169, 180, 192, 0.018) 81.25%, rgba(169, 180, 192, 0.007) 87.5%, rgba(169, 180, 192, 0.002) 93.75%, rgba(169, 180, 192, 0.001) 100%); }
+.cg_bg2 { bottom: -480px; height: 920px; background: radial-gradient(closest-side, rgba(154, 161, 174, 0.991) 0%, rgba(154, 161, 174, 0.988) 6.25%, rgba(154, 161, 174, 0.977) 12.5%, rgba(154, 161, 174, 0.952) 18.75%, rgba(154, 161, 174, 0.906) 25%, rgba(154, 161, 174, 0.833) 31.25%, rgba(154, 161, 174, 0.723) 37.5%, rgba(154, 161, 174, 0.585) 43.75%, rgba(154, 161, 174, 0.434) 50%, rgba(154, 161, 174, 0.296) 56.25%, rgba(154, 161, 174, 0.179) 62.5%, rgba(154, 161, 174, 0.097) 68.75%, rgba(154, 161, 174, 0.047) 75%, rgba(154, 161, 174, 0.021) 81.25%, rgba(154, 161, 174, 0.008) 87.5%, rgba(154, 161, 174, 0.003) 93.75%, rgba(154, 161, 174, 0.001) 100%); }
+.cg_gel :is(.cg_bg1, .cg_bg2) { opacity: 0.55; }
+.cg_mono :is(.cg_bg1, .cg_bg2) { opacity: 0.7; }
+.cg_noise { position: absolute; left: 0; top: 0; opacity: 0.06; mix-blend-mode: multiply; pointer-events: none; }
+.cg_col { position: relative; height: 100%; display: flex; flex-direction: column; }
+.cg_sb { height: 54px; flex: none; display: flex; justify-content: space-between; align-items: center; padding: 4px 30px 0 36px; font-size: 16px; --axfs: 16px; font-weight: 600; box-sizing: border-box}
+.cg_sb > .cg_num { letter-spacing: -0.01em; --axls: -0.01em}
+.cg_sbi { display: flex; gap: 6px; align-items: center; }
+.cg_top { padding: 12px 20px 0; display: flex; flex-direction: column; gap: 26px; }
+.cg_widgets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.cg_glass { position: relative; background: rgba(255, 255, 255, 0.32); backdrop-filter: blur(26px) saturate(120%); -webkit-backdrop-filter: blur(26px) saturate(120%); box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.95), inset 0 -1px 1px rgba(80, 90, 110, 0.06), 0 14px 34px rgba(40, 50, 70, 0.1); }
+.cg_glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(160deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.35) 35%, rgba(255, 255, 255, 0.12) 65%, rgba(255, 255, 255, 0.7)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+.cg .cg_wcal, .cg .cg_wnote { height: 168px; box-sizing: border-box; border-radius: 26px; --axr: 26px; padding: 15px 16px; display: flex; flex-direction: column; min-width: 0; background: rgba(255, 255, 255, 0.32)}
+.cg .cg_wnote { gap: 10px; }
+.cg_cap { font-size: 11px; --axfs: 11px; font-weight: 700; letter-spacing: 0.06em; --axls: 0.06em; color: #59616d; --axfg: #59616d}
+.cg_gel .cg_capcal { color: #b0564e; --axfg: #b0564e} .cg_gel .cg_capnote { color: #8a7335; --axfg: #8a7335}
+.cg_mono .cg_capcal { color: #2a313b; --axfg: #2a313b}
+.cg_day { font-size: 54px; --axfs: 54px; font-weight: 200; letter-spacing: -0.05em; --axls: -0.05em; line-height: 1; margin: 2px 0 0 -2px}
+.cg_fill { flex: 1; }
+.cg_evs { display: flex; flex-direction: column; gap: 6px; }
+.cg_ev { display: flex; gap: 7px; align-items: center; min-width: 0; }
+.cg_evbar { flex: none; width: 3px; height: 26px; border-radius: 2px; --axr: 2px}
+.cg_evtx { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.cg_evt { font-size: 12px; --axfs: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap}
+.cg_evw { font-size: 11px; --axfs: 11px; color: #59616d; --axfg: #59616d}
+.cg_wh { display: flex; justify-content: space-between; align-items: center; }
+.cg_item { display: flex; gap: 9px; align-items: center; min-width: 0; }
+.cg_chk { width: 16px; height: 16px; flex: none; border-radius: 50%; --axr: 50%; box-sizing: border-box; border: 1.5px solid rgba(22, 27, 34, 0.4); display: flex; align-items: center; justify-content: center}
+.cg_item.done .cg_chk { border: 0; }
+.cg_gel .cg_item.done .cg_chk { background: #dcc680; } .cg_mono .cg_item.done .cg_chk { background: #2a313b; }
+.cg_itx { font-size: 13px; --axfs: 13px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap}
+.cg_item.done .cg_itx { color: #6a727e; --axfg: #6a727e; text-decoration: line-through}
+.cg_grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 22px; padding: 0 4px; }
+.cg_cell { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.cg_lbl { font-size: 11.5px; --axfs: 11.5px; font-weight: 600; color: #1f252e; --axfg: #1f252e; letter-spacing: -0.01em; --axls: -0.01em; white-space: nowrap}
+.cg .cg_ic { position: relative; width: 62px; height: 62px; border-radius: 18px; --axr: 18px; display: flex; align-items: center; justify-content: center; flex: none}
+.cg_gel .cg_ic { background: linear-gradient(180deg, var(--c1), var(--c2)); backdrop-filter: blur(18px) saturate(120%); -webkit-backdrop-filter: blur(18px) saturate(120%); box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.8), inset 0 -3px 6px rgba(40, 40, 60, 0.14), 0 1px 1px rgba(40, 50, 70, 0.08), 0 8px 20px rgba(40, 50, 70, 0.16); }
+.cg_gel .cg_ic::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.25) 35%, rgba(255, 255, 255, 0.05) 62%, rgba(255, 255, 255, 0.55)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+/* the boards' gloss and white fill sit on a {{tweak}} inside their style block, which the canvas leaves unfilled:
+   as the canvas paints them, 컬러 젤 has no gloss and 화이트 그레이 has no fill */
+.cg_gel .cg_ic svg { position: relative; z-index: 1; filter: drop-shadow(0 1px 1px rgba(40, 40, 60, 0.18)); }
+.cg_mono .cg_ic { backdrop-filter: blur(20px) saturate(120%); -webkit-backdrop-filter: blur(20px) saturate(120%); box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.95), inset 0 -2px 4px rgba(70, 80, 100, 0.12), 0 1px 1px rgba(40, 50, 70, 0.06), 0 8px 20px rgba(40, 50, 70, 0.12); }
+.cg_mono .cg_ic::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(160deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.3) 35%, rgba(255, 255, 255, 0.1) 62%, rgba(255, 255, 255, 0.75)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+.cg_mono .cg_ic::after { content: ""; position: absolute; left: 8px; right: 8px; top: 3px; height: 22px; border-radius: 15px 15px 45% 45%; background: linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0)); pointer-events: none; }
+.cg_mono .cg_ic svg { position: relative; z-index: 1; filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.8)); }
+.cg_badge { position: absolute; top: -5px; right: -5px; z-index: 2; min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 10px; --axr: 10px; color: #ffffff; --axfg: #ffffff; font-size: 12px; --axfs: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9)}
+.cg_gel .cg_badge { background: #e5484d; } .cg_mono .cg_badge { background: #ff3b30; }
+.cg_dots { display: flex; justify-content: center; }
+.cg_dots span { width: 7px; height: 7px; border-radius: 50%; background: rgba(22, 27, 34, 0.25); }
+.cg_dots span.on { background: #161b22; }
+.cg_dockwrap { padding: 0 14px; }
+.cg .cg_dock { border-radius: 34px; --axr: 34px; padding: 13px 16px; display: flex; justify-content: space-between; background: rgba(255, 255, 255, 0.24)}
+.cg .cg_ind { height: 30px; width: 100%; display: flex; align-items: center; justify-content: center; }
+.cg_ind span { width: 134px; height: 5px; border-radius: 3px; background: #161b22; }
+/* themes that paint every button: the board's own surfaces stay */
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup:has(.na_popup) .na_popup .cg :is(.cg_wcal, .cg_wnote) { background: rgba(255, 255, 255, 0.32); border-color: transparent; color: #161b22; }
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup:has(.na_popup) .na_popup .cg_gel .cg_ic { background: linear-gradient(180deg, var(--c1), var(--c2)); border-color: transparent; }
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup:has(.na_popup) .na_popup .cg_mono .cg_ic { background: transparent; border-color: transparent; }
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup:has(.na_popup) .na_popup .cg .cg_ind { background: transparent; border-color: transparent; }
+/* the 테마 switch in ⋯ */
+.na_ph_seg { display: inline-flex; padding: 3px; border-radius: 999px; --axr: 999px; background: var(--na-card2)}
+.na_ph_seg button { padding: 4px 12px; border: 0; border-radius: 999px; --axr: 999px; background: transparent; color: var(--na-dim); --axfg: var(--na-dim); font: inherit; --axfs: inherit; --axff: inherit; font-size: 0.86em; --axfs: 0.86em; cursor: pointer}
+.na_ph_seg button.on { background: var(--na-card, #fff); color: inherit; --axfg: inherit; font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1)}
+/* 잠금화면 · 클리어 글래스 (v3.114): the home's ground and glass; a thin big clock, notes as glass cards */
+.cg .cg_lock { cursor: pointer; }
+.cg_lk { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 0 16px; min-height: 0; }
+.cg_lkdate { margin-top: 18px; font-size: 19px; --axfs: 19px; font-weight: 600; color: #3a4250; --axfg: #3a4250}
+.cg_lkclock { font-size: 108px; --axfs: 108px; font-weight: 200; letter-spacing: -0.05em; --axls: -0.05em; line-height: 1; margin-top: 2px}
+.cg_lknotes { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+.cg .cg_nt { width: 100%; box-sizing: border-box; border-radius: 26px; --axr: 26px; padding: 13px 15px; display: flex; gap: 12px; align-items: flex-start; background: rgba(255, 255, 255, 0.32)}
+.cg .cg_mini { width: 38px; height: 38px; border-radius: 11px; --axr: 11px}
+.cg_nttx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.cg_nttx b { font-size: 14.5px; font-weight: 600; }
+.cg_nttx > span { margin-top: 2px; font-size: 14.5px; --axfs: 14.5px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden}
+.cg_nttx .cg_ntko { margin-top: 1px; font-size: 12.5px; --axfs: 12.5px; color: #59616d; --axfg: #59616d}
+.cg_ntw { flex: none; margin-top: 2px; font-size: 12px; --axfs: 12px; color: #59616d; --axfg: #59616d}
+.cg_lkopen { margin: 14px 0 6px; font-size: 13px; --axfs: 13px; color: #59616d; --axfg: #59616d}
+.cg .cg_lkind { display: flex; }
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup:has(.na_popup) .na_popup .cg .cg_nt { background: rgba(255, 255, 255, 0.32); border-color: transparent; color: #161b22; --axfg: #161b22}
+/* 휴대폰 새 앱 (v3.115): SNS · 메일 · 일기 · 설정 · 카메라, in the app screens' look */
+.na_ph_snsprof { display: flex; gap: 14px; align-items: center; padding: 4px 18px 14px; border-bottom: 0.5px solid var(--pl); }
+.na_ph_snsprof > div { flex: 1; min-width: 0; }
+.na_ph_snsprof b { font-size: 18px; }
+.na_ph_snsprof p { margin: 3px 0 0; font-size: 13px; line-height: 1.45; }
+.na_ph_snsprof .na_ph_ko { display: block; color: var(--pd); --axfg: var(--pd); font-size: 12.5px; --axfs: 12.5px}
+.na_ph_snsprof small { display: block; margin-top: 4px; color: var(--pd); font-size: 12px; }
+.na_ph_posts { gap: 10px; padding: 12px 12px 26px; }
+.na_ph_post { border-radius: 16px; --axr: 16px; background: var(--pf2); overflow: hidden}
+.na_ph_postpic { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 120px; padding: 14px; background: linear-gradient(160deg, #f0cbb5, #d89f98); color: #fff; --axfg: #fff; text-align: center; font-size: 12.5px; --axfs: 12.5px; line-height: 1.4}
+.na_ph_postpic .na_ph_ko { display: block; opacity: 0.85; font-size: 12px; --axfs: 12px}
+.na_ph_post > p { margin: 0; padding: 10px 12px 0; font-size: 14px; line-height: 1.45; }
+.na_ph_post > p .na_ph_ko { display: block; color: var(--pd); --axfg: var(--pd); font-size: 12.5px; --axfs: 12.5px; margin-top: 2px}
+.na_ph_postmeta { display: flex; align-items: center; gap: 4px; padding: 8px 12px; font-size: 12.5px; --axfs: 12.5px; font-weight: 600; color: #e5484d; --axfg: #e5484d}
+.na_ph_postmeta span { margin-left: auto; color: var(--pd); font-weight: 400; }
+.na_ph_comments { display: flex; flex-direction: column; gap: 4px; padding: 0 12px 10px; font-size: 13px; --axfs: 13px; line-height: 1.4}
+.na_ph_comments .na_ph_ko { display: block; color: var(--pd); --axfg: var(--pd); font-size: 12px; --axfs: 12px}
+.na_ph_mailrow .na_ph_subj { color: var(--pt); --axfg: var(--pt); font-weight: 500; -webkit-line-clamp: 1}
+.na_ph_diaryrow { align-items: flex-start; }
+.na_ph_dday { flex: none; width: 40px; display: flex; flex-direction: column; align-items: center; color: var(--pd); --axfg: var(--pd); font-size: 11px; --axfs: 11px}
+.na_ph_dday b { color: var(--pt); font-size: 22px; font-weight: 300; line-height: 1.1; }
+.na_ph_set .na_ph_row { min-height: 52px; }
+.na_ph_set .na_ph_row + .na_ph_row::before { left: 16px; }
+.na_ph_set .na_ph_setme { padding-bottom: 14px; }
+.na_ph_set .na_ph_setme b { font-size: 17px; }
+.na_ph_set select { flex: none; max-width: 120px; padding: 5px 8px; border: 1px solid var(--pl); border-radius: 9px; background: var(--pf2); color: var(--pt); font: inherit; font-size: 13px; }
+.na_ph_seg2 { background: var(--pf2); }
+.na_ph_seg2 button { color: var(--pd); --axfg: var(--pd)}
+.na_ph_seg2 button.on { background: var(--pf); color: var(--pt); --axfg: var(--pt)}
+.na_ph_set .na_ph_kochip { flex: none; }
+.na_ph_menunote { color: var(--na-dim); --axfg: var(--na-dim); font-size: 0.8em; --axfs: 0.8em}
+/* 카메라 */
+.na_ph_cam { position: absolute; inset: 0; display: flex; flex-direction: column; background: #0c0c0e; color: #fff; --axfg: #fff}
+.na_ph_camview { position: relative; flex: 1; margin: 58px 0 0; overflow: hidden; display: grid; place-items: center; filter: saturate(0.8) brightness(0.85); }
+.na_ph_camview i { position: absolute; background: rgba(255, 255, 255, 0.25); }
+.na_ph_camview i:nth-child(1) { left: 33.3%; top: 0; bottom: 0; width: 1px; } .na_ph_camview i:nth-child(2) { left: 66.6%; top: 0; bottom: 0; width: 1px; }
+.na_ph_camview i:nth-child(3) { top: 33.3%; left: 0; right: 0; height: 1px; } .na_ph_camview i:nth-child(4) { top: 66.6%; left: 0; right: 0; height: 1px; }
+.na_ph_camview span { position: relative; padding: 5px 12px; border-radius: 999px; background: rgba(0, 0, 0, 0.35); font-size: 12px; --axfs: 12px; letter-spacing: 0.04em}
+.na_ph_cambar { flex: none; height: 130px; display: flex; align-items: center; justify-content: space-around; padding: 0 20px 18px; }
+.na_ph_camthumb { width: 44px; height: 44px; border-radius: 10px; --axr: 10px; overflow: hidden; border: 2px solid rgba(255, 255, 255, 0.8)}
+.na_ph_camthumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.na_ph_shutter { width: 72px; height: 72px; border-radius: 50%; --axr: 50%; border: 4px solid #fff; display: grid; place-items: center; padding: 4px}
+.na_ph_shutter span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: #fff; color: #0c0c0e; }
+.na_ph_shutter:disabled span { background: rgba(255, 255, 255, 0.6); }
+.na_ph_camx { width: 44px; height: 44px; display: grid; place-items: center; color: #fff; --axfg: #fff}
+.na_ph_scr.v_cam .na_ph_bar { background: rgba(255, 255, 255, 0.7); z-index: 4; }
+.na_ph_scr.v_cam .na_ph_sb { position: relative; z-index: 2; color: #fff; --axfg: #fff}
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup:has(.na_popup) .na_popup .na_ph_camthumb.m_warm { background: linear-gradient(160deg, #f6a35b, #c2557a); }
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup:has(.na_popup) .na_popup .na_ph_shutter { background: transparent; }
+

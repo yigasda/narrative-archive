@@ -1,0 +1,42 @@
+.na_confirm_text { line-height: 1.6; }
+/* ============ confirm popups (util.confirm, the story choice): a rounded cream card with two shadows, a big title, half-and-half
+   취소 · action pills (action in orange with light on top). A deleting question (confirm(…, { danger: true })) gets a round icon on top and is centred;
+   the rest are left-aligned; a choice (radios) has its options as pills (the chosen one dark). :not(#na_x) outranks the theme-proof rules above (they carry an id). */
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup:has(.na_confirm):not(#na_x) { border: 0 !important; border-radius: 22px !important; padding: 22px 22px 22px !important; box-shadow: 0 1px 2px rgba(70, 52, 40, 0.06), 0 24px 60px rgba(70, 52, 40, 0.28) !important; }
+body.na_darkui dialog.popup:has(.na_confirm):not(#na_x) { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 24px 60px rgba(0, 0, 0, 0.5) !important; }
+dialog.popup:has(.na_confirm) .na_confirm { display: flex; flex-direction: column; align-items: stretch; }
+dialog.popup:has(.na_confirm) .na_confirm > br { display: none; }
+dialog.popup:has(.na_confirm) .na_confirm .na_v2_title b { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; color: var(--na-ink); }
+dialog.popup:has(.na_confirm) .na_confirm .na_confirm_text { margin-top: 6px; font-size: 14px; --axfs: 14px; line-height: 1.55; color: var(--na-sub); --axfg: var(--na-sub)}
+dialog.popup:has(.na_confirm) .na_confirm.danger :is(.na_v2_title, .na_confirm_text) { text-align: center; }
+dialog.popup:has(.na_confirm) .na_confirm.danger::before { content: ""; display: block; width: 52px; height: 52px; margin: 0 auto 14px; border-radius: 999px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23B8541F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8v5M12 16.2v.1'/%3E%3C/svg%3E") center / 26px no-repeat, var(--na-accent-soft); }
+body.na_darkui dialog.popup:has(.na_confirm) .na_confirm.danger::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23F0CF8E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8v5M12 16.2v.1'/%3E%3C/svg%3E") center / 26px no-repeat, var(--na-accent-soft); }
+dialog.popup:has(.na_confirm) .na_confirm > label { display: flex; align-items: center; justify-content: center; margin-top: 8px; padding: 12px; border-radius: 999px; --axr: 999px; --c-r: 999px; background: var(--na-card); --c-bg: var(--na-card); font-size: 14.5px; --axfs: 14.5px; font-weight: 600; color: var(--na-mute); --axfg: var(--na-mute); --c-fg: var(--na-mute); cursor: pointer}
+dialog.popup:has(.na_confirm) .na_confirm > label:first-of-type { margin-top: 16px; }
+dialog.popup:has(.na_confirm) .na_confirm > label:has(input:checked) { background: var(--na-fill); --c-bg: var(--na-fill); color: var(--na-onfill); --axfg: var(--na-onfill); --c-fg: var(--na-onfill)}
+dialog.popup:has(.na_confirm) .na_confirm > label input { position: absolute; opacity: 0; pointer-events: none; }
+dialog.popup:has(.na_confirm) .na_confirm > label:has(input:focus-visible) { outline: 2px solid var(--na-accent); outline-offset: 2px; }
+/* the story choice (같은 이야기인가요?): two tiles side by side, icon on top, the chosen one with an orange edge and a tick */
+dialog.popup:has(.na_confirm) .na_sc_tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+dialog.popup:has(.na_confirm) .na_sc_tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 8px 16px; border-radius: 20px; --axr: 20px; --c-r: 20px; background: #FBF6F2; --c-bg: #FBF6F2; border: 1.5px solid transparent; --c-bw: 1.5px; --c-bs: solid; --c-bc: transparent; --c-bwt: 1.5px; --c-bst: solid; --c-bct: transparent; text-align: center; cursor: pointer; box-shadow: 0 1px 2px rgba(70, 52, 40, 0.05), 0 6px 16px rgba(70, 52, 40, 0.07); --c-sh: 0 1px 2px rgba(70, 52, 40, 0.05), 0 6px 16px rgba(70, 52, 40, 0.07)}
+body.na_darkui dialog.popup:has(.na_confirm) .na_sc_tile { background: var(--na-card); --c-bg: var(--na-card); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 6px 16px rgba(0, 0, 0, 0.25); --c-sh: 0 1px 2px rgba(0, 0, 0, 0.2), 0 6px 16px rgba(0, 0, 0, 0.25); }
+dialog.popup:has(.na_confirm) .na_sc_tile:has(input:checked) { border-color: var(--na-accent); --c-bc: var(--na-accent); --c-bct: var(--na-accent); background: #FFF8F3; --c-bg: #FFF8F3; }
+body.na_darkui dialog.popup:has(.na_confirm) .na_sc_tile:has(input:checked) { background: #3A3A41; --c-bg: #3A3A41; }
+dialog.popup:has(.na_confirm) .na_sc_tile:has(input:focus-visible) { outline: 2px solid var(--na-accent); outline-offset: 2px; }
+dialog.popup:has(.na_confirm) .na_sc_tile input { position: absolute; opacity: 0; pointer-events: none; }
+dialog.popup:has(.na_confirm) .na_sc_ic { width: 52px; height: 52px; margin-bottom: 6px; border-radius: 16px; --axr: 16px; display: flex; align-items: center; justify-content: center}
+dialog.popup:has(.na_confirm) .na_sc_ic.keep { background: #E7EEF6; color: #3D6FB6; --axfg: #3D6FB6}
+body.na_darkui dialog.popup:has(.na_confirm) .na_sc_ic.keep { background: #2E2E34; color: #9DBCE6; --axfg: #9DBCE6}
+dialog.popup:has(.na_confirm) .na_sc_ic.new { background: var(--na-accent-soft); --c-bg: var(--na-accent-soft); color: var(--na-accent-fg, var(--na-accent)); --axfg: var(--na-accent-fg, var(--na-accent)); --c-fg: var(--na-accent-fg, var(--na-accent))}
+dialog.popup:has(.na_confirm) .na_sc_tile b { font-size: 14.5px; font-weight: 700; color: var(--na-ink); white-space: nowrap; }
+dialog.popup:has(.na_confirm) .na_sc_tile small { font-size: 12.5px; color: var(--na-sub); opacity: 1; }
+dialog.popup:has(.na_confirm) .na_sc_rd { position: absolute; top: 10px; right: 10px; width: 20px; height: 20px; box-sizing: border-box; border-radius: 999px; --axr: 999px; border: 2px solid var(--na-line); display: flex; align-items: center; justify-content: center}
+dialog.popup:has(.na_confirm) .na_sc_rd svg { display: none; }
+dialog.popup:has(.na_confirm) .na_sc_tile:has(input:checked) .na_sc_rd { border: 0; background: var(--na-accent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+dialog.popup:has(.na_confirm) .na_sc_tile:has(input:checked) .na_sc_rd svg { display: block; }
+dialog.popup:has(.na_confirm) .na_sc_note { margin-top: 14px; font-size: 12.5px; --axfs: 12.5px; color: var(--na-dim); --axfg: var(--na-dim); text-align: center}
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup:has(.na_confirm):not(#na_x):not(#na_y):not(#na_z):not(#na_w) .popup-controls.popup-controls { display: flex !important; gap: 8px; width: 100%; margin-top: 20px !important; padding: 0; }
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup:has(.na_confirm):not(#na_x):not(#na_y):not(#na_z):not(#na_w) .popup-controls.popup-controls .menu_button.menu_button { flex: 1 1 0 !important; width: auto !important; max-width: none !important; min-height: 46px !important; margin: 0 !important; padding: 0 12px !important; display: flex; align-items: center; justify-content: center; border-radius: 999px !important; --axr: 999px; font-size: 15px !important; --axfs: 15px; font-weight: 600 !important; line-height: normal; filter: none !important; opacity: 1 !important; outline: none !important; background: var(--k-bg, var(--na-card)) !important; border: 1px solid var(--k-bc, var(--na-line)) !important; color: var(--k-fg, var(--na-ink)) !important; --axfg: var(--k-fg, var(--na-ink)); box-shadow: var(--k-sh, none) !important}
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup:has(.na_confirm):not(#na_x):not(#na_y):not(#na_z):not(#na_w) .popup-controls.popup-controls .popup-button-cancel.popup-button-cancel { order: -1; --k-bg: var(--na-card); --k-bc: var(--na-line); --k-fg: var(--na-ink); --k-sh: none}
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup:has(.na_confirm):not(#na_x):not(#na_y):not(#na_z):not(#na_w) .popup-controls.popup-controls .popup-button-ok.popup-button-ok { --k-bg: var(--na-accent); --k-bc: var(--na-accent); --k-fg: var(--na-onaccent, #fff); --k-sh: inset 0 1px 0 rgba(255, 255, 255, 0.2)}
+

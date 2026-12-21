@@ -1,0 +1,103 @@
+/* ============ mockup palette (light themes). The mockups' cream / brown / orange, used as is.
+   Dark themes (body.na_darkui) get the same rules with the colours darkened (each body.na_darkui twin follows its light rule). */
+body:not(.na_darkui) #na_settings, body:not(.na_darkui) .na_popup, body:not(.na_darkui) .na_v2, body:not(.na_darkui) dialog.popup:has(.na_confirm) {
+    --na-accent: #B8541F;
+    --na-accent-ink: #A84A17;
+    --na-accent-soft: #F6E1D3;
+    --na-line: #E5D5C9;
+    --na-line2: #F1E6DD;
+    --na-card: #F7EEE7;
+    --na-card2: #F1E6DD;
+    --na-soft: #F1E6DD;
+    --na-softer: #F2E7DF;
+    --na-dim: #8A7A70;
+    --na-mute: #6B5A50;
+    --na-raw: #D9C8BC;
+    --na-warn: #C98A2E;
+    --na-bad: #B3261E; --na-bad-soft: #FBE7E2;
+    --na-ok: #1F6A40; --na-ok-soft: #E3F2E8;
+    --na-amber: #8A5A00; --na-amber-soft: #FFF1D6;
+    --na-purple: #5B3FA0; --na-purple-soft: #EAE3F5;
+    --na-ink: #463428;
+    --na-fill: #6E5D52;
+    --na-paper: #F7EEE7;
+    --na-onfill: #F7EEE7;
+    --na-sub: #7A6A60;
+    --na-warm: #C4521C; --na-warm-ink: #C4471A; --na-warm-soft: #FBE4D8;
+    --na-cold: #3D6FB6; --na-cold-ink: #2F5F9E; --na-cold-soft: #E3ECF8;
+}
+body.na_darkui #na_settings, body.na_darkui .na_popup, body.na_darkui .na_v2, body.na_darkui dialog.popup:has(.na_confirm) {
+    --na-accent: #E9DFCF;
+    --na-onaccent: #1B1B1F;
+    --na-accent-fg: #E2B65C;
+    --na-accent-ink: #F0CF8E;
+    --na-accent-soft: #2E2E34;
+    --na-line: #3A3A41;
+    --na-line2: #2E2E34;
+    --na-card: #232328;
+    --na-card2: #2E2E34;
+    --na-soft: #2E2E34;
+    --na-softer: #2B2B31;
+    --na-dim: #9A989F;
+    --na-mute: #B9B7BD;
+    --na-raw: #5E5E66;
+    --na-warn: #E0A245;
+    --na-bad: #EC7468; --na-bad-soft: #2E2E34;
+    --na-ok: #7CCB9A; --na-ok-soft: #2E2E34;
+    --na-amber: #E8B45A; --na-amber-soft: #2E2E34;
+    --na-purple: #BBA6EE; --na-purple-soft: #2E2E34;
+    --na-ink: #ECEAE6;
+    --na-fill: #4A4A52;
+    --na-paper: #232328;
+    --na-onfill: #F3F1ED;
+    --na-sub: #A9A7AE;
+    --na-warm: #DE6E38; --na-warm-ink: #F08F5C; --na-warm-soft: #2E2E34;
+    --na-cold: #7FA6E0; --na-cold-ink: #9ABCEE; --na-cold-soft: #2E2E34;
+}
+body:not(.na_darkui) .na_v2, body:not(.na_darkui) #na_settings .na_tab_pane:where(:not([data-pane="home"])) { color: #463428; --axfg: #463428}
+body.na_darkui .na_v2, body.na_darkui #na_settings .na_tab_pane:where(:not([data-pane="home"])) { color: #ECEAE6; --axfg: #ECEAE6}
+
+/* ============ shared fixes from the mockup audit (all screens) */
+/* SillyTavern's small { opacity: .7; color: body } leaks in: captions keep our own colours, fully opaque */
+.na_v2 small, #na_settings .na_tab_pane:where(:not([data-pane="home"])) small { opacity: 1; }
+.na_v2 small:not([class]), #na_settings .na_tab_pane:where(:not([data-pane="home"])) small:not([class]) { color: var(--na-dim); }
+.na_v2_label small { color: var(--na-dim); font-weight: 400; }
+/* mockups are drawn at 14px */
+.na_popup.na_v2, #na_settings .na_tab_pane:where(:not([data-pane="home"])) { font-size: 0.9333em; --axfs: 0.9333em}
+.na_v2_title { gap: 2px; }
+.na_v2_title b { font-size: 1.4286em; font-weight: 700; letter-spacing: -0.01em; }
+.na_v2_title small, .na_v2 .na_v2_title small:not([class]) { font-size: 0.893em; color: var(--na-sub, var(--na-dim)); }
+/* buttons take line-height: normal through font: inherit and come out a few px short of the mockups */
+.na_v2 button, #na_settings .na_tab_pane:where(:not([data-pane="home"])) button { line-height: 1.5; }
+.na_v2_label { font-size: 0.929em; --axfs: 0.929em; font-weight: 600; color: var(--na-mute, var(--na-dim)); --axfg: var(--na-mute, var(--na-dim)); margin: 2px 2px -6px}
+/* switches: 40×24, 18px knob, no shadow */
+.na_sw { width: 40px; height: 24px; }
+.na_sw span { top: 3px; left: 3px; width: 18px; height: 18px; }
+.na_sw.on span { transform: translateX(16px); }
+.na_tgl_ui { width: 40px; background: var(--na-raw); }
+.na_tgl_ui::after { box-shadow: none; }
+input.na_toggle:checked + .na_tgl_ui::after { transform: translateX(16px); }
+/* list rows */
+.na_cp_row { padding: 12px 14px; border-top-color: var(--na-line2, var(--na-line)); --c-bct: var(--na-line2, var(--na-line)); }
+.na_wz2_sumrow { border-color: var(--na-line2, var(--na-line)); }
+.na_set_row { border-color: var(--na-line2, var(--na-line)); --c-bc: var(--na-line2, var(--na-line)); --c-bct: var(--na-line2, var(--na-line)); }
+.na_browser .na_card_actions { border-top-color: var(--na-line2, var(--na-line)); }
+.na_cp_txt > :first-child { font-size: 0.964em; --axfs: 0.964em}
+.na_cp_txt small { font-size: 0.82em; }
+.na_v2_list { border-radius: 18px; --axr: 18px}
+.na_v2_card.na_v2_list { border-radius: 18px; --axr: 18px; --c-r: 18px}
+/* "on" pills and selected tabs */
+body:not(.na_darkui) .na_br_filters button.on, body:not(.na_darkui) .na_v2_chips button.on { background: var(--na-fill); --c-bg: var(--na-fill); color: var(--na-onfill); --axfg: var(--na-onfill); --c-fg: var(--na-onfill); border-color: transparent; --c-bc: transparent; --c-bct: transparent}
+body.na_darkui .na_br_filters button.on, body.na_darkui .na_v2_chips button.on { background: var(--na-fill); --c-bg: var(--na-fill); color: var(--na-onfill); --axfg: var(--na-onfill); --c-fg: var(--na-onfill); border-color: transparent; --c-bc: transparent; --c-bct: transparent}
+body:not(.na_darkui) .na_v2_tabs button.on, body:not(.na_darkui) .na_v2_seg button.on { background: #FFFFFF; --c-bg: #FFFFFF; }
+body.na_darkui .na_v2_tabs button.on, body.na_darkui .na_v2_seg button.on { background: var(--na-paper); --c-bg: var(--na-paper); }
+body:not(.na_darkui) .na_v2_tabs button, body:not(.na_darkui) .na_v2_seg button { --c-fg: var(--na-mute); }
+body.na_darkui .na_v2_tabs button, body.na_darkui .na_v2_seg button { --c-fg: var(--na-mute); }
+body:not(.na_darkui) .na_v2_tabs button.on, body:not(.na_darkui) .na_v2_seg button.on { color: var(--na-accent-ink); --axfg: var(--na-accent-ink); --c-fg: var(--na-accent-ink)}
+body.na_darkui .na_v2_tabs button.on, body.na_darkui .na_v2_seg button.on { color: var(--na-accent-ink); --axfg: var(--na-accent-ink); --c-fg: var(--na-accent-ink)}
+/* text inputs inside the redesigned screens */
+body:not(.na_darkui) .na_v2 .text_pole, body:not(.na_darkui) #na_settings .text_pole { --c-bg: #F2E9E2; --c-bw: 1px; --c-bs: solid; --c-bc: var(--na-line); --c-bwt: 1px; --c-bst: solid; --c-bct: var(--na-line); --c-fg: var(--na-ink); --c-r: 12px; }
+body.na_darkui .na_v2 .text_pole, body.na_darkui #na_settings .text_pole { --c-bg: #2A2A30; --c-bw: 1px; --c-bs: solid; --c-bc: var(--na-line); --c-bwt: 1px; --c-bst: solid; --c-bct: var(--na-line); --c-fg: var(--na-ink); --c-r: 12px; }
+body:not(.na_darkui) :is(.na_v2, #na_settings) .text_pole::placeholder { color: #A99C92; opacity: 1; }
+body.na_darkui :is(.na_v2, #na_settings) .text_pole::placeholder { color: #85858E; opacity: 1; }
+

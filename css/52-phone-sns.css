@@ -1,0 +1,95 @@
+/* ============ 휴대폰 SNS · 메일 · 일기 · 설정 · 카메라 (v3.116): the approved boards, drawn at 390 × 844 and scaled by --k.
+   Buttons take their fill from --axbg / --axsh so a theme that paints every button can't cover them. */
+.na_ph_scr.ax { display: block; background: #fff; }
+.ax_canvas { display: flex; flex-direction: column; background: #fff; color: #111; --axfg: #111; font-family: -apple-system, 'SF Pro Text', 'Noto Sans KR', NADeviceEmoji, sans-serif; --axff: -apple-system, 'SF Pro Text', 'Noto Sans KR', NADeviceEmoji, sans-serif; font-size: 16px; --axfs: 16px; line-height: normal; letter-spacing: normal; --axls: normal}
+.ax :where(button, label) { font: inherit; color: inherit; cursor: pointer; padding: 0; margin: 0; border: 0; background: var(--axbg, none); box-shadow: var(--axsh, none); text-align: left; width: auto; height: auto; min-height: 0; }
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup:has(.na_popup) .na_popup .ax :is(button, label) { background: var(--axbg, transparent) !important; background-image: none; box-shadow: var(--axsh, none) !important; border-color: transparent !important; }
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup:has(.na_popup) .na_popup .ax :is(.ax_tile, .ax_cthumb) { background: var(--axbg); }
+/* text and corners of phone buttons, labels and spans: a theme may set colour, font, size, spacing, case or corners on every
+   button / label / span with !important (the user's sizes every span). They come only from these variables, which no theme sets:
+   --axfg (colour) · --axff (font) · --axfs (size) · --axls (letter spacing) · --axtt (case) · --axr (corners). Not inherited.
+   Two ids so a theme rule that carries an id (the user's span sizing does) still loses. */
+@property --axfg { syntax: "*"; inherits: false; }
+@property --axff { syntax: "*"; inherits: false; }
+@property --axfs { syntax: "*"; inherits: false; }
+@property --axls { syntax: "*"; inherits: false; }
+@property --axtt { syntax: "*"; inherits: false; }
+@property --axr { syntax: "*"; inherits: false; }
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup:has(.na_popup) .na_popup :is(.ax, .cg) :is(button, label):not(#na_x):not(#na_y) { color: var(--axfg, inherit) !important; font-family: var(--axff, inherit) !important; font-size: var(--axfs, inherit) !important; letter-spacing: var(--axls, normal) !important; text-transform: var(--axtt, none) !important; border-radius: var(--axr, 0) !important; }
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup:has(.na_popup) .na_popup :is(.ax, .cg) span:not(#na_x):not(#na_y) { font-size: var(--axfs, inherit) !important; } /* two ids: some themes size spans with an id in the selector */
+.ax svg { flex: none; }
+.ax_scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; display: flex; flex-direction: column; }
+.ax_scroll::-webkit-scrollbar { display: none; }
+.ax_sb { height: 54px; flex: none; display: flex; justify-content: space-between; align-items: center; padding: 4px 30px 0 36px; font-size: 16px; --axfs: 16px; font-weight: 600; box-sizing: border-box}
+.ax_sbi { display: flex; gap: 6px; align-items: center; }
+.ax .ax_ind { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; display: flex; align-items: center; justify-content: center; z-index: 5; }
+.ax_ind span { width: 134px; height: 5px; border-radius: 3px; }
+.ax .ax_back { display: inline-flex; align-items: center; gap: 2px; }
+.ax_blue { color: #2f6bff; --axfg: #2f6bff}
+.ax_sp { flex: 1; }
+.ax_ko { display: block; color: #8e8e93; --axfg: #8e8e93; font-size: 0.88em; --axfs: 0.88em; margin-top: 2px; font-weight: 400}
+.ax_empty { padding: 50px 20px; text-align: center; color: #8e8e93; --axfg: #8e8e93; font-size: 15px; --axfs: 15px}
+.ax_face { display: inline-grid; place-items: center; flex: none; border-radius: 50%; --axr: 50%; overflow: hidden}
+.ax_face > * { width: 100%; height: 100%; }
+/* SNS */
+.ax_igtop { height: 44px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; }
+.ax_igtop b { font-size: 21px; font-weight: 700; display: flex; align-items: center; gap: 4px; letter-spacing: -0.01em; }
+.ax_igtop > span { display: flex; gap: 20px; }
+.ax_igtop.ax_center b { font-size: 16px; }
+.ax_igprof { display: flex; align-items: center; gap: 22px; padding: 10px 16px 0; }
+.ax_ring { width: 88px; height: 88px; border-radius: 50%; --axr: 50%; padding: 3px; background: conic-gradient(from 210deg, #f6b26b, #e8567c, #a66cf0, #f6b26b); flex: none; box-sizing: border-box; display: grid; place-items: center}
+.ax_ring .ax_face { box-shadow: 0 0 0 3px #fff; }
+.ax_ring_s { width: 34px; height: 34px; padding: 2px; }
+.ax_ring_s .ax_face { box-shadow: 0 0 0 2px #fff; }
+.ax_stats { flex: 1; display: flex; justify-content: space-around; text-align: center; font-size: 13px; --axfs: 13px}
+.ax_stats > span { display: flex; flex-direction: column; }
+.ax_stats b { font: 600 18px 'Inter Tight', -apple-system, sans-serif; }
+.ax_igname { padding: 12px 16px 0; font-size: 14px; --axfs: 14px; line-height: 1.45}
+.ax_igname b { font-weight: 600; }
+.ax_igbtns { display: flex; gap: 6px; padding: 12px 16px; }
+.ax_igbtns span { flex: 1; text-align: center; padding: 8px 0; border-radius: 9px; background: #efeff1; font-size: 13.5px; --axfs: 13.5px; font-weight: 600}
+.ax_igtabs { display: flex; border-bottom: 0.5px solid #dbdbdb; margin-top: 4px; flex: none; }
+.ax_igtabs span { flex: 1; display: grid; place-items: center; height: 44px; color: #9b9b9f; }
+.ax_igtabs span.on { color: #111; box-shadow: inset 0 -1.5px 0 #111; }
+.ax_grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.ax .ax_tile { aspect-ratio: 3 / 4; position: relative; display: grid; place-items: center; color: rgba(255, 255, 255, 0.92); --axfg: rgba(255, 255, 255, 0.92); overflow: hidden}
+.ax .ax_ttext { --axbg: #f6f1ea; color: #3d332c; --axfg: #3d332c; padding: 12px; font-size: 12.5px; --axfs: 12.5px; line-height: 1.45; place-items: start; font-weight: 500}
+.ax_ttext .ax_ko { font-size: 11px; --axfs: 11px}
+.ax_tcap { position: absolute; left: 8px; right: 8px; bottom: 7px; font-size: 10.5px; --axfs: 10.5px; line-height: 1.3; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); text-align: left; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden}
+.ax_ignav { flex: none; height: 82px; border-top: 0.5px solid #dbdbdb; display: flex; justify-content: space-around; padding-top: 12px; box-sizing: border-box; background: #fff; }
+.ax_navme { width: 28px; height: 28px; border-radius: 50%; --axr: 50%; box-shadow: 0 0 0 1.5px #111; overflow: hidden; display: grid}
+.ax_posth { display: flex; align-items: center; gap: 10px; padding: 8px 14px; }
+.ax_posth > div { flex: 1; } .ax_posth b { font-size: 14px; font-weight: 600; }
+.ax_postpic { aspect-ratio: 1; display: grid; place-items: center; position: relative; color: rgba(255, 255, 255, 0.9); --axfg: rgba(255, 255, 255, 0.9); flex: none}
+.ax_alt { position: absolute; left: 14px; right: 14px; bottom: 14px; padding: 8px 11px; border-radius: 12px; --axr: 12px; background: rgba(0, 0, 0, 0.28); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 12.5px; --axfs: 12.5px; line-height: 1.4}
+.ax_alt .ax_ko { color: rgba(255, 255, 255, 0.8); --axfg: rgba(255, 255, 255, 0.8)}
+.ax_postact { display: flex; align-items: center; gap: 16px; padding: 11px 14px 4px; }
+.ax_postbody, .ax_cmt { padding: 4px 14px; font-size: 14px; --axfs: 14px; line-height: 1.45}
+.ax_cmt { padding: 3px 14px; }
+.ax_postbody b, .ax_cmt b { font-weight: 600; }
+.ax_postt { padding: 6px 14px 30px; font-size: 11.5px; --axfs: 11.5px; color: #8e8e93; --axfg: #8e8e93; letter-spacing: 0.02em; --axls: 0.02em}
+/* 일기 */
+.ax_diary .ax_canvas, .ax_diaryone .ax_canvas { background: #fbf8f2; color: #3d3127; --axfg: #3d3127}
+.ax_dytop { height: 44px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; color: #8a6d4a; --axfg: #8a6d4a; font-size: 17px; --axfs: 17px}
+.ax_dymonth { padding: 2px 22px 12px; display: flex; align-items: baseline; gap: 10px; }
+.ax_dymonth b { font: 500 32px 'Noto Serif KR', serif; color: #3d3127; }
+.ax_dymonth span { font-size: 14px; --axfs: 14px; color: #a48f78}
+.ax_strip { display: grid; grid-template-columns: repeat(7, 1fr); margin: 0 14px 14px; padding: 4px 4px 12px; border-radius: 18px; --axr: 18px; background: #f3ede3; text-align: center; flex: none}
+.ax_strip b { display: grid; place-items: center; width: 34px; height: 34px; margin: 6px auto 0; border-radius: 50%; font: 400 15px 'Inter Tight', -apple-system, sans-serif; color: #5a4a3b; position: relative; }
+.ax_strip b.on { background: #3d3127; color: #fbf8f2; }
+.ax_strip b.d::after { content: ''; position: absolute; bottom: -5px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #c79a62; }
+.ax .ax_dcard { --axbg: #fff; --axsh: 0 1px 0 #efe7da, 0 6px 18px rgba(120, 90, 50, 0.07); margin: 0 14px 12px; padding: 16px; border-radius: 20px; --axr: 20px; display: flex; gap: 14px; flex: none}
+.ax_dd { flex: none; width: 44px; text-align: center; font-size: 11.5px; --axfs: 11.5px; color: #a48f78; --axfg: #a48f78; font-weight: 600; display: flex; flex-direction: column}
+.ax_dd b { font: 300 34px/1 'Inter Tight', -apple-system, sans-serif; color: #3d3127; }
+.ax_dh { margin: 2px 0 4px; font: 600 16px 'Noto Serif KR', serif; --axff: 'Noto Serif KR', serif; --axfs: 16px; color: #3d3127; --axfg: #3d3127}
+.ax_dh small { font: 400 12.5px 'Noto Sans KR', sans-serif; color: #a48f78; margin-left: 6px; }
+.ax_dp { font-size: 13.5px; --axfs: 13.5px; line-height: 1.55; color: #6f5f50; --axfg: #6f5f50; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden}
+.ax_fab { position: absolute; right: 20px; bottom: 40px; width: 56px; height: 56px; border-radius: 50%; --axr: 50%; background: #3d3127; display: grid; place-items: center; box-shadow: 0 8px 20px rgba(60, 40, 20, 0.25)}
+.ax .ax_kobtn { padding: 0; background: none; color: var(--axk, #8a6d4a); --axfg: var(--axk, #8a6d4a); font-size: 15px; --axfs: 15px; font-weight: 600; opacity: 0.55}
+.ax .ax_kobtn.on { opacity: 1; }
+.ax_paper { padding: 6px 26px 40px; }
+.ax_pdt { font-size: 13px; --axfs: 13px; color: #a48f78; --axfg: #a48f78; font-weight: 600; letter-spacing: 0.04em; --axls: 0.04em}
+.ax_paper h3 { margin: 8px 0 2px; font: 600 25px 'Noto Serif KR', serif; color: #3d3127; }
+.ax_pkt { font-size: 14px; --axfs: 14px; color: #a48f78; --axfg: #a48f78}
+.ax_paper p { margin: 18px 0 0; font: 400 17px/34px 'Noto Serif KR', serif; color: #3d3127; white-space: pre-wrap; background: repeating-linear-gradient(transparent 0 33px, #ece3d4 33px 34px); user-select: text; -webkit-user-select: text; }
+.ax_pko { margin-top: 16px; padding: 12px 14px; border-radius: 14px; --axr: 14px; background: rgba(243, 237, 227, 0.9); font: 400 14.5px/1.65 'Noto Sans KR', sans-serif; --axfs: 14.5px; --axff: 'Noto Sans KR', sans-serif; color: #6f5f50; --axfg: #6f5f50; white-space: pre-wrap}

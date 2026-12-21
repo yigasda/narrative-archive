@@ -1,0 +1,45 @@
+서사 아카이브 (NarrativeArchive)
+Copyright (c) 2026 Somnag. All rights reserved.
+
+1. 허용
+   - SillyTavern에 설치해서 개인적으로 쓰는 것.
+   - 자기가 쓰려고 고치는 것. 고친 것은 공유할 수 없습니다.
+
+2. 금지
+   - 이 코드, 지시문, 화면 글의 전부 또는 일부를 다른 프로젝트에 복사하거나 옮겨 쓰는 것.
+   - 원본 또는 고친 것을 다시 배포하는 것.
+   - 이 코드를 AI에 넣어 비슷한 것을 만들게 하는 것.
+   - 판매하거나 유료 서비스에 넣는 것.
+
+3. 부탁
+   - 이 확장의 주요 기능과 구조를 다른 확장이나 앱을 만드는 데 참고하지 말아 주세요.
+
+4. 다른 사람의 것
+   - assets/maplibre/ 는 MapLibre GL JS이며 그쪽 라이선스(assets/maplibre/LICENSE.txt)를 따릅니다.
+
+5. 보증 없음
+   - 이 소프트웨어는 있는 그대로 제공되며, 사용으로 생긴 문제에 저작권자는 책임지지 않습니다.
+
+----
+
+NarrativeArchive
+Copyright (c) 2026 Somnag. All rights reserved.
+
+1. Allowed
+   - Installing it in SillyTavern for your own use.
+   - Modifying it for your own use. Modified versions may not be shared.
+
+2. Not allowed
+   - Copying or porting any part of this code, its prompts or its interface text into another project.
+   - Redistributing it, modified or not.
+   - Giving this code to an AI to build something similar.
+   - Selling it or including it in a paid service.
+
+3. Request
+   - Please do not use this extension's main features and structure as a reference for building another extension or app.
+
+4. Third-party
+   - assets/maplibre/ is MapLibre GL JS under its own license (assets/maplibre/LICENSE.txt).
+
+5. No warranty
+   - This software is provided as is. The copyright holder is not liable for any damage from its use.

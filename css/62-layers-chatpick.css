@@ -1,0 +1,168 @@
+/* ============ 섹션 버전 (docs/mockups/ext-layers2 C): title, a note, 넣을 버전 with 자동으로 고르기, the three versions as floating
+   tiles (the picked one white and lifted), the text card with its tools, the ask pill, and a quiet 초안 모델로 만들기 under it.
+   One place per part; the tiles and the tool pills are pinned with the shield strength the shared sweeps use. */
+.na_layers.na_ly3 { gap: 0; }
+.na_ly3 .na_v2_title b { font-size: 1.15em; letter-spacing: -0.01em; }
+.na_ly3 .na_v2_title small { display: block; margin-top: 2px; font-size: 0.821em; color: var(--na-dim); }
+.na_ly3 .na_ly_note { margin-top: 10px; padding: 9px 12px; border-radius: 12px; --axr: 12px; background: var(--na-card); font-size: 12.5px; --axfs: 12.5px; line-height: 1.45; color: var(--na-mute); --axfg: var(--na-mute)}
+.na_ly3 .na_ly_note:empty { display: none; }
+.na_ly3 .na_xr_warn { margin-top: 8px; }
+.na_layers .na_xr_warn .na_warn_svg { flex: none; color: var(--na-bad); --axfg: var(--na-bad)}
+
+/* ---- 넣을 버전 · 자동으로 고르기 */
+.na_ly3_lbl { display: flex; align-items: center; justify-content: space-between; margin: 14px 4px 0; font-size: 12.5px; --axfs: 12.5px; font-weight: 700; color: var(--na-dim); --axfg: var(--na-dim)}
+.na_ly3 .na_ly3_auto { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-weight: 600; cursor: pointer; --c-fg: var(--na-mute); }
+body:not(.na_darkui) .na_ly3 input.na_toggle:checked + .na_tgl_ui { background: var(--na-accent); }
+
+/* ---- the three version tiles: floating, the picked one white and lifted (dark: one step lighter) */
+.na_ly3 .na_ly3_cards { display: grid; grid-template-columns: repeat(3, 1fr); flex-direction: column; gap: 8px; margin-top: 10px; padding: 0; border-radius: 0; --axr: 0; overflow: visible; background: transparent; box-shadow: none}
+.na_ly3 .na_ly3_cards .na_ly3_card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; width: auto; margin: 0; padding: 11px 12px; opacity: 0.75; font: inherit; --axfs: inherit; --axff: inherit; text-align: left; white-space: normal; cursor: pointer;
+    --c-bg: #FCF6F1; --c-fg: var(--na-ink); --c-r: 16px; --c-sh: 0 1px 2px rgba(70, 52, 40, 0.05), 0 4px 12px rgba(70, 52, 40, 0.06)}
+.na_ly3 .na_ly3_cards .na_ly3_card.on { opacity: 1; --c-bg: #fff; --c-sh: 0 1px 2px rgba(70, 52, 40, 0.08), 0 8px 18px rgba(70, 52, 40, 0.12); }
+body.na_darkui .na_ly3 .na_ly3_cards .na_ly3_card { --c-bg: #232328; --c-sh: 0 4px 12px rgba(0, 0, 0, 0.25); }
+body.na_darkui .na_ly3 .na_ly3_cards .na_ly3_card.on { --c-bg: #34343B; --c-sh: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 20px rgba(0, 0, 0, 0.4); }
+.na_ly3_card b { font-size: 14.5px; font-weight: 700; color: var(--na-ink); }
+.na_ly3_card.none b { color: var(--na-dim); }
+.na_ly3 .na_ly3_card small { margin-left: 0; font-size: 12px; color: var(--na-mute); white-space: normal; word-break: keep-all; }
+.na_ly3 .na_ly3_card.on small { font-weight: 400; }
+
+/* ---- the text card: tools, the text (or its editor), the ask pill */
+.na_ly3_body { flex: 1; display: flex; flex-direction: column; gap: 10px; margin-top: 12px; padding: 14px; border-color: transparent; box-shadow: 0 1px 2px rgba(70, 52, 40, 0.05), 0 6px 16px rgba(70, 52, 40, 0.07); }
+body.na_darkui .na_ly3_body { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 20px rgba(0, 0, 0, 0.35); }
+.na_ly3 .na_ly_tools { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: wrap; }
+/* 직접 고치기 · 한국어로: a fill one tone off the card so they read as buttons; the one that is on gets the accent edge */
+.na_ly3 .na_ly_tools .na_v2_pillbtn { gap: 5px; }
+/* the pills paint over the shared pill sweep (it carries an id), so these carry two */
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup .na_popup.na_ly3 .na_ly_tools .na_v2_pillbtn:not(#na_x):not(#na_y) { --c-bg: #EFE4DB; --c-fg: var(--na-ink); --c-r: 999px; --c-sh: none; --c-bw: 0; --c-bs: none; --c-bc: currentcolor; --c-bwt: 0; --c-bst: none; --c-bct: currentcolor; }
+body.na_darkui dialog.popup .na_popup.na_ly3 .na_ly_tools .na_v2_pillbtn:not(.on):not(#na_x):not(#na_y) { --c-bg: #3A3A41; --c-bc: currentcolor; --c-bct: currentcolor; }
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup .na_popup.na_ly3 .na_ly_tools .na_v2_pillbtn.on:not(#na_x):not(#na_y) { --c-bg: var(--na-accent-soft); --c-fg: var(--na-accent-ink, var(--na-accent)); --c-bw: 1px; --c-bs: solid; --c-bc: var(--na-accent); --c-bwt: 1px; --c-bst: solid; --c-bct: var(--na-accent); }
+.na_ly_tools .na_v2_pillbtn:disabled { opacity: 0.45; cursor: not-allowed; }
+.na_ly3 .na_ly_tools .na_ly_trinfo { flex: 1; min-width: 0; margin-left: auto; font-size: 11.5px; --axfs: 11.5px; color: var(--na-dim); --axfg: var(--na-dim)}
+.na_ly_full { display: block; width: 100%; box-sizing: border-box; margin: 0; padding: 10px 12px; border: 1px solid var(--na-line); border-radius: 12px; --axr: 12px; font-size: 0.929em; --axfs: 0.929em; line-height: 1.55; min-height: 96px}
+:is(.na_v2, #na_settings) .na_ly_pane textarea.text_pole.text_pole { display: block; width: 100%; box-sizing: border-box; margin: 0; --c-bw: 1px; --c-bs: solid; --c-bc: var(--na-line); --c-bwt: 1px; --c-bst: solid; --c-bct: var(--na-line); --c-r: 12px}
+.na_ly_pane textarea { resize: vertical; }
+:is(.na_v2, #na_settings) .na_ly_pane textarea.text_pole.text_pole { field-sizing: content; max-height: 50vh; }
+.na_ly_full { max-height: 40vh; overflow: auto; white-space: pre-wrap; }
+body:not(.na_darkui) .na_ly_full { background: transparent; color: #463428; --axfg: #463428}
+body:not(.na_darkui) :is(.na_v2, #na_settings) .na_ly_pane textarea.text_pole.text_pole { --c-bg: transparent; --c-fg: #463428; }
+body.na_darkui .na_ly_full { background: transparent; color: #ECEAE6; --axfg: #ECEAE6}
+body.na_darkui :is(.na_v2, #na_settings) .na_ly_pane textarea.text_pole.text_pole { --c-bg: transparent; --c-fg: #ECEAE6; }
+.na_ly_pane textarea[hidden] { display: none !important; }
+/* the text; the long version is .na_ly_view.na_ly_full, and the view's height and line spacing win over the field's */
+.na_ly_view { box-sizing: border-box; max-height: 50vh; overflow-y: auto; padding: 10px 12px; border: 1px solid var(--na-line); border-radius: 12px; --axr: 12px; font-size: 0.9em; --axfs: 0.9em; line-height: 1.6}
+.na_ly3 .na_ly_view { border: 0; padding: 0; font-size: 13px; --axfs: 13px}
+.na_ly_view[hidden] { display: none; }
+.na_ly_view p, .na_ly_view ul { margin: 0 0 6px; }
+.na_ly_view ul { padding-left: 1.1em; }
+.na_ly_empty { color: var(--na-dim); --axfg: var(--na-dim); font-size: 0.92em; --axfs: 0.92em}
+.na_ly3 > .na_ly_ask { margin-top: 10px; }
+.na_ly3 .na_ly_ask { border: 0; background: var(--na-card2); border-radius: 999px; --axr: 999px; padding: 4px 4px 4px 14px}
+body:not(.na_darkui) .na_ly3 > .na_ly_ask { background: #FCF6F1; box-shadow: 0 1px 2px rgba(70, 52, 40, 0.08); }
+body.na_darkui .na_ly3 .na_ly_ask { background: #2E2E34; }
+.na_ly3 .na_ly_ask:focus-within { box-shadow: 0 0 0 2px color-mix(in srgb, var(--na-accent) 35%, transparent); }
+.na_ly3 .na_ly_askgo { width: 34px; height: 34px; --c-bg: var(--na-card2); --c-fg: var(--na-mute); --c-r: 999px; }
+
+/* ---- 초안 모델로 만들기: quiet text under the card */
+.na_ly3_foot { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; }
+.na_ly3_foot small { flex: 1; min-width: 0; text-align: right; font-size: 11.5px; color: var(--na-dim); }
+.na_ly3 .na_ly3_tool { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; font: inherit; --axfs: inherit; --axff: inherit; font-size: 12.5px; --axfs: 12.5px; font-weight: 600; line-height: 1.5; cursor: pointer; white-space: nowrap; --c-fg: var(--na-mute); --c-r: 999px}
+.na_ly3_tool:disabled { opacity: 0.7; }
+
+/* ============ 섹션별 버전 v3 (docs/mockups/ext-fadepick C): a bar of what goes in now, then each section with its version as a
+   small menu; 꺼짐 rows dimmed. Colours: 원문 brown-grey, 짧게 orange, 요점 blue, 꺼짐 faint */
+.na_fp3 { gap: 0; }
+.na_fp3 { --u-long: #8A7A70; --u-short: #D9733A; --u-line: #6E9BD6; --u-off: #E5D5C9; }
+body.na_darkui .na_fp3 { --u-long: #9A989F; --u-short: #E08A55; --u-line: #8DB2E4; --u-off: #414148; }
+.na_fp3_card { border-color: transparent; box-shadow: 0 1px 2px rgba(70, 52, 40, 0.05), 0 6px 16px rgba(70, 52, 40, 0.07); }
+.na_fp3 > .na_v2_card { border-color: transparent; --c-bc: transparent; --c-bct: transparent; box-shadow: 0 1px 2px rgba(70, 52, 40, 0.05), 0 6px 16px rgba(70, 52, 40, 0.07); --c-sh: 0 1px 2px rgba(70, 52, 40, 0.05), 0 6px 16px rgba(70, 52, 40, 0.07); }
+body.na_darkui .na_fp3_card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 20px rgba(0, 0, 0, 0.35); }
+body.na_darkui .na_fp3 > .na_v2_card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 20px rgba(0, 0, 0, 0.35); --c-sh: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 20px rgba(0, 0, 0, 0.35); }
+.na_fp3_sum { margin-top: 14px; padding: 14px; }
+.na_fp3_sh { display: flex; justify-content: space-between; align-items: baseline; }
+.na_fp3_sh b { font-size: 13px; } .na_fp3_sh small { font-size: 12px; color: var(--na-dim); }
+.na_fp3_bar { display: flex; gap: 2px; height: 10px; margin-top: 10px; border-radius: 999px; --axr: 999px; overflow: hidden; background: var(--u-off)}
+.na_fp3_bar i { display: block; }
+.na_fp3_leg { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 11.5px; --axfs: 11.5px; color: var(--na-mute); --axfg: var(--na-mute)}
+.na_fp3_leg span { display: inline-flex; align-items: center; gap: 5px; }
+.na_fp3_leg i { width: 9px; height: 9px; border-radius: 3px; }
+:is(.na_fp3_bar, .na_fp3_leg) .u_long, .na_fp3_leg .u_long i { background: var(--u-long); }
+:is(.na_fp3_bar, .na_fp3_leg) .u_short, .na_fp3_leg .u_short i { background: var(--u-short); }
+:is(.na_fp3_bar, .na_fp3_leg) .u_line, .na_fp3_leg .u_line i { background: var(--u-line); }
+:is(.na_fp3_bar, .na_fp3_leg) .u_off, .na_fp3_leg .u_off i { background: var(--u-off); }
+.na_fp3_leg span[class] { background: none; }
+.na_fp3 .na_fp_filters { margin-top: 14px; } .na_fp3 .na_fp_list { max-height: none; overflow: visible; overscroll-behavior: auto; } .na_fp3 .na_fp3_card { flex: none; } /* the window scrolls, not the list: in the capped list the cards shrank to fit, so nothing overflowed and their rows were cut */
+.na_fp3 .na_fp_group { margin: 16px 4px 8px; font-size: 12px; --axfs: 12px; font-weight: 700; color: var(--na-dim); --axfg: var(--na-dim)}
+.na_fp3_card { padding: 0; overflow: hidden; }
+.na_fp3_row { display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
+.na_fp3_row + .na_fp3_row, .na_fp3_menu + .na_fp3_row { border-top: 1px solid var(--na-line2, var(--na-line)); }
+.na_fp3_row.off { opacity: 0.5; }
+.na_fp3_tt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.na_fp3_tt b { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.na_fp3_tt small { font-size: 11.5px; color: var(--na-dim); }
+.na_fp3_pick { flex: none; height: 28px; padding: 0 11px; border: 0; --c-bw: 0; --c-bs: none; --c-bc: currentcolor; --c-bwt: 0; --c-bst: none; --c-bct: currentcolor; border-radius: 999px; --axr: 999px; --c-r: 999px; background: var(--na-card2); --c-bg: var(--na-card2); font: inherit; --axfs: inherit; --axff: inherit; font-size: 12px; --axfs: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center}
+.na_fp3_pick.u_long { color: var(--u-long); --axfg: var(--u-long); --c-fg: var(--u-long)} .na_fp3_pick.u_short { color: var(--u-short); --axfg: var(--u-short); --c-fg: var(--u-short)} .na_fp3_pick.u_line { color: var(--u-line); --axfg: var(--u-line); --c-fg: var(--u-line)}
+.na_fp3_pick.off { background: transparent; --c-bg: transparent; color: var(--na-dim); --axfg: var(--na-dim); --c-fg: var(--na-dim); cursor: default}
+.na_fp3_menu { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0 14px 12px; padding: 4px; border-radius: 999px; --axr: 999px; background: var(--na-card2)}
+:is(.na_fp3_menu, .na_gr_abc) button { height: 32px; --c-bw: 0; --c-bs: none; --c-bc: currentcolor; --c-bwt: 0; --c-bst: none; --c-bct: currentcolor; --c-r: 999px; --c-bg: transparent; --c-fg: var(--na-mute); font: inherit; --axfs: inherit; --axff: inherit; font-size: 12.5px; --axfs: 12.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 3px}
+.na_fp3_menu button small { font-size: 10px; font-weight: 500; opacity: 0.7; }
+.na_fp3_menu button[data-miss] { --c-fg: var(--na-dim); }
+body:not(.na_darkui) :is(.na_fp3_menu, .na_gr_abc) button.on { background: #FFFFFF; --c-bg: #FFFFFF; color: var(--na-accent-ink); --axfg: var(--na-accent-ink); --c-fg: var(--na-accent-ink); box-shadow: 0 1px 2px rgba(70, 52, 40, 0.1); --c-sh: 0 1px 2px rgba(70, 52, 40, 0.1)}
+body.na_darkui :is(.na_fp3_menu, .na_gr_abc) button.on { background: #414148; --c-bg: #414148; color: #F0CF8E; --axfg: #F0CF8E; --c-fg: #F0CF8E}
+.na_fp3_more { display: flex; margin-top: 10px; }
+.na_fp3_more:has(.na_fp_make[hidden]) { display: none; }
+.na_gr_tg { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .na_gr_tg > span:first-child { display: flex; flex-direction: column; gap: 2px; } .na_gr_tg b { font-size: 13.5px; } .na_gr_was { font-size: 12px; color: var(--na-dim); font-variant-numeric: tabular-nums; } .na_gr_was.over { color: var(--na-bad); } .na_gr_step { display: inline-flex; align-items: center; gap: 6px; flex: none; } .na_gr_step .na_fd_btn { --c-r: 999px; border-radius: 999px; --axr: 999px; --c-bg: var(--na-card2); font-weight: 700; } .na_gr_step .na_cp_toval { min-width: 70px; font-size: 17px; --axfs: 17px; } .na_gr .na_gr_head { display: flex; justify-content: space-between; align-items: baseline; } .na_gr_head small { font-weight: 600; font-size: 11px; color: var(--na-dim); }
+.na_gr_abc { display: inline-flex; flex: none; gap: 2px; padding: 3px; border-radius: 999px; --axr: 999px; background: var(--na-card2); } .na_gr .na_gr_abc button { width: 26px; height: 24px; padding: 0; font-size: 12px; --axfs: 12px; font-weight: 700; --c-fg: var(--na-dim); } .na_gr_ver { flex: none; width: 30px; text-align: right; font-size: 11px; font-weight: 700; } .na_gr_ver.u_long { color: var(--u-long); } .na_gr_ver.u_short { color: var(--u-short); } .na_gr_ver.u_line { color: var(--u-line); } .na_gr .na_fp3_tt small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.na_fp3_tool { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; --c-bw: 0; --c-bs: none; --c-bc: currentcolor; --c-bwt: 0; --c-bst: none; --c-bct: currentcolor; --c-r: 999px; --c-bg: var(--na-card2); --c-fg: var(--na-ink); font: inherit; --axfs: inherit; --axff: inherit; font-size: 12.5px; --axfs: 12.5px; font-weight: 600; cursor: pointer}
+/* 섹션별 버전 › 여러 개 바꾸기: rows get a tick, a sheet at the bottom sets the picked ones at once */
+.na_fp3_fl { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; }
+.na_fp3 .na_fp3_fl .na_fp_filters { margin-top: 0; flex-wrap: nowrap; min-width: 0; }
+.na_fp3_allp input { position: absolute; opacity: 0; pointer-events: none; }
+.na_fp3_allck i { width: 9px; height: 2.5px; border-radius: 2px; background: var(--na-accent); }
+.na_fp3_multi { flex: none; font-size: 12.5px; --axfs: 12.5px; font-weight: 700; --c-fg: var(--na-accent-ink)}
+.na_fp3_row.pickable { cursor: pointer; }
+.na_fp3_row.pickable .na_fp3_pick { pointer-events: none; }
+.na_fp3_row.picked { background: color-mix(in srgb, var(--na-accent) 7%, transparent); }
+.na_fp3_ck { width: 20px; height: 20px; box-sizing: border-box; flex: none; border-radius: 6px; --axr: 6px; border: 2px solid var(--na-line); display: grid; place-items: center; color: #fff; --axfg: #fff}
+.na_fp3_ck.on { border: 0; --c-bw: 0; --c-bs: none; --c-bc: currentcolor; --c-bwt: 0; --c-bst: none; --c-bct: currentcolor; background: var(--na-accent); --c-bg: var(--na-accent); }
+.na_fp3_bulk { position: sticky; bottom: 0; z-index: 3; margin: 12px -4px 0; padding: 12px 14px; border-radius: 20px; --axr: 20px; background: var(--na-card); box-shadow: 0 -6px 20px rgba(70, 52, 40, 0.12), 0 1px 2px rgba(70, 52, 40, 0.06)}
+body.na_darkui .na_fp3_bulk { box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45); }
+.na_fp3_bulk[hidden] { display: none; }
+.na_fp3_bh { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.na_fp3_allp { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; --axfs: 13px; font-weight: 700; cursor: pointer}
+.na_fp3_bh small { font-size: 12px; color: var(--na-dim); }
+.na_fp3_set { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.na_fp3_set button { height: 38px; --c-bw: 0; --c-bs: none; --c-bc: currentcolor; --c-bwt: 0; --c-bst: none; --c-bct: currentcolor; --c-r: 999px; --c-bg: var(--na-card2); --c-fg: var(--na-ink); font: inherit; --axfs: inherit; --axff: inherit; font-size: 13px; --axfs: 13px; font-weight: 700; cursor: pointer}
+.na_fp3_set button:not(:disabled):hover { --c-bg: var(--na-accent); --c-fg: var(--na-onaccent, #fff); }
+.na_fp3_set button:disabled { opacity: 0.45; cursor: default; }
+
+/* ============ 다른 채팅에서 가져오기 v3 (docs/mockups/ext-chatpick B): checked on open, archive chats first, the picked one
+   shown with its numbers and last section, the bottom button brings it in */
+.na_cp3 { gap: 0; }
+.na_cp3 > .na_v2_card { border-color: transparent; --c-bc: transparent; --c-bct: transparent; padding: 0; overflow: hidden; box-shadow: 0 1px 2px rgba(70, 52, 40, 0.05), 0 6px 16px rgba(70, 52, 40, 0.07); --c-sh: 0 1px 2px rgba(70, 52, 40, 0.05), 0 6px 16px rgba(70, 52, 40, 0.07); }
+body.na_darkui .na_cp3 > .na_v2_card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 20px rgba(0, 0, 0, 0.35); --c-sh: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 20px rgba(0, 0, 0, 0.35); }
+.na_cp3_sect { display: flex; align-items: baseline; justify-content: space-between; width: 100%; margin: 16px 4px 8px; padding: 0; border: 0; --c-bw: 0; --c-bs: none; --c-bc: currentcolor; --c-bwt: 0; --c-bst: none; --c-bct: currentcolor; background: none; --c-bg: none; color: var(--na-dim); --axfg: var(--na-dim); --c-fg: var(--na-dim); font: inherit; --axfs: inherit; --axff: inherit; font-size: 12.5px; --axfs: 12.5px; font-weight: 700; text-align: left}
+button.na_cp3_sect { cursor: pointer; width: calc(100% - 8px); }
+.na_cp3_sect small { font-size: 12px; font-weight: 600; }
+.na_cp3_row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border: 0; --c-bw: 0; --c-bs: none; --c-bc: currentcolor; --c-bwt: 0; --c-bst: none; --c-bct: currentcolor; background: transparent; --c-bg: transparent; color: var(--na-ink); --axfg: var(--na-ink); --c-fg: var(--na-ink); font: inherit; --axfs: inherit; --axff: inherit; text-align: left; cursor: pointer}
+.na_cp3_row + .na_cp3_row { border-top: 1px solid var(--na-line2, var(--na-line)); --c-bwt: 1px; --c-bst: solid; --c-bct: var(--na-line2, var(--na-line)); }
+.na_cp3_row.on { background: color-mix(in srgb, var(--na-accent) 8%, transparent); --c-bg: color-mix(in srgb, var(--na-accent) 8%, transparent); }
+.na_cp3_row.off { cursor: default; }
+.na_cp3_av { width: 38px; height: 38px; border-radius: 12px; --axr: 12px; display: grid; place-items: center; flex: none; background: var(--na-accent-soft); color: var(--na-accent-fg, var(--na-accent)); --axfg: var(--na-accent-fg, var(--na-accent))}
+.na_cp3_av.off { background: var(--na-card2); color: var(--na-dim); --axfg: var(--na-dim)}
+.na_cp3_tt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.na_cp3_tt b { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.na_cp3_row.off .na_cp3_tt b { color: var(--na-dim); }
+.na_cp3_tt small { font-size: 11.5px; color: var(--na-dim); }
+.na_cp3_tok { flex: none; height: 28px; display: inline-flex; align-items: center; padding: 0 11px; border-radius: 999px; --axr: 999px; background: var(--na-card2); font-size: 12px; --axfs: 12px; font-weight: 700}
+.na_cp3_view { margin-top: 10px; padding: 14px !important; display: flex; flex-direction: column; gap: 10px; }
+.na_cp3_vh { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.na_cp3_vh b { font-size: 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.na_cp3_vh small { flex: none; font-size: 12px; color: var(--na-dim); }
+.na_cp3_stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.na_cp3_stats div { padding: 10px 12px; border-radius: 12px; background: var(--na-card2); display: flex; flex-direction: column; gap: 1px; }
+.na_cp3_stats b { font-size: 16px; font-variant-numeric: tabular-nums; }
+.na_cp3_stats small { font-size: 11px; color: var(--na-dim); }
+.na_cp3_prev { padding: 10px 12px; border-radius: 12px; --axr: 12px; background: var(--na-card2); font-family: ui-monospace, var(--monoFontFamily, monospace); --axff: ui-monospace, var(--monoFontFamily, monospace); font-size: 11.5px; --axfs: 11.5px; line-height: 1.55; color: var(--na-mute); --axfg: var(--na-mute); white-space: pre-wrap; max-height: 120px; overflow: hidden}
+.na_cp3_note { display: block; margin: 12px 4px 0; font-size: 12px; --axfs: 12px; color: var(--na-dim); --axfg: var(--na-dim)}
+dialog.popup:has(.na_cp3) .popup-button-ok.disabled { --k-op: 0.5; pointer-events: none; }
+

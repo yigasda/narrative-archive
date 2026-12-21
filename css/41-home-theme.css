@@ -1,0 +1,176 @@
+/* ============ home tab: keeps the original theme-based look (it was not part of the mockup redesign).
+   The light-theme mockup palette is undone here; the shared fixes above skip the home pane with :where(). */
+body:not(.na_darkui) #na_settings :is(.inline-drawer-header, #na_meter, .na_nav, .na_tab_pane[data-pane="home"]) {
+    --na-accent: var(--SmartThemeQuoteColor, #c9814b);
+    --na-line: color-mix(in srgb, var(--SmartThemeBodyColor, #888) 15%, transparent);
+    --na-soft: color-mix(in srgb, var(--SmartThemeBodyColor, #888) 7%, transparent);
+    --na-softer: color-mix(in srgb, var(--SmartThemeBodyColor, #888) 4%, transparent);
+    --na-accent-soft: color-mix(in srgb, var(--na-accent) 16%, transparent);
+    --na-raw: color-mix(in srgb, var(--SmartThemeBodyColor, #888) 38%, transparent);
+    --na-warn: var(--warning, #d9822b);
+    --na-card: color-mix(in srgb, var(--SmartThemeBodyColor, #888) 5%, transparent);
+    --na-card2: color-mix(in srgb, var(--SmartThemeBodyColor, #888) 9%, transparent);
+    --na-dim: color-mix(in srgb, var(--SmartThemeBodyColor, #888) 64%, transparent);
+    --na-bad: #c4362a; --na-bad-soft: color-mix(in srgb, #c4362a 13%, transparent);
+    --na-accent-ink: initial; --na-line2: initial; --na-mute: initial; --na-sub: initial; --na-ink: initial; --na-paper: initial;
+    --na-ok: initial; --na-ok-soft: initial; --na-amber: initial; --na-amber-soft: initial; --na-purple: initial; --na-purple-soft: initial;
+}
+body.na_darkui #na_settings :is(.inline-drawer-header, #na_meter, .na_nav, .na_tab_pane[data-pane="home"]) {
+    --na-accent: #E9DFCF;
+    --na-line: color-mix(in srgb, #ECEAE6 15%, transparent);
+    --na-soft: color-mix(in srgb, #ECEAE6 7%, transparent);
+    --na-softer: color-mix(in srgb, #ECEAE6 4%, transparent);
+    --na-accent-soft: #2E2E34;
+    --na-raw: color-mix(in srgb, #ECEAE6 38%, transparent);
+    --na-warn: #E0A245;
+    --na-card: color-mix(in srgb, #ECEAE6 5%, transparent);
+    --na-card2: color-mix(in srgb, #ECEAE6 9%, transparent);
+    --na-dim: color-mix(in srgb, #ECEAE6 64%, transparent);
+    --na-bad: #C4473B; --na-bad-soft: #2E2E34;
+    --na-accent-ink: initial; --na-line2: initial; --na-mute: initial; --na-sub: initial; --na-ink: initial; --na-paper: initial;
+    --na-ok: initial; --na-ok-soft: initial; --na-amber: initial; --na-amber-soft: initial; --na-purple: initial; --na-purple-soft: initial;
+}
+body:not(.na_darkui) #na_settings :is(.inline-drawer-header, #na_meter, .na_nav, .na_tab_pane[data-pane="home"]) .na_v2 {
+    --na-line: color-mix(in srgb, var(--SmartThemeBodyColor, #888) 14%, transparent);
+}
+body.na_darkui #na_settings :is(.inline-drawer-header, #na_meter, .na_nav, .na_tab_pane[data-pane="home"]) .na_v2 {
+    --na-line: color-mix(in srgb, #ECEAE6 14%, transparent);
+}
+
+/* ============ timeline ⋯ menu: one row of equal pills (list view · find & replace · heading check), chips below */
+.na_tl.na_tlb_open .na_tlb_menu { flex-wrap: wrap; align-items: center; gap: 6px; }
+.na_tlb_menu .na_v2_pillbtn, .na_tlb_menu .na_hc_status { display: inline-flex; align-items: center; gap: 5px; height: 30px; box-sizing: border-box; padding: 0 12px; border-radius: 999px; --axr: 999px; --c-r: 999px; border: 1px solid var(--na-line); --c-bw: 1px; --c-bs: solid; --c-bc: var(--na-line); --c-bwt: 1px; --c-bst: solid; --c-bct: var(--na-line); background: var(--na-card); --c-bg: var(--na-card); color: inherit; --axfg: inherit; --c-fg: inherit; font: inherit; --axfs: inherit; --axff: inherit; font-size: 0.82em; --axfs: 0.82em; line-height: 1; cursor: pointer; white-space: nowrap}
+.na_tlb_menu .na_hc_status.ok { color: color-mix(in srgb, #2e8b57 80%, var(--SmartThemeBodyColor, #222)); --axfg: color-mix(in srgb, #2e8b57 80%, var(--SmartThemeBodyColor, #222)); --c-fg: color-mix(in srgb, #2e8b57 80%, var(--SmartThemeBodyColor, #222))}
+body:not(.na_darkui) .na_tlb_menu .na_hc_status.ok { color: #2E7D4F; --axfg: #2E7D4F; --c-fg: #2E7D4F}
+body.na_darkui .na_tlb_menu .na_hc_status.ok { color: #74C292; --axfg: #74C292; --c-fg: #74C292}
+.na_tlb_menu .na_hc_status.bad { --c-fg: var(--na-warn); --c-bc: color-mix(in srgb, var(--na-warn) 40%, transparent); --c-bct: color-mix(in srgb, var(--na-warn) 40%, transparent); font-weight: 600; }
+.na_tlb_hc:empty { display: none; }
+.na_tlb_hc { display: contents; }
+.na_tl:not(.na_darkui) .na_tlb_menu .na_v2_pillbtn, .na_tl:not(.na_darkui) .na_tlb_menu .na_hc_status { background: var(--tl-bg); --c-bg: var(--tl-bg); border-color: var(--tl-line); --c-bc: var(--tl-line); --c-bct: var(--tl-line); }
+.na_tl.na_darkui .na_tlb_menu .na_v2_pillbtn, .na_tl.na_darkui .na_tlb_menu .na_hc_status { background: var(--tl-bg); --c-bg: var(--tl-bg); border-color: var(--tl-line); --c-bc: var(--tl-line); --c-bct: var(--tl-line); }
+/* the search field's own input never draws a box of its own (theme text_pole styles) */
+/* every search field (archive cards, quote bank, editor find bar): the wrap is the box,
+   the input inside stays see-through even when a theme or theme extension paints inputs */
+:is(#na_settings, .na_popup) :is(.na_search_wrap, .na_find_field) input, :is(#na_settings, .na_popup) :is(.na_search_wrap, .na_find_field) input:is(:focus, :hover) {
+    background: transparent;
+    --c-bg: transparent;
+    background-color: transparent;
+    --c-bg: transparent;
+    background-image: none;
+    border: 0;
+    --c-bw: 0;
+    --c-bs: none;
+    --c-bc: currentcolor;
+    --c-bwt: 0;
+    --c-bst: none;
+    --c-bct: currentcolor;
+    border-radius: 0;
+    --c-r: 0;
+    box-shadow: none;
+    --c-sh: none;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+:is(#na_settings, .na_popup) :is(.na_search_wrap, .na_find_field) input::-webkit-search-decoration { -webkit-appearance: none; }
+
+/* ============ the extension's own header bar in SillyTavern's extension list: the panel's base colour
+   (the same as under the tool boxes) instead of the stock gradient, so bar and panel read as one piece */
+/* the drawer header in the extension list: our own bar, except under Blue Lemonade (body.salty), whose list rows it then matches */
+body:not(.na_darkui):not(.salty) #na_settings > .inline-drawer > .inline-drawer-toggle.inline-drawer-header {
+    background: #F0E4DB; background-image: none; border: 1px solid #F0E4DB; border-radius: 14px; --axr: 14px;
+    padding: 6px 12px; box-shadow: none; color: #463428; --axfg: #463428}
+body.na_darkui:not(.salty) #na_settings > .inline-drawer > .inline-drawer-toggle.inline-drawer-header {
+    background: #17171A; background-image: none; border: 1px solid #17171A; border-radius: 14px; --axr: 14px;
+    padding: 6px 12px; box-shadow: none; color: #ECEAE6; --axfg: #ECEAE6}
+body:not(.na_darkui):not(.salty) #na_settings > .inline-drawer > .inline-drawer-toggle.inline-drawer-header:hover { filter: none; background: #EADCD1; border-color: #EADCD1; }
+body.na_darkui:not(.salty) #na_settings > .inline-drawer > .inline-drawer-toggle.inline-drawer-header:hover { filter: none; background: #232328; border-color: #232328; }
+body:not(.na_darkui):not(.salty) #na_settings > .inline-drawer > .inline-drawer-toggle.inline-drawer-header .inline-drawer-icon { color: #8A7A70; --axfg: #8A7A70}
+body.na_darkui:not(.salty) #na_settings > .inline-drawer > .inline-drawer-toggle.inline-drawer-header .inline-drawer-icon { color: #9A989F; --axfg: #9A989F}
+/* open (SillyTavern flips the icon to .up): the bar sits flush on the panel, no 5px gap, square lower corners,
+   and the panel's top corners square too, so there are no notches at either end */
+body:not(.salty) #na_settings > .inline-drawer:has(> .inline-drawer-header .inline-drawer-icon.up) > .inline-drawer-toggle.inline-drawer-header { margin-bottom: 0; border-radius: 14px 14px 0 0; --axr: 14px 14px 0 0}
+#na_settings > .inline-drawer:has(> .inline-drawer-header .inline-drawer-icon.up) > .inline-drawer-content { margin-top: 0; border-radius: 0 0 14px 14px; --axr: 0 0 14px 14px}
+
+/* ============ dark themes: the light mockup palette, darkened. Every light-only rule above has a body.na_darkui twin
+   right after it with the colours mapped (cream → warm dark brown, brown ink → cream, accents brighter).
+   The panel and popups sit on a warm dark base so the cards read as one family with the light look. */
+/* the theme's own page and text colours, warmed, for the rules that borrow them (active tabs, face rings, sticky bars) */
+body.na_darkui :is(#na_settings, dialog.popup:has(.na_popup, #na_settings)) {
+    --SmartThemeBodyColor: #E8E6E2; --SmartThemeEmColor: #9A989F; --SmartThemeQuoteColor: #E9DFCF;
+    --SmartThemeBlurTintColor: #17171A; --SmartThemeChatTintColor: #2A2A30; --SmartThemeBorderColor: rgba(239, 227, 216, 0.18);
+    --SmartThemeShadowColor: rgba(0, 0, 0, 0.4); --SmartThemeCheckboxTickColor: #17171A; color: var(--SmartThemeBodyColor);
+}
+body.na_darkui #na_settings > .inline-drawer > .inline-drawer-content { border-radius: 0 0 14px 14px; --axr: 0 0 14px 14px}
+body.na_darkui .na_face_btn > i { background: var(--na-fill); color: var(--na-onfill); }
+body.na_darkui .na_popup :where(.text_pole) { background: #2A2A30; border: 1px solid #45454D; color: #ECEAE6; }
+
+/* ============ the extension's own theme (설정 › 테마), whatever SillyTavern's theme is. Inside the panel and its popups
+   the theme colours SillyTavern's rules read are swapped for the chosen palette's, and both sit on their own base. */
+body:not(.na_darkui) :is(#na_settings, dialog.popup:has(.na_popup, #na_settings)) {
+    --SmartThemeBodyColor: #463428; --SmartThemeEmColor: #786455; --SmartThemeQuoteColor: #B85C1E;
+    --SmartThemeBlurTintColor: #F0E4DB; --SmartThemeChatTintColor: #ECE0D6; --SmartThemeBorderColor: rgba(120, 90, 60, 0.25);
+    --SmartThemeShadowColor: rgba(0, 0, 0, 0.1); --SmartThemeCheckboxTickColor: #F7EEE7; color: var(--SmartThemeBodyColor);
+}
+body:not(.na_darkui) #na_settings > .inline-drawer > .inline-drawer-content { border-radius: 0 0 14px 14px; --axr: 0 0 14px 14px}
+body:not(.na_darkui) .na_popup :where(.text_pole) { background: #F2E9E2; border: 1px solid #E5D5C9; color: #463428; }
+
+/* 설정 › 테마: two round swatches */
+.na_theme_pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; }
+.na_theme_opt { position: relative; display: flex; align-items: center; gap: 10px; min-width: 0; padding: 10px 12px; --c-r: 14px; --c-bw: 1.5px; --c-bs: solid; --c-bc: var(--na-line); --c-bwt: 1.5px; --c-bst: solid; --c-bct: var(--na-line); --c-bg: var(--na-card2); cursor: pointer; }
+.na_theme_opt input { position: absolute; opacity: 0; pointer-events: none; }
+.na_theme_sw { flex: none; width: 30px; height: 30px; border-radius: 50%; --axr: 50%; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12)}
+.na_theme_sw.light { background: linear-gradient(135deg, #F7EEE7 0 50%, #B8541F 50% 100%); }
+.na_theme_sw.dark { background: linear-gradient(135deg, #232328 0 50%, #E9DFCF 50% 100%); }
+.na_theme_txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.na_theme_txt b { font-weight: 600; }
+.na_theme_txt small { color: var(--na-dim); font-size: 0.8em; }
+.na_theme_opt:has(input:checked) { --c-bc: var(--na-accent); --c-bct: var(--na-accent); }
+.na_theme_opt:has(input:checked) .na_theme_sw { box-shadow: 0 0 0 2px var(--na-card2), 0 0 0 4px var(--na-accent); }
+.na_theme_opt:has(input:checked) .na_theme_txt b { color: var(--na-accent-ink, var(--na-accent)); }
+.na_theme_opt:has(input:focus-visible) { outline: 2px solid var(--na-accent); outline-offset: 2px; }
+
+/* 도감: cover colour picker and the editable one-line quote */
+.na_pb_coverbtn { position: absolute; top: 10px; right: 10px; z-index: 1; width: 30px; height: 30px; display: grid; place-items: center; padding: 0; --c-bw: 0; --c-bs: none; --c-bc: currentcolor; --c-bwt: 0; --c-bst: none; --c-bct: currentcolor; --c-r: 50%; --c-bg: rgba(0, 0, 0, 0.22); --c-fg: #fff; cursor: pointer; }
+.na_pb_coverbtn:hover, .na_pb_coverbtn.on { background: rgba(0, 0, 0, 0.4); --c-bg: rgba(0, 0, 0, 0.4); }
+.na_pb_covers { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin: 8px 0 4px; }
+.na_pb_sw { position: relative; flex: none; width: 26px; height: 26px; padding: 0; --c-bw: 0; --c-bs: none; --c-bc: currentcolor; --c-bwt: 0; --c-bst: none; --c-bct: currentcolor; --c-r: 50%; --c-bg: var(--c); --c-sh: inset 0 0 0 1px rgba(0, 0, 0, 0.15); cursor: pointer; }
+.na_pb_sw.on { box-shadow: 0 0 0 2px var(--na-card), 0 0 0 4px var(--na-accent); --c-sh: 0 0 0 2px var(--na-card), 0 0 0 4px var(--na-accent); }
+.na_pb_swpick { --c-bg: radial-gradient(circle, var(--c) 0 38%, transparent 41%), conic-gradient(#d9534f, #e8a33d, #d8c84a, #5ea35a, #4a8bc4, #7a5ab8, #d9534f); }
+.na_pb_swpick input { position: absolute; inset: 0; width: 100%; height: 100%; --c-bw: 0; --c-bs: none; --c-bc: currentcolor; --c-bwt: 0; --c-bst: none; --c-bct: currentcolor; opacity: 0; cursor: pointer}
+button.na_pb_quote { max-width: 100%; padding: 2px 8px; --c-bw: 0; --c-bs: none; --c-bc: currentcolor; --c-bwt: 0; --c-bst: none; --c-bct: currentcolor; --c-r: 8px; --c-bg: none; font: inherit; --axfs: inherit; --axff: inherit; --c-fg: var(--na-dim); cursor: pointer}
+.na_people button.na_pb_quote { font-size: 0.893em; --axfs: 0.893em}
+button.na_pb_quote:hover { --c-bg: var(--na-card2); }
+.na_pb_quote_add { font-size: 0.82em; --axfs: 0.82em}
+.na_pb_lineedit { align-self: stretch; display: flex; flex-direction: column; gap: 6px; margin: 4px 0 2px; text-align: left; }
+.na_pb_lineedit small { color: var(--na-dim); font-size: 0.8em; }
+.na_pb_lineedit .text_pole { margin: 0; }
+.na_pb_linepick { display: flex; flex-direction: column; gap: 4px; max-height: 180px; overflow: auto; }
+.na_pb_linepick button { padding: 7px 10px; --c-bw: 1px; --c-bs: solid; --c-bc: var(--na-line); --c-bwt: 1px; --c-bst: solid; --c-bct: var(--na-line); --c-r: 10px; --c-bg: var(--na-card2); font: inherit; --axfs: inherit; --axff: inherit; font-size: 0.88em; --axfs: 0.88em; --c-fg: inherit; text-align: left; cursor: pointer}
+.na_pb_linepick button.on { border-color: var(--na-accent); --c-bc: var(--na-accent); --c-bct: var(--na-accent); color: var(--na-accent-ink, var(--na-accent)); --axfg: var(--na-accent-ink, var(--na-accent)); --c-fg: var(--na-accent-ink, var(--na-accent))}
+.na_pb_linebtns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+
+
+/* custom API: one grouped box (주소 · API 키 · 모델), the loaded model list drops below it */
+.na_cc { gap: 8px; }
+.na_cc_box { border: 1px solid var(--na-line); border-radius: 14px; --axr: 14px; background: var(--na-card2); overflow: hidden}
+.na_cc_row { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; padding: 0 6px 0 12px; cursor: text; }
+.na_cc_row + .na_cc_row { border-top: 1px solid var(--na-line2, var(--na-line)); --c-bwt: 1px; --c-bst: solid; --c-bct: var(--na-line2, var(--na-line)); }
+.na_cc_row:focus-within { background: color-mix(in srgb, var(--na-accent) 6%, transparent); --c-bg: color-mix(in srgb, var(--na-accent) 6%, transparent); }
+.na_cc_lbl { flex: none; width: 4.2em; font-size: 0.86em; --axfs: 0.86em; color: var(--na-dim); --axfg: var(--na-dim)}
+#na_settings .na_cc_row input.text_pole { flex: 1; width: auto; min-width: 0; height: 40px; margin: 0; padding: 0 !important; --c-bw: 0; --c-bs: none; --c-bc: currentcolor; --c-bwt: 0; --c-bst: none; --c-bct: currentcolor; --c-r: 0; --c-bg: transparent; --c-sh: none; outline: none; --c-fg: inherit}
+#na_settings .na_cc_row select.na_cc_sel { flex: 1; width: auto; min-width: 0; height: 40px; margin: 0; padding: 0; --c-bw: 0; --c-bs: none; --c-bc: currentcolor; --c-bwt: 0; --c-bst: none; --c-bct: currentcolor; --c-r: 0; --c-bg: transparent; --c-sh: none; --c-fg: inherit; cursor: pointer}
+.na_cc_hint { display: block; padding: 2px 4px; font-size: 0.78em; --axfs: 0.78em; line-height: 1.45; color: var(--hm-warn, var(--na-warn)); --axfg: var(--hm-warn, var(--na-warn))}
+.na_cc_hint[hidden] { display: none; }
+.na_cc_eye { flex: none; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; --c-bw: 0; --c-bs: none; --c-bc: currentcolor; --c-bwt: 0; --c-bst: none; --c-bct: currentcolor; --c-r: 8px; --c-bg: none; --c-fg: var(--na-dim); cursor: pointer; }
+.na_cc_eye:hover { --c-fg: inherit; --c-bg: var(--na-card); }
+.na_cc_load { flex: none; display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 11px; --c-bw: 0; --c-bs: none; --c-bc: currentcolor; --c-bwt: 0; --c-bst: none; --c-bct: currentcolor; --c-r: 999px; --c-bg: var(--na-accent); --c-fg: var(--na-onaccent, #fff); font: inherit; --axfs: inherit; --axff: inherit; font-size: 0.8em; --axfs: 0.8em; font-weight: 600; white-space: nowrap; cursor: pointer}
+.na_cc_load:disabled { opacity: 0.75; cursor: wait; }
+.na_cc_models { max-height: 240px; overflow-y: auto; padding: 4px; border: 1px solid var(--na-line); border-radius: 14px; --axr: 14px; background: var(--na-card); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08)}
+.na_cc_models[hidden] { display: none; }
+.na_cc_opt { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 9px 10px; --c-bw: 0; --c-bs: none; --c-bc: currentcolor; --c-bwt: 0; --c-bst: none; --c-bct: currentcolor; --c-r: 10px; --c-bg: none; --c-fg: inherit; font: inherit; --axfs: inherit; --axff: inherit; font-size: 0.88em; --axfs: 0.88em; text-align: left; cursor: pointer}
+.na_cc_opt span { min-width: 0; overflow-wrap: anywhere; font-family: var(--monoFontFamily, ui-monospace, monospace); font-size: 0.95em; --axfs: 0.95em}
+.na_cc_opt:hover { --c-bg: var(--na-card2); }
+.na_cc_opt.on { background: var(--na-accent-soft); --c-bg: var(--na-accent-soft); color: var(--na-accent-ink, var(--na-accent)); --axfg: var(--na-accent-ink, var(--na-accent)); --c-fg: var(--na-accent-ink, var(--na-accent)); font-weight: 600}
+.na_cc_none { padding: 10px; font-size: 0.82em; --axfs: 0.82em; color: var(--na-dim); --axfg: var(--na-dim)}
+

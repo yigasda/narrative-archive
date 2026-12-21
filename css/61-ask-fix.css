@@ -1,0 +1,86 @@
+/* ============ 아카이브에 질문 v3 (docs/mockups/ext-ask): first a welcome with suggested questions; then a chat — my line
+   peach on the right, the answer a card with the sections it leaned on as rows under it; the input in a round field;
+   보낼 범위 as 맞는 섹션만 | 아카이브 전체 */
+.na_ask2.na_ask3_new .na_ask_log, .na_ask2:not(.na_ask3_new) .na_ask3_empty, .na_ask2.na_ask3_new .na_ask3_chips { display: none; }
+.na_ask3_empty { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.na_ask3_hello { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 24px 0; text-align: center; }
+.na_ask3_hello b { font-size: 15px; color: var(--na-ink); }
+.na_ask3_hello small { font-size: 12.5px; color: var(--na-dim); }
+.na_ask3_big { width: 52px; height: 52px; margin-bottom: 8px; border-radius: 999px; --axr: 999px; display: flex; align-items: center; justify-content: center; background: var(--na-accent-soft); color: var(--na-accent-fg, var(--na-accent)); --axfg: var(--na-accent-fg, var(--na-accent))}
+.na_ask3_sect { margin: 0 4px 8px; font-size: 12.5px; --axfs: 12.5px; font-weight: 700; color: var(--na-dim); --axfg: var(--na-dim)}
+.na_ask2 .na_ask3_sugs { padding: 0; overflow: hidden; display: flex; flex-direction: column; border-color: transparent; box-shadow: 0 1px 2px rgba(70, 52, 40, 0.05), 0 6px 16px rgba(70, 52, 40, 0.07); }
+.na_ask2 .na_ask3_sugs button { display: flex; align-items: center; gap: 12px; width: 100%; margin: 0; padding: 12px 14px; --c-bw: 0; --c-bs: none; --c-bc: currentcolor; --c-bwt: 0; --c-bst: none; --c-bct: currentcolor; --c-r: 0; --c-bg: transparent; --c-fg: var(--na-ink); font: inherit; --axfs: inherit; --axff: inherit; font-size: 14px; --axfs: 14px; text-align: left; cursor: pointer}
+.na_ask2 .na_ask3_sugs button + button { --c-bwt: 1px; --c-bst: solid; --c-bct: var(--na-line2, var(--na-line)); }
+.na_ask3_si { width: 30px; height: 30px; border-radius: 10px; --axr: 10px; display: flex; align-items: center; justify-content: center; flex: none; background: var(--na-accent-soft); color: var(--na-accent-fg, var(--na-accent)); --axfg: var(--na-accent-fg, var(--na-accent))}
+/* the answer card with its source rows */
+.na_ask2 .na_ask2_ans { gap: 0; border-radius: 18px 18px 18px 4px; --axr: 18px 18px 18px 4px; overflow: hidden; background: var(--na-card); box-shadow: 0 1px 2px rgba(70, 52, 40, 0.05), 0 6px 16px rgba(70, 52, 40, 0.07)}
+.na_ask2 .na_ask2_ans .na_ask_a { border: 0; border-radius: 0; --axr: 0; background: transparent; box-shadow: none}
+.na_ask2 .na_ask2_cites { flex-direction: column; flex-wrap: nowrap; gap: 0; }
+.na_ask2 .na_ask2_cite.na_ask3_src { display: flex; align-items: stretch; gap: 10px; width: 100%; margin: 0; padding: 11px 14px; border: 0; --c-bw: 0; --c-bs: none; --c-bc: currentcolor; --c-bwt: 0; --c-bst: none; --c-bct: currentcolor; border-top: 1px solid var(--na-line2, var(--na-line)); --c-bwt: 1px; --c-bst: solid; --c-bct: var(--na-line2, var(--na-line)); border-radius: 0; --axr: 0; --c-r: 0; background: transparent; --c-bg: transparent; color: var(--na-mute); --axfg: var(--na-mute); --c-fg: var(--na-mute); font: inherit; --axfs: inherit; --axff: inherit; text-align: left; cursor: pointer}
+.na_ask3_src > i { width: 4px; border-radius: 3px; flex: none; background: #E6B79A; }
+body.na_darkui .na_ask3_src > i { background: #8A7A55; }
+.na_ask3_src > span { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.na_ask3_src b { font-size: 13px; font-weight: 700; color: var(--na-ink); }
+.na_ask3_src small { font-size: 12.5px; line-height: 1.45; color: var(--na-sub, var(--na-dim)); opacity: 1; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.na_ask2 .na_ask2_cite.na_ask3_src.on b { color: var(--na-accent-ink); }
+.na_ask2 .na_ask2_ans .na_ask_src { margin: 0 14px 12px; }
+/* input and options */
+.na_popup.na_ask2 .na_ask2_input { border: 0; border-radius: 999px; --axr: 999px; padding: 5px 5px 5px 16px; box-shadow: 0 1px 2px rgba(70, 52, 40, 0.06), 0 4px 12px rgba(70, 52, 40, 0.06)}
+.na_popup.na_ask2 .na_ask_go { border-radius: 999px; --axr: 999px; --c-r: 999px}
+.na_ask3_opt { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: -4px; padding: 0 4px; }
+.na_ask3_opt .na_ask_info { min-width: 0; font-size: 12px; --axfs: 12px; color: var(--na-dim); --axfg: var(--na-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis}
+.na_ask3_seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; --axr: 999px; background: var(--na-card2); flex: none}
+.na_ask3_seg button { padding: 4px 10px; --c-bw: 0; --c-bs: none; --c-bc: currentcolor; --c-bwt: 0; --c-bst: none; --c-bct: currentcolor; --c-r: 999px; --c-bg: transparent; --c-fg: var(--na-mute); font: inherit; --axfs: inherit; --axff: inherit; font-size: 12px; --axfs: 12px; font-weight: 600; cursor: pointer}
+body:not(.na_darkui) .na_ask3_seg button.on { background: #FFFFFF; --c-bg: #FFFFFF; color: var(--na-accent-ink); --axfg: var(--na-accent-ink); --c-fg: var(--na-accent-ink); box-shadow: 0 1px 2px rgba(70, 52, 40, 0.1); --c-sh: 0 1px 2px rgba(70, 52, 40, 0.1)}
+body.na_darkui .na_ask3_seg button.on { background: #414148; --c-bg: #414148; color: #F0CF8E; --axfg: #F0CF8E; --c-fg: #F0CF8E}
+body.na_darkui .na_ask2 .na_ask2_ans { background: #232328; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 20px rgba(0, 0, 0, 0.35); }
+
+/* ============ 고쳐 달라고 하기 v3 (one section; same parts as 아카이브에 추가): the section card with 원래 | 바뀐 부분 and
+   한국어로 보기, AI로 고치기 as a small chat (the bubbles are .na_ap3_me / .na_ap3_ai), 처음으로 · 적용 at the bottom */
+.na_sf.na_sf3 { gap: 0; }
+.na_sf3_head { display: flex; align-items: flex-start; gap: 8px; }
+.na_sf3_head .na_v2_title { flex: 1; min-width: 0; }
+.na_sf3 > .na_v2_card { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-color: transparent; --c-bc: transparent; --c-bct: transparent; box-shadow: 0 1px 2px rgba(70, 52, 40, 0.05), 0 6px 16px rgba(70, 52, 40, 0.07); --c-sh: 0 1px 2px rgba(70, 52, 40, 0.05), 0 6px 16px rgba(70, 52, 40, 0.07); }
+.na_sf3_card { margin-top: 14px; }
+.na_sf3_fix { margin-top: 10px; }
+.na_sf3_seg { display: grid; grid-template-columns: 1fr 1fr; }
+.na_sf3_seg button { display: flex; align-items: center; justify-content: center; gap: 4px; height: 34px; font-size: 13.5px; --axfs: 13.5px}
+.na_sf3_seg button:disabled { opacity: 0.5; cursor: default; }
+.na_sf3_seg button b { font-size: 12px; font-weight: 700; color: var(--na-ok); }
+.na_sf3_seg button b + b { color: var(--na-bad); }
+.na_sf3_seg button b:empty { display: none; }
+.na_sf3_trrow { display: flex; justify-content: flex-end; margin: -2px 0 -4px; }
+.na_sf3 .na_sf_view { padding: 0; max-height: min(46vh, 420px); background: transparent; border: 0; }
+.na_sf3 .na_sf_plain { display: block; padding: 10px 12px; border-radius: 12px; --axr: 12px; background: var(--na-card2); font-family: ui-monospace, var(--monoFontFamily, monospace); --axff: ui-monospace, var(--monoFontFamily, monospace); font-size: 12px; --axfs: 12px; line-height: 1.6}
+.na_sf3 .na_sf_log { align-items: stretch; }
+.na_sf3 .na_ly_ask { border: 0; background: var(--na-card2); border-radius: 999px; --axr: 999px; padding: 4px 4px 4px 14px}
+.na_sf3 .na_ly_ask:focus-within { box-shadow: 0 0 0 2px color-mix(in srgb, var(--na-accent) 35%, transparent); }
+.na_sf3 .na_ly_askgo { width: 34px; height: 34px; --c-r: 999px; }
+.na_sf3_foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.na_sf3_tool { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; --c-bw: 0; --c-bs: none; --c-bc: currentcolor; --c-bwt: 0; --c-bst: none; --c-bct: currentcolor; --c-r: 999px; --c-bg: var(--na-card2); --c-fg: var(--na-ink); font: inherit; --axfs: inherit; --axff: inherit; font-size: 12.5px; --axfs: 12.5px; font-weight: 600; cursor: pointer}
+.na_sf3_tool:disabled { opacity: 0.7; }
+.na_sf3 .na_sf_raw.off { opacity: 0.55; }
+.na_sf3_bar { margin-top: 12px; }
+.na_sf3_bar button:disabled { opacity: 0.45; cursor: default; }
+body.na_darkui .na_sf3 > .na_v2_card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 20px rgba(0, 0, 0, 0.35); --c-sh: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 20px rgba(0, 0, 0, 0.35); }
+body.na_darkui .na_sf3 :is(.na_ly_ask, .na_ap3_seg, .na_ap3_raw, .na_sf3_tool) { background: #2E2E34; --c-bg: #2E2E34; }
+body.na_darkui .na_sf3 .na_ap3_seg button.on { background: #414148; --c-bg: #414148; color: #F0CF8E; --axfg: #F0CF8E; --c-fg: #F0CF8E}
+body.na_darkui .na_sf3 .na_ap3_raw:has(input:checked) { --c-fg: #8FD3A6; }
+
+/* ============ one way to close (src/popupchrome.js): a 닫기 at the bottom only — look-only: a small soft 닫기 in the middle;
+   doing something: 닫기 (text) · the action (orange pill). The buttons' rule alone carries !important; each kind sets --k-* */
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup.na_px:not(#na_x) .popup-controls.popup-controls { display: flex !important; gap: 8px; width: 100%; box-sizing: border-box; margin-top: 14px !important; padding: 0 0 10px; justify-content: stretch; }
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup.na_px:not(#na_x):not(#na_y):not(#na_z):not(#na_w) .popup-controls.popup-controls .menu_button.menu_button.menu_button { min-height: var(--k-h, 46px) !important; margin: 0 !important; padding: 0 18px !important; border-radius: 999px !important; --axr: 999px; font-size: var(--k-fs, 15px) !important; --axfs: var(--k-fs, 15px); font-weight: 600 !important; line-height: normal; display: flex; align-items: center; justify-content: center; flex: var(--k-flex, none) !important; width: auto !important; max-width: none !important; background: var(--k-bg, var(--na-card)) !important; border: 0 !important; color: var(--k-fg, var(--na-ink)) !important; --axfg: var(--k-fg, var(--na-ink)); box-shadow: var(--k-sh, none) !important; filter: none !important; opacity: var(--k-op, 1) !important; outline: none !important}
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup.na_px_view:not(#na_x) .popup-controls.popup-controls { justify-content: center; }
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup.na_px_view:not(#na_x):not(#na_y):not(#na_z):not(#na_w) .popup-controls.popup-controls .popup-button-ok.popup-button-ok { --k-h: 34px; --k-fs: 13.5px; --k-bg: var(--na-card); --k-fg: var(--na-ink); --k-sh: 0 1px 2px rgba(70, 52, 40, 0.06)}
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup.na_px_act:not(#na_x):not(#na_y):not(#na_z):not(#na_w) .popup-controls.popup-controls .popup-button-cancel.popup-button-cancel { order: -1; --k-bg: transparent; --k-fg: var(--na-mute); --k-sh: none}
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup.na_px_act:not(#na_x):not(#na_y):not(#na_z):not(#na_w) .popup-controls.popup-controls .popup-button-ok.popup-button-ok { --k-flex: 1 1 auto; --k-bg: var(--na-accent); --k-fg: var(--na-onaccent, #fff); --k-sh: inset 0 1px 0 rgba(255, 255, 255, 0.2)}
+body:not(.na_darkui) dialog.popup.na_px { --na-accent: #B8541F; --na-mute: #6B5A50; --na-card: #F7EEE7; --na-ink: #463428; }
+body.na_darkui dialog.popup.na_px { --na-accent: #E9DFCF; --na-mute: #B9B7BD; --na-card: #232328; --na-ink: #ECEAE6; }
+/* 고쳐 달라고 하기: 처음으로 sits by the tools now */
+.na_sf3_foot .na_sf3_reset { margin-left: auto; font-size: 12.5px; --axfs: 12.5px; font-weight: 600; --c-fg: var(--na-mute)}
+.na_sf3_foot .na_sf3_reset:disabled { opacity: 0.45; }
+
+/* every popup of the extension: the same round corners (22px) */
+body:is(.na_darkui, :not(.na_darkui)) dialog.popup:has(.na_popup):not(#na_x) { border-radius: 22px !important; }
+
