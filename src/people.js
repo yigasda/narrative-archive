@@ -77,7 +77,13 @@ export function looseOne(list, name, nameOf) {
 
 export function stFace(name, big = false) {
     const c = ctx(), k = nameKey(name);
-    const ch = looseOne((c.characters || []).filter(x => x?.avatar && x.avatar !== 'none'), name, x => x?.name);
+    const pic = x => x?.avatar && x.avatar !== 'none';
+    // this chat's own bot first (in a group, its members): another card with the same name lent its picture (소망, 1.0.4).
+    // A bot of this chat with no picture stays without one
+    const g = c.groupId != null && c.groupId !== '' ? (c.groups || []).find(x => x.id === c.groupId) : null;
+    const here = looseOne((g ? (g.members || []).map(a => (c.characters || []).find(x => x.avatar === a)) : [c.characters?.[c.characterId]]).filter(Boolean), name, x => x?.name);
+    if (here && !pic(here)) return '';
+    const ch = here || looseOne((c.characters || []).filter(pic), name, x => x?.name);
     if (ch) return big ? `/characters/${encodeURIComponent(ch.avatar)}` : `/thumbnail?type=avatar&file=${encodeURIComponent(ch.avatar)}`;
     const per = c.powerUserSettings?.personas || {}, cur = stPersonas?.user_avatar;
     const f = cur && per[cur] !== undefined && nameKey(c.name1) === k ? cur : looseOne(Object.keys(per), name, f => per[f]);
