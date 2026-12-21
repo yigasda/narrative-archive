@@ -331,6 +331,8 @@ async function stSourceData(t, messages, maxTokens, effort) {
         temp_openai: 0.3, top_p_openai: 1, openai_max_tokens: maxTokens,
         freq_pen_openai: 0, pres_pen_openai: 0, top_k_openai: 0, min_p_openai: 0, top_a_openai: 0, repetition_penalty_openai: 1,
         reasoning_effort: stEffort(effort), show_thoughts: false, enable_web_search: false, request_images: false, function_calling: false,
+        // (the role-play preset's 'high' asked for longer answers here too; 'auto' is SillyTavern's "do not send it", 1.0.19)
+        verbosity: 'auto',
         assistant_prefill: '', assistant_impersonation: '',
     };
     const built = await O.createGenerationParameters(settings, model, 'quiet', messages);
