@@ -11,7 +11,7 @@ import { aiLabel, askCompress, drLabel, draftReady, stripThink } from './ai.js';
 import { openAppend } from './append.js';
 import { ctx, getMeta, globalSettings, saveGlobal, saveMeta } from './core.js';
 import { activePrompt, archiveLang, auBlock, auFix, auOf, langBlock } from './prompts.js';
-import { NOTE_PARTS, STATE_SYS, answerBlocks, noteInsert, openStyleSamples, styleBlock, styleSamples, chunksFromStarts, detectScenes, lastSections, openWorkNote, parseSceneAnswer, rulesText, sceneChunks, scenesText, startsFromText } from './scenes.js';
+import { NOTE_PARTS, STATE_SYS, answerBlocks, noteInsert, openStyleSamples, styleBlock, styleSamples, chunksFromStarts, detectScenes, lastSections, openWorkNote, parseSceneAnswer, rulesText, sceneChunks, scenesFromText, scenesText } from './scenes.js';
 import { CITE_RE, headingRanges, lastRangeEnd, splitTail, stripCites } from './sections.js';
 import { openSource } from './source.js';
 import { refreshStatus } from './status.js';
@@ -469,7 +469,7 @@ export async function openStudio() {
             const copy = `<button type="button" class="na_st_copy" data-i="${i}" title="이 답의 섹션을 아카이브 모양으로 복사 (출처 번호는 빼고)">${svgA(ICO.copy, 14, 2.2)}복사</button>`;
             const more = `<span class="na_st_more"><button type="button" class="na_st_dots" aria-label="더 보기" title="더 보기">${svgA('<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>', 16, 2.8)}</button><span class="na_st_amenu" hidden>${fixM}${backM}${polish}${pen}${copy}</span></span>`;
             return `<div class="na_st_bub">${blocks.map(x => cardHtml(x, ko ? koMap : null)).join('<hr>')}<div class="na_st3_bar"><span class="na_st3_tags">${tags}</span><span class="na_st3_right">${koBtn}${locks}${more}</span></div></div>`;
-        }).join('') + (busy ? '<div class="na_st_bub na_st_typing"><i></i><i></i><i></i><small>쓰는 중 · 이 탭에 있어야 받아요</small></div>' : '');
+        }).join('') + (busy ? '<div class="na_st_bub na_st_typing"><i></i><i></i><i></i><small>쓰는 중 · 탭을 유지하세요</small></div>' : '');
         const $log = $root.find('.na_st_log');
         const atEnd = $log[0] ? $log[0].scrollHeight - $log[0].scrollTop - $log[0].clientHeight < 80 : true;
         $log.html(html || '<div class="na_st_mark">아직 보낸 장면이 없어요</div>');
@@ -751,7 +751,7 @@ async function setup() {
         }
     }
     if (after >= last || to < from) { toastr.info('압축할 메시지가 없어요.', '압축 작업실'); return false; }
-    const { items } = rangeRaw(c, g, from, to, keepUpTo);
+    let { items } = rangeRaw(c, g, from, to, keepUpTo);
     if (!items.length) { toastr.info('이 범위에 메시지가 없어요.', '압축 작업실'); return false; }
     let list = null, notes = new Map(), by = 'ai';
     const t0 = toastr.info(`#${from}–#${to} 장면 나누는 중… (${short(aiLabel())})`, '압축 작업실', { timeOut: 0, extendedTimeOut: 0 });
@@ -764,14 +764,18 @@ async function setup() {
     const $d = $(`<div class="na_popup na_qc">
         <div class="na_qc_head"><b>#${from} – #${to}</b><small>메시지 ${items.length}개 · 장면 ${list.length}개 · ${by === 'ai' ? `${esc(short(aiLabel()))}가 나눔` : '트래커·메시지 수로 나눔'}</small></div>
         <small class="na_qc_note">장면마다 ${esc(short(drLabel()))}에게 보내요 · 고칠 점은 뒤 장면까지 따라가요${note ? '' : ' · 작업 노트가 비어 있어요'}</small>
-        <label class="na_qc_sclabel">장면 나누기 <small>한 줄에 장면 하나 · 앞 번호(시작)만 봐요 · 줄을 추가하면 나누고, 지우면 앞 장면에 합쳐요</small></label>
+        <label class="na_qc_sclabel">장면 나누기 <small>한 줄에 장면 하나 · 앞 번호(시작)에서 나눠요 · 줄을 추가하면 나누고, 중간 줄을 지우면 앞 장면에 합쳐요 · 뒤쪽 줄을 지우면 마지막 줄의 끝 번호까지만 압축해요</small></label>
         <textarea class="text_pole na_st_scenes" rows="${Math.min(10, Math.max(3, list.length))}" spellcheck="false">${esc(lines)}</textarea>
         <label class="checkbox_label na_qc_check"><input type="checkbox" class="na_st_auto0"><span>자동 진행<small>첫 장면부터 끝까지 쭉 · 창에서 언제든 끌 수 있어요</small></span></label>
       </div>`);
     const r = await c.callGenericPopup($d, c.POPUP_TYPE.CONFIRM, '', { wide: true, okButton: '시작', cancelButton: '취소' });
     if (!(r === c.POPUP_RESULT.AFFIRMATIVE || r === true)) return false;
     const edited = String($d.find('.na_st_scenes').val() || '');
-    if (edited.trim() !== lines.trim()) { const e = chunksFromStarts(items, startsFromText(edited), { exact: true }); if (e.length) list = e; }
+    // lines deleted off the end stop the session at the last line's end number
+    if (edited.trim() !== lines.trim()) {
+        const e = scenesFromText(items, edited);
+        if (e.list.length) { list = e.list; if (e.items.length < items.length) { items = e.items; to = items[items.length - 1].i; } }
+    }
     const noteOf = new Map(edited.split('\n').map(l => l.match(/^\s*#?(\d+)(?:\s*[–—~-]\s*#?\d+)?\s*(.*)$/)).filter(Boolean).map(mt => [Number(mt[1]), mt[2].trim()]));
     getMeta().studio = {
         from, to, keepUpTo, at: Date.now(), auto: !!$d.find('.na_st_auto0').prop('checked'),

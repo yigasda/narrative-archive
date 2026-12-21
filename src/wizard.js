@@ -12,7 +12,7 @@ import { commitText, ctx, getMeta, globalSettings, pickedTo, saveGlobal, saveMet
 import { driftHtml } from './drift.js';
 import { hasChanges, resolveChanges } from './statechg.js';
 import { checkCounts, countCheckOn } from './rulecheck.js';
-import { lastSections, chunksFromStarts, cutScores, detectScenes, sceneChunks, sceneCompress, sceneModel, sceneModelLabel, sceneSize, scenesText, startsFromText, stateModel } from './scenes.js';
+import { chunksFromStarts, cutScores, detectScenes, sceneChunks, sceneCompress, sceneModel, sceneModelLabel, sceneSize, scenesFromText, scenesText, stateModel } from './scenes.js';
 import { buildExtract, cleanMessage, formatExtract, guessEndNumber } from './extract.js';
 import { BASIC_PROMPT, BUILTIN_PROMPTS, LANG_NAME, SHORT_PROMPT, activePrompt, answerLangOk, archiveLang, auFix, auOf, compressParts, compressPrompt, dropReproduced, hasAuDivider, referenceSection, renderPromptSettings, sizeBlock } from './prompts.js';
 import { RANGE_HEAD, headingRanges, lastRangeEnd, parseSections, rangeIssues, splitTail, trimEnd } from './sections.js';
@@ -293,7 +293,7 @@ export async function quickCompress() {
             return;
         }
     }
-    const { items, raw } = rangeRaw(c, g, from, to, gapTo);
+    let { items, raw } = rangeRaw(c, g, from, to, gapTo);
     if (!raw) return toastr.info('이 범위에 메시지가 없어요.', '한 번에 압축');
     const p = g.prompts.find(x => x.id === g.wizPrompt) || activePrompt(g);
     const au = auOf(m);
@@ -314,11 +314,6 @@ export async function quickCompress() {
     const sceneLines = scenes ? scenesText(sceneList, { get: k => sceneNotes.get(k) || sceneNotes.get(k + 1) || '' }) : '';
     const n = scenes ? sceneList.length : chunkItems(items).length;
     const ce = compressEffort();
-    // what goes out, roughly: the raw log once, plus what each request carries besides it
-    const rawTok = estTok(raw), archTok = estTok(m.text), promptTok = estTok(p.text), stateTok = estTok(splitTail(m.text)[1]);
-    const sendEst = scenes ? { req: n + 2, tok: rawTok * 2 + n * (estTok(lastSections(m.text, 4).join('\n\n')) + stateTok + promptTok + estTok(m.workNote || '')) + stateTok }
-        : { req: n, tok: rawTok + n * (archTok + promptTok) };
-    sendEst.tok = Math.round(sendEst.tok);
     // the 채점 box lives in the confirm dialog; its state is remembered as soon as it changes
     if (!quickBound) {
         quickBound = true;
@@ -338,45 +333,47 @@ export async function quickCompress() {
             row('STATE', esc(short(sceneModelLabel(stateModel()))), '마지막에 한 번'),
             ...(String(m.workNote || '').trim() ? [row('작업 노트', '있음', `약 ${fmt(estTok(m.workNote))} 토큰`)] : []),
         ] : [row('요약', esc(short(drLabel())), n > 1 ? `${n}번에 나눠 · 약 ${fmt(chunkTok())} 토큰씩` : '한 번에')]),
-        row('전송량', `약 ${fmt(sendEst.tok)} 토큰`, `요청 ${sendEst.req}번 · 생각과 답은 빼고 · 추정치`),
         row('지시문', esc(p.name), `생각 ${effort}${(p.id === 'basic' && p.text !== BASIC_PROMPT) || (p.id === 'short' && p.text !== SHORT_PROMPT) ? ' · <span class="na_qc_warn">고친 버전이라 최신 규칙이 안 들어가 있어요</span>' : ''}`),
         ...(au.on ? [row('AU', esc(au.name), '본편 뒤에 이어서')] : []),
     ];
     // one line on top, the rest folded under 자세히
     const modeName = scenes ? `장면별 ${n}개` : n > 1 ? `${n}번에 나눠` : '한 번에';
     if (!await confirm('한 번에 압축', `<div class="na_qc">
-        <div class="na_qc_head"><b>#${from} – #${to}</b><small>메시지 ${items.length}개 · ${modeName} · 전송량 약 ${fmt(sendEst.tok)} 토큰</small></div>
+        <div class="na_qc_head"><b>#${from} – #${to}</b><small>메시지 ${items.length}개 · ${modeName}</small></div>
         <textarea class="text_pole na_qc_memo" rows="2" placeholder="이번 압축 메모 (선택) · 예: #40–#140은 정사 파트, 관계 변화만 한두 줄로"></textarea>
         <label class="checkbox_label na_qc_check"><input type="checkbox" class="na_qc_auto" ${g.quickAuto ? 'checked' : ''}><span>바로 넣기<small>검사가 다 통과하면 추가 창 없이 넣고 숨겨요 · 알림에서 되돌리기</small></span></label>
         <label class="checkbox_label na_qc_check"><input type="checkbox" class="na_qc_grade" ${g.quickGrade ? 'checked' : ''}><span>원문 대조도 같이<small>${esc(short(aiLabel()))}가 원문과 맞춰 봐요 · 비용 추가</small></span></label>
         <details class="na_qc_more"><summary>자세히 · 모델, 지시문${scenes ? ', 장면 나누기' : ''}</summary>
         <div class="na_qc_rows">${rows.join('')}</div>
         ${to < last ? `<small class="na_qc_note">마지막 ${last - to}개(${last === to + 1 ? `#${last}` : `#${to + 1}–#${last}`})는 지금 장면이라 남겨요</small>` : ''}
-        ${scenes ? `<label class="na_qc_sclabel">장면 나누기 <small>한 줄에 장면 하나 · 앞 번호(시작)만 봐요 · 줄을 추가하면 나누고, 지우면 앞 장면에 합쳐요</small></label>
+        ${scenes ? `<label class="na_qc_sclabel">장면 나누기 <small>한 줄에 장면 하나 · 앞 번호(시작)에서 나눠요 · 줄을 추가하면 나누고, 중간 줄을 지우면 앞 장면에 합쳐요 · 뒤쪽 줄을 지우면 마지막 줄의 끝 번호까지만 압축해요</small></label>
         <textarea class="text_pole na_qc_scenes" rows="${Math.min(10, Math.max(3, n))}" spellcheck="false">${esc(sceneLines)}</textarea>` : ''}
         </details>
       </div>`, '압축하기')) return;
-    // the scene list as the user left it: their starts, taken as given
+    // the scene list as the user left it: their starts, taken as given; lines deleted off the end stop the run there
     if (scenes && quickScenes !== null && quickScenes.trim() !== sceneLines.trim()) {
-        const edited = chunksFromStarts(items, startsFromText(quickScenes), { exact: true });
-        if (edited.length) sceneList = edited;
+        const ed = scenesFromText(items, quickScenes);
+        if (ed.list.length) {
+            sceneList = ed.list;
+            if (ed.items.length < items.length) { items = ed.items; to = items[items.length - 1].i; raw = formatExtract(items, g); }
+        }
     }
     quickBusy = true;
     const runMemo = quickMemo;
     // 원문 대조: with 바로 넣기 its verdict decides whether the summary goes straight in, so it is waited for;
     // otherwise the append window opens at once and the verdict fills its box when it comes
     const gradeNow = !!globalSettings().quickGrade && !!globalSettings().quickAuto;
-    const toast = toastr.info(`#${from}–#${to} 요약하는 중… 이 탭에 있어야 끝까지 받아요`, '한 번에 압축', { timeOut: 0, extendedTimeOut: 0, tapToDismiss: false });
+    const toast = toastr.info(`#${from}–#${to} 요약 중 · 탭을 유지하세요`, '한 번에 압축', { timeOut: 0, extendedTimeOut: 0, tapToDismiss: false });
     let r;
     try {
         r = await (() => compressDraft({ m, g, p, items, grade: gradeNow && !scenes, memo: runMemo, chunks: sceneList,
             onStep: (k, total, a, b, stage) => {
-                const msg = stage === 'scenes' ? `장면 ${k + 1}/${total} · #${a}–#${b} 쓰는 중` : stage === 'state' ? 'STATE·OPEN 바뀌는 것 정리 중' : stage === 'check' ? '형식 검사 중' : total > 1 ? `#${a}–#${b} 요약하는 중… (${k + 1}/${total})` : '';
-                if (msg) $(toast).find('.toast-message').text(`${msg} · 이 탭에 있어야 끝까지 받아요 (다른 탭·앱으로 가면 끊길 수 있어요)`);
+                const msg = stage === 'scenes' ? `장면 ${k + 1}/${total} · #${a}–#${b} 쓰는 중` : stage === 'state' ? 'STATE·OPEN 바뀌는 것 정리 중' : stage === 'check' ? '형식 검사 중' : total > 1 ? `#${a}–#${b} 요약 중 ${k + 1}/${total}` : '';
+                if (msg) $(toast).find('.toast-message').text(`${msg} · 탭을 유지하세요`);
             } }))();
         // 장면별 writes scene by scene; its sections are checked against the whole range once at the end
         if (scenes && gradeNow && r.text && !r.error) {
-            $(toast).find('.toast-message').text('원문과 대조하는 중 · 이 탭에 있어야 끝까지 받아요');
+            $(toast).find('.toast-message').text('원문 대조 중 · 탭을 유지하세요');
             try { r.grades = [{ from, to, text: String(await askAI(`[RAW LOG]\n${raw}\n\n[SUMMARY]\n${r.text}`, { system: AI_SYS_GRADE, maxTokens: 6000 }) || '').trim() }]; }
             catch (e) { r.grades = [{ from, to, text: String(e?.message || e), error: true }]; }
         }

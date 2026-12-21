@@ -316,6 +316,23 @@ export function chunksFromStarts(items, starts, { size = sceneSize(), exact = fa
 // the editable list in the confirm dialog: "#4–#22  Mara locks the door"
 export const scenesText = (chunks, notes = new Map()) => chunks.map(c => `#${c[0].i}–#${c[c.length - 1].i}  ${notes.get(c[0].i) || ''}`.trimEnd()).join('\n');
 export const startsFromText = text => String(text || '').split('\n').map(l => l.match(/^\s*#?(\d+)/)).filter(Boolean).map(mt => ({ start: Number(mt[1]) }));
+// the end number on the last scene line the user left ("#90–#113 Ren packs" → 113), null when it has none
+export function endFromText(text) {
+    let last = null;
+    for (const l of String(text || '').split('\n')) {
+        const mt = l.match(/^\s*#?(\d+)(?:\s*[–—~-]\s*#?(\d+))?/);
+        if (mt && (!last || Number(mt[1]) >= last.start)) last = { start: Number(mt[1]), end: mt[2] === undefined ? null : Number(mt[2]) };
+    }
+    return last && last.end !== null && last.end >= last.start ? last.end : null;
+}
+// the edited list → the messages it covers and their scenes: lines deleted off the end stop the run at the last line's
+// end number, a line deleted in the middle joins the scene before it (1.0.2)
+export function scenesFromText(items, text) {
+    const end = endFromText(text);
+    const kept = end === null ? items : items.filter(x => x.i <= end);
+    const use = kept.length ? kept : items;
+    return { items: use, list: chunksFromStarts(use, startsFromText(text), { exact: true, size: 0, chat: [] }) };
+}
 
 export const STATE_SYS = `GOAL
 Update the archive's STATE and OPEN for the new sections, as two change lists. You do not rewrite them: the extension applies your lists, and every line you do not list stays exactly as it is.
