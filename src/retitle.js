@@ -13,6 +13,7 @@ import { cleanMessage, extractToText } from './extract.js';
 import { changedQuotes } from './fade.js';
 import { mountSectionPicker } from './picker.js';
 import { activePrompt, fillPrompt, langBlock, recentSections } from './prompts.js';
+import { rangedBlocks } from './rulecheck.js';
 import { RANGE_HEAD, groupLabel, stripCites, keyAt, linkedMap, parseSections, renameKeys, sectionKey, trimEnd } from './sections.js';
 import { sourceRange } from './source.js';
 import { translateButton } from './translate.js';
@@ -20,40 +21,38 @@ import { ICO_A, svgA } from './theme.js';
 import { confirm, countTokens, esc, fmt } from './util.js';
 
 export const AI_SYS_RETITLE = `GOAL
-Give each section of a story archive a title that reads like a book's table of contents.
+Name each section of a story archive the way a novelist names chapters: by the one concrete thing the scene turns on.
 
 YOU GET
-SECTIONS: numbered sections. Each shows its current title, then its text.
+- SECTIONS: numbered sections. Each shows its current title, then its text.
+- RECENT TITLES (sometimes): the archive's titles just before these sections.
 
 STEPS
-1. Read each section.
-2. Write its title: short and concrete. A title names the scene; it does not summarize it. No semicolons, no "X does this; Y does that." A title is rarely more than five words, and never a list of what was in the scene (✗ Bread, a knife, and the closed gate).
-3. Vary the shape; at most one title in a batch starts with "The":
-   - a place or object: Varo's market · A broken plank
-   - two things joined: Bridge and debt · Bread and an oath
-   - one short plain sentence: Mara keeps the knife · No road south
-   - a "what" clause: What Ren didn't say
-   - a number or pairing: One cloak · Two nights in Varo
-   - a line in quotation marks, copied exactly from the section: "Now you owe me"
-4. Same language as the section. Titles in one batch should not repeat each other.
-5. A current title that already follows these rules may stay as it is.
+1. Read the section and find its emblem: the one object, number, place, stretch of time or spoken phrase the scene turns on, and that no other section has. It is in the text; do not invent it.
+2. The title is that emblem as a short noun phrase in the section's own words, one to five words and usually two or three: Forty coins · A borrowed cloak · Seat by the stove · Eleven winters · Salt in the well · The south road. A one-word title only when the word is a thing, a number or a name of a thing (Thirteen), never an abstract word.
+3. A title does not tell what happened. Not a sentence, no character names, no abstract label, no place dressed with weather, season or mood: ✗ Mara confronts Ren · Ren's confession · A turning point · Growing closer · Varo's market in the rain.
+4. One thing only: never two things joined by "and", "&" or a comma, never a semicolon or a list (✗ Bridge and debt · Bread, a knife, and the closed gate).
+5. Rarely, when one spoken line is the turn of the scene, the title is that line in quotation marks, copied exactly from the section: "Now you owe me". At most one title in ten.
+6. Titles next to each other differ: not the same first word (never two "The …" titles in a row), not two number titles in a row. A word that carries a title in this batch or in RECENT TITLES is not used again.
+7. Same language as the section.
+8. A current title that already does all of this may stay as it is.
 
 EXAMPLE
 SECTIONS:
 [1] current title: Ren and Mara cross the bridge; a plank breaks and Ren is hurt
 PLOT:
-- Halfway across, a plank broke. Ren cut his leg; Mara pulled him up and said, "Now you owe me."
+- Halfway across, a plank broke. Ren cut his leg; Mara pulled him up: "Now you owe me."
 [2] current title: Ivo waits with the horses and brings news about the road
 PLOT:
-- Ivo told them the duke had closed the south road, so they had to go through Varo's market.
+- Ivo had counted out forty coins for the toll, but the duke had closed the south road, so they turned toward Varo's market.
 [3] current title: The confession
 PLOT:
-- That night Ren admitted his sister is dead. Mara slept beside him without answering.
+- That night Ren admitted his sister had been dead three winters. Mara slept beside him without answering.
 
 Answer:
-1 | "Now you owe me"
-2 | No road south
-3 | What Ren didn't say
+1 | A broken plank
+2 | Forty coins
+3 | Three winters
 
 OUTPUT
 One line per section: its number | the new title. Only the title — no range, date or place. Nothing else.`;
@@ -109,6 +108,39 @@ export function splitTitle(line) {
 }
 
 const headLine = (text, s) => text.slice(s.start).split('\n')[0];
+// "2 | No road south" lines → Map(number → title)
+export function titleLines(out) {
+    const got = new Map();
+    for (const line of String(out || '').split('\n')) {
+        const mt = line.replace(/^\s*[-*]\s*/, '').match(/^\[?(\d+)\]?\s*[|:.)]\s*(.+)$/);
+        if (mt) got.set(Number(mt[1]), mt[2].trim().replace(/^\*\*(.*)\*\*$/, '$1').replace(/^#+\s*/, ''));
+    }
+    return got;
+}
+// 압축 끝의 제목 짓기 (1.0.3): the sections come back with working titles; here every title of the answer is named in one
+// request, so they are chosen side by side. res: a compression's answer ({ text, … }). A failed request leaves the titles
+// as they came (titleError says why)
+export async function nameTitles(res, { m } = {}) {
+    if (!res?.text) return res;
+    const blocks = rangedBlocks(res.text).map(b => ({ ...b, sp: splitTitle(b.head) })).filter(b => b.sp);
+    if (!blocks.length) return res;
+    const recent = parseSections(String(m?.text || '')).filter(x => !x.group && RANGE_HEAD.test(x.title)).slice(-6).map(x => splitTitle(`## ${x.title.replace(/^#+\s*/, '')}`)?.name).filter(Boolean);
+    const ask = `SECTIONS:\n${blocks.map((b, k) => `[${k + 1}] current title: ${b.sp.name}\n${b.text.split('\n').slice(1).join('\n').trim()}`).join('\n\n')}${recent.length ? `\n\nRECENT TITLES:\n${recent.map(t => `- ${t}`).join('\n')}` : ''}`;
+    let got;
+    // the draft model names them: the one that wrote the sections
+    try { got = titleLines(stripThink(await askCompress(ask, { system: AI_SYS_RETITLE }))); }
+    catch (e) { console.warn('[NarrativeArchive] titles', e); return { ...res, titleError: String(e?.message || e) }; }
+    if (!got.size) return { ...res, titleError: '모델이 제목을 돌려주지 않았습니다.' };
+    let text = res.text, n = 0;
+    // from the end, so the earlier positions stay right
+    for (const [k, b] of [...blocks.entries()].reverse()) {
+        const next = String(got.get(k + 1) || '').replace(/\s*\([^()]*\)\s*$/, '').trim();
+        if (!next || next.length > 80 || /\n/.test(next) || next === b.sp.name) continue;
+        text = `${text.slice(0, b.start)}${b.sp.head}${next}${b.sp.tail}${text.slice(b.start + b.head.length)}`;
+        n++;
+    }
+    return { ...res, text, titled: n };
+}
 // a section's text without the "---" rule that may close it (the rule before STATE belongs to the archive, not the section)
 const ruleTail = /(?:\s*\n-{3,}[ \t]*)?\s*$/;
 const sectionBody = t => String(t).replace(ruleTail, '');
@@ -166,11 +198,7 @@ export async function openRetitle(group = null, keys = null) {
                     return `[${k + 1}] current title: ${sp?.name || x.title}\n${trimEnd(m.text.slice(x.start, x.end)).split('\n').slice(1).join('\n').trim()}`;
                 }).join('\n\n');
                 const out = stripThink(await askFix(`SECTIONS:\n${body}`, { system: AI_SYS_RETITLE, maxTokens: 4000 }));
-                const got = new Map();
-                for (const line of out.split('\n')) {
-                    const mt = line.replace(/^\s*[-*]\s*/, '').match(/^\[?(\d+)\]?\s*[|:.)]\s*(.+)$/);
-                    if (mt) got.set(Number(mt[1]), mt[2].trim().replace(/^\*\*(.*)\*\*$/, '$1').replace(/^#+\s*/, ''));
-                }
+                const got = titleLines(out);
                 part.forEach((x, k) => {
                     const sp = splitTitle(headLine(m.text, x));
                     const next = got.get(k + 1);

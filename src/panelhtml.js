@@ -332,6 +332,7 @@ export function renderPanel() {
               <div class="na_cfg_grp" data-g="aimodel" title="질문 · 키워드 제안 · 점검 · 라우터에 쓰는 모델 · 임베딩은 호출에 있어요">
                 <div class="na_cfg_label"><i class="fa-solid fa-robot"></i> AI 모델</div>
                 <div class="na_cfg_box">
+                <small class="na_dim na_cfg_tip">자주 부르는 가벼운 일을 맡아요.<br>빠르고 저렴한 경량 모델을 추천해요 (예: 3.7 Flash)</small>
                 <div class="na_set_list">
                   <label class="na_set_row" title="연결 프로필 · 실리 연결 · 커스텀 API · Vertex를 고르면 RP 모델과 따로 쓸 수 있어요"><span><span>AI 기능 모델</span><small>질문 · 점검 · 라우터 · 온도 · 지문</small></span><span class="na_cfg_val"><select id="na_ai_profile" class="text_pole"></select>${svgA(ICO_A.right, 15, 2.2)}</span></label>
                 </div>
@@ -347,6 +348,7 @@ export function renderPanel() {
                   </label>
                 </div>
                 ${connCfgHtml('tr')}
+                <small class="na_dim na_cfg_tip" id="na_dr_tip">아카이브에 들어갈 글을 써요.<br>글 품질을 좌우하니 고성능 모델을 추천해요 (예: Carbon)</small>
                 <div class="na_set_list">
                   <label class="na_set_row" title="압축 초안처럼 아카이브에 들어갈 글을 써 주는 모델이에요 (예: Opus). 정하지 않으면 초안 버튼이 안 보여요"><span><span>초안 모델</span><small>압축 초안 · 섹션 짧은 버전</small></span>
                     <span class="na_cfg_val"><select id="na_dr_mode" class="text_pole">

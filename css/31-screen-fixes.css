@@ -243,7 +243,7 @@ body.na_darkui .na_cp_num { color: #F0CF8E; --axfg: #F0CF8E}
 /* connection fields and notes inside the boxes */
 .na_cfg_box .na_tr_cfg { padding: 0 14px 10px; }
 .na_cfg_box .na_tr_test_row { padding: 0 14px 10px; }
-.na_cfg_box .na_conn_note { padding: 0 14px 10px; }
+.na_cfg_box .na_conn_note { padding: 0 14px 10px; } .na_cfg_box .na_cfg_tip { display: block; padding: 14px 16px 12px; text-align: center; font-size: 0.8em; --axfs: 0.8em; line-height: 1.55; color: var(--na-sub); }
 .na_cfg_box .na_tr_cfg + .na_set_list, .na_cfg_box .na_tr_test_row + .na_set_list { margin-top: 0; }
 
 /* ---- Compress wizard */

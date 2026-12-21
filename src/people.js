@@ -64,9 +64,9 @@ export function peopleList(m) {
 // 이름으로 찾은 첫 사진이 나와서, 페르소나를 바꿔도 프사가 그대로였어요(소망). 브라우저에서만 읽어요
 let stPersonas = null;
 if (typeof window !== 'undefined') import('/scripts/personas.js').then(m => { stPersonas = m; }).catch(() => { /* (옛 실리: 이름으로 찾아요) */ });
-// "Adrian" and "Adrian von Eisenberg" are one person: the same name, or one is the other plus more words
+// "Ren" and "Ren von Halden" are one person: the same name, or one is the other plus more words
 export const nameLoose = (a, b) => { const x = nameKey(a), y = nameKey(b); return !!x && !!y && (x === y || x.startsWith(`${y} `) || y.startsWith(`${x} `)); };
-// the one entry whose name is exactly this, else the only one it loosely matches (two "Adrian …" cards: neither)
+// the one entry whose name is exactly this, else the only one it loosely matches (two "Ren …" cards: neither)
 export function looseOne(list, name, nameOf) {
     const k = nameKey(name);
     const exact = list.find(x => nameKey(nameOf(x)) === k);
@@ -225,7 +225,7 @@ export function principals(m, names = peopleList(m)) {
 export function peopleData(m) {
     const names = peopleList(m);
     const leads = principals(m, names);
-    // a full name ("Adrian von Eisenberg") is also found by its first name, which is what the sections mostly use,
+    // a full name ("Ren von Halden") is also found by its first name, which is what the sections mostly use,
     // unless someone else in the list shares that first name
     const firstOf = n => n.split(/\s+/)[0];
     const res = names.map(n => {

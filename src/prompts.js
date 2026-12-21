@@ -60,7 +60,7 @@ Whose it is
 # 5. Writing the sections
 Sections
 - A section is a chapter, not a beat. Cut only where something turns: a relationship shifts, the situation changes, a secret comes out, a decision is made. Fold small beats into the section they belong to. Most sections cover 10–20 messages; a long event may run longer, a sharp turn may get a short one.
-- Header: \`## #start–#end — Title (date, place)\`, then \`PLOT:\`, then \`- \` bullets. If STATE's heading puts a prefix before the numbers (e.g. \`# STATE AT Y2 #143\`), put it in your headings too.
+- Header: \`## #start–#end — Title (date, place)\`, then \`PLOT:\`, then \`- \` bullets. The title is two or three plain words for now; the sections are named afterwards. If STATE's heading puts a prefix before the numbers (e.g. \`# STATE AT Y2 #143\`), put it in your headings too.
 - Date and place come from the tracker and narration; a tracker date that does not fit (a season wrong for the month, a date going backward) is a model error, ignore it. Note an unrecorded time skip in the header ("some five months later"). Write the month as a name ("March 15", not "3.15" or "03/15"), even when the tracker writes numbers; a world with its own calendar keeps its month names. No clock times; a part of the day (morning, evening, night) is enough.
 
 Bullets
@@ -80,17 +80,6 @@ Special content
   ✓ Mara and Ren slept together for the first time; she asked him to slow down once and he did (#120). Afterward she told him, "I'm not leaving," and he stayed until morning (#124).
 - Crises, suicide attempts and self-harm are recorded plainly and factually, without blurring.
 - When one of this RP's recurring devices returns (a phrase, an object, a song, a name, a ritual), keep the event and the line in which it was used. Do not explain the device.
-
-Titles
-- Like a book's table of contents: short and concrete. They name the scene; they do not summarize it. No semicolons, no "X does this; Y does that." Vary the shape; at most one title in a stretch starts with "The":
-  · a place or object: Varo's market · A broken plank
-  · two things joined: Bridge and debt · Bread and an oath
-  · one short plain sentence: Mara keeps the knife · No road south
-  · a "what" clause: What Ren didn't say
-  · a number or pairing: One cloak · Two nights in Varo
-  · rarely, a line in quotation marks, in the archive's language (translate it like any quote): "Now you owe me". At most one quoted title in a stretch, and only for the line the whole scene turns on.
-  ✗ Ren crosses the bridge; Mara pulls him up · Confrontation over Ren's injury · Bread, a knife, and the closed gate
-  A title is rarely more than five words, and never a list of what was in the scene.
 
 # 6. The archive's voice
 Write every PLOT bullet in the voice of the existing archive, so your text reads as if the same hand wrote the earlier sections.
@@ -209,7 +198,7 @@ Preserve the emotional thread of the scene: what each character feels toward the
 - One bullet is one event: what happened, what caused it, what it changed. Never report a conversation turn by turn ("He asked… She replied…"); fold it into what it revealed, decided or broke. An argument is one bullet: each side's point once, then where it ended. Verbs like asked, explained, argued, countered, admitted in a row mean you are reporting turns.
 - Every sentence ends with the number of the message it comes from: (#88), or (#88, #91). A sentence you cannot point to a message for does not go in.
 - Say each thing once. Do not lean on one verb ("explaining", "insisting") line after line.
-- Titles: like a book's table of contents, short and concrete; they name the scene, they do not summarize it. Vary the shape: a place or object (Varo's market), two things joined (Bridge and debt), one short plain sentence (Mara keeps the knife), a "what" clause (What Ren didn't say); rarely a quoted line, at most one in a stretch. At most one title in a stretch starts with "The". No semicolons (✗ Ren crosses the bridge; Mara pulls him up). A title is rarely more than five words, and never a list of what was in the scene (✗ Bread, a knife, and the closed gate).
+- Title: two or three plain words for now; the sections are named afterwards.
 
 # 7. Quotes and special content
 - Quote only a line that changes a relationship or defines a character, the one that turns the moment: it decides, confesses, refuses, promises, accuses or says what someone is to someone. Many bullets have none, at most two.
@@ -262,7 +251,7 @@ In your thinking, not in the answer, run this check on each section:
    - Is there anything stated more strongly or more broadly than the log shows, or a fact the log does not give? If yes, bring it back to what the log says.
 6. Voice Check:
    - Does more than one sentence in the section open on an -ing word, or do said, asked or told carry a bullet? If yes, rewrite: the subject first, the act instead of the saying.`;
-export const OLD_SHORT_HASHES = new Set(['1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4']); // earlier built-in short ones, upgraded when untouched
+export const OLD_SHORT_HASHES = new Set(['1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4']); // earlier built-in short ones, upgraded when untouched
 export const BUILTIN_PROMPTS = new Set(['basic', 'short']);
 const BUILTIN_TEXT = { basic: () => BASIC_PROMPT, short: () => SHORT_PROMPT };
 // 기본 (정리본) as it shipped in 3.84.0–3.86.x, before it became 기본 itself: an untouched copy is taken out
@@ -283,7 +272,7 @@ export const PREV_BASIC = `아래 원문(#{{from}}–#{{to}})을 기존 아카�
 [원문]
 {{raw}}`;
 export const OLD_DEFAULTS = new Set(['1y2ik7n', '4nh49a']);
-export const OLD_BASIC_HASHES = new Set(['1k1sqdj', '1wmhnb4', '1heknmb', 'rnoag8', '1y824pg', '1a9dx2s', '1xqbitt', '1qmckm4', '197ipyx', '1kagm56', '1kvass7', '5uaca5', '1gtzaod', 'ztrqbn', '1u7aqka', '1nz5q9e', 'rlhw7z', 'cqcpi1', '12lkzac', '1gzouls', 'x3kmxl', '1269olm', 'l3h9zy', '124875u', 'zbr8fw', '189egig', '5wzwes', 'kf51sc', '2oz3nu', '17uau04', '16w0zvh', 'm1q50b', 'ou2i35', '1kk6bu', 'dc5o0o', 'e6en20', '1qnbhcj', 'cwt9a8', 'k678s0', 'lbvxyj', '1cw54yj', '936ejv', '1aww7hu', 'nx8yvf', '1s8quky', 'k99xa', 'k8lf3h']); // earlier built-in basics, upgraded when untouched
+export const OLD_BASIC_HASHES = new Set(['1xklwen', '1k1sqdj', '1wmhnb4', '1heknmb', 'rnoag8', '1y824pg', '1a9dx2s', '1xqbitt', '1qmckm4', '197ipyx', '1kagm56', '1kvass7', '5uaca5', '1gtzaod', 'ztrqbn', '1u7aqka', '1nz5q9e', 'rlhw7z', 'cqcpi1', '12lkzac', '1gzouls', 'x3kmxl', '1269olm', 'l3h9zy', '124875u', 'zbr8fw', '189egig', '5wzwes', 'kf51sc', '2oz3nu', '17uau04', '16w0zvh', 'm1q50b', 'ou2i35', '1kk6bu', 'dc5o0o', 'e6en20', '1qnbhcj', 'cwt9a8', 'k678s0', 'lbvxyj', '1cw54yj', '936ejv', '1aww7hu', 'nx8yvf', '1s8quky', 'k99xa', 'k8lf3h']); // earlier built-in basics, upgraded when untouched
 export const OLD_BASIC = `아래 원문(#{{from}}–#{{to}})을 기존 아카이브와 같은 형식으로 압축해 주세요.
 - 섹션 제목은 "## #시작–#끝 — 짧은 제목" 형식
 - 사건·관계 변화·약속·떡밥 위주로, 대사는 꼭 필요한 것만 원문 그대로

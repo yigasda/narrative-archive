@@ -12,6 +12,7 @@ import { commitText, ctx, getMeta, globalSettings, pickedTo, saveGlobal, saveMet
 import { driftHtml } from './drift.js';
 import { hasChanges, resolveChanges } from './statechg.js';
 import { checkCounts, countCheckOn } from './rulecheck.js';
+import { nameTitles } from './retitle.js';
 import { chunksFromStarts, cutScores, detectScenes, sceneChunks, sceneCompress, sceneModel, sceneModelLabel, sceneSize, scenesFromText, scenesText, stateModel } from './scenes.js';
 import { buildExtract, cleanMessage, formatExtract, guessEndNumber } from './extract.js';
 import { BASIC_PROMPT, BUILTIN_PROMPTS, LANG_NAME, SHORT_PROMPT, activePrompt, answerLangOk, archiveLang, auFix, auOf, compressParts, compressPrompt, dropReproduced, hasAuDivider, referenceSection, renderPromptSettings, sizeBlock } from './prompts.js';
@@ -247,13 +248,17 @@ export async function draftCompress({ m, g, p, items, onStep = () => {}, grade =
 // (2단계, a one-line-per-message list first, was taken out in 3.87.3)
 export const COMPRESS_MODES = { raw: '원문 그대로', scenes: '장면별' };
 export const compressMode = () => (globalSettings().compressMode === 'scenes' ? 'scenes' : 'raw');
-// the one entry for both buttons: the raw log, or scene by scene when 압축 → 설정 says so; then the count check
+// the one entry for both buttons: the raw log, or scene by scene when 압축 → 설정 says so; then the titles and the count check
 export async function compressDraft(args) {
     const res = await (compressMode() === 'scenes' ? sceneCompress(args) : draftCompress(args));
-    if (!res?.text || !countCheckOn()) return res;
+    if (!res?.text) return res;
     args.onStep?.(0, 1, args.items[0].i, args.items[args.items.length - 1].i, 'check');
-    const out = await checkCounts(res, { m: args.m, memo: args.memo });
-    if (out.countFixed) toastr.info(`섹션 ${out.countFixed}개가 불릿·단어·엠대시 규칙을 넘어서 그 섹션만 다시 고쳐 받았어요${out.countLeft ? ` · ${out.countLeft}개는 아직 넘어요` : ''}`, '형식 검사', { timeOut: 5000 });
+    // the titles are named here, all at once, whatever instruction wrote the sections (1.0.3)
+    const named = await nameTitles(res, { m: args.m });
+    if (named.titleError) toastr.warning(`제목을 새로 짓지 못해서 처음 제목을 그대로 뒀어요 (${named.titleError})`, '형식 검사', { timeOut: 6000 });
+    if (!countCheckOn()) return named;
+    const out = await checkCounts(named, { m: args.m, memo: args.memo });
+    if (out.countFixed) toastr.info(`섹션 ${out.countFixed}개가 불릿·단어·엠대시·-ing·제목 규칙을 넘어서 그 섹션만 다시 고쳐 받았어요${out.countLeft ? ` · ${out.countLeft}개는 아직 넘어요` : ''}`, '형식 검사', { timeOut: 5000 });
     else if (out.countLeft) toastr.warning(`섹션 ${out.countLeft}개가 규칙을 넘는데 고친 답이 더 낫지 않아서 그대로 뒀어요${out.countError ? ` (${out.countError})` : ''}`, '형식 검사', { timeOut: 6000 });
     return out;
 }

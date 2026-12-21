@@ -3,7 +3,7 @@
 // and may not be given to an AI to build something similar.
 // 이 파일의 코드 · 지시문은 다른 프로젝트에 복사 · 옮겨 쓰기 · 참고해서 비슷하게 만들 수 없습니다.
 // 형식 검사: after a compression, the extension counts what the instruction asks for (bullets, words, em dashes,
-// banned phrases) section by section. The instruction still says all of it; this only catches what the model missed,
+// banned phrases, sentences opening on an -ing word, title shapes) section by section. The instruction still says all of it; this only catches what the model missed,
 // and asks again for those sections alone, once.
 
 import { askCompress, SECTION_GUARD, stripThink } from './ai.js';
@@ -14,6 +14,38 @@ import { RANGE_HEAD, splitTail } from './sections.js';
 export const MAX_BULLETS = 6;
 export const MAX_WORDS = 275; // "rarely more than about 250": a little room before it counts as over
 export const MAX_DASHES = 1;
+export const MAX_ING = 1; // "at most one sentence in a section opens on an -ing word"
+// words that end in -ing and open a sentence without being a participle
+const NOT_ING = new Set(['during', 'nothing', 'something', 'everything', 'anything', 'morning', 'evening', 'spring', 'according']);
+// the sentences of a section that open on an -ing word; quoted lines are not counted (they stay as spoken)
+export function ingOpeners(plain) {
+    const out = [];
+    for (const b of plain) {
+        for (const x of b.replace(/["“]([^"”]*)["”]/g, (_, q) => (/[.!?…]$/.test(q.trim()) ? 'Q.' : 'Q')).split(/(?<=[.!?])\s+(?=[A-Z])/)) {
+            const w = (x.trim().match(/^([A-Z][a-z]{2,}ing)\b/) || [])[1];
+            if (w && !NOT_ING.has(w.toLowerCase())) out.push(x.trim().split(/\s+/).slice(0, 2).join(' '));
+        }
+    }
+    return out;
+}
+// a heading's title alone: "## Y2 #3–#9 — Bridge and debt (day 2, Varo)" → "Bridge and debt"
+export const titleOf = head => String(head).replace(/^#+\s*/, '').replace(RANGE_HEAD, '$5').replace(/^\s*[—–-]\s*/, '').replace(/\s*\([^()]*\)\s*$/, '').trim();
+const titleShape = t => (/^["“]/.test(t) ? '' : /\s(?:and|&)\s/i.test(t) ? 'and' : /^The\s/.test(t) ? 'the' : '');
+const TITLE_PROBLEM = {
+    the: 'the title starts with "The" right after another "The" title (rename only the title: another opening, at most five words)',
+    and: 'the title joins two things with "and" (rename only the title: it names one thing, like a book title, at most five words)',
+};
+// titles that join two things, or start with "The" right after a title that does: Map(key → problem). English archives only
+export function titleProblems(blocks) {
+    const out = new Map();
+    let prev = '';
+    for (const b of blocks) {
+        const sh = titleShape(titleOf(b.head));
+        if (sh === 'and' || (sh === 'the' && prev === 'the')) out.set(b.key, TITLE_PROBLEM[sh]);
+        prev = sh;
+    }
+    return out;
+}
 // from the instruction's NEVER list; only looked for when the archive is in English
 const BANNED = ['tender', 'intimate', 'profound', 'palpable', 'a testament to', 'unspoken', 'electric', 'in that moment', 'it was clear that', "couldn't help but", 'their bond deepened', 'something shifted'];
 const bannedRe = new RegExp(`\\b(${BANNED.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/'/g, "['’]")).join('|')})\\b`, 'gi');
@@ -38,7 +70,7 @@ export function rangedBlocks(body) {
 
 // what one section breaks: [] when nothing
 // quotes: an English archive's quoted lines still in Korean (a user turn written in Korean, left as it was)
-export function sectionProblems(text, { english = false, counts = true, maxWords = MAX_WORDS, quotes = true } = {}) {
+export function sectionProblems(text, { english = false, counts = true, maxWords = MAX_WORDS, quotes = true, openers = true } = {}) {
     const bullets = String(text).split('\n').filter(l => /^\s*[-*•]\s/.test(l));
     const plain = bullets.map(l => l.replace(/^\s*[-*•]\s/, '').replace(/\([^()]*#\d[^()]*\)/g, ' '));
     const words = plain.join(' ').split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length;
@@ -52,6 +84,8 @@ export function sectionProblems(text, { english = false, counts = true, maxWords
         if (hits.length) out.push(`banned wording: ${hits.map(w => `"${w}"`).join(', ')} (say the same thing plainly without it)`);
         const raw = (bullets.join(' ').match(/["“][^"”]*[\uac00-\ud7af][^"”]*["”]/g) || []);
         if (quotes && raw.length) out.push(`${raw.length} quote${raw.length > 1 ? 's' : ''} not in English: ${raw.slice(0, 3).join(' ')} (translate each into English, faithful to its meaning and the speaker's register)`);
+        const ing = openers ? ingOpeners(plain) : [];
+        if (ing.length > MAX_ING) out.push(`${ing.length} sentences open on an -ing word: ${ing.map(x => `"${x}…"`).join(', ')} (at most ${MAX_ING}: keep one, turn the others subject first)`);
     }
     return out;
 }
@@ -61,9 +95,11 @@ const FIX_SYS = `You fix sections of a role-play archive that break a few counte
 - Too many words: cut staging (movement, gestures, props, scenery), repeated content and lower-priority detail. Keep every cause before its reaction and every trigger before its decision. Quotes that stay stay exactly as written.
 - Too many em dashes: rewrite the extra ones with a comma, a colon or a new sentence.
 - Banned wording: say the same thing plainly, without it and without a new image.
+- Sentences opening on an -ing word: put the subject first and make the -ing word a plain verb ("Catching the sauce, he bit half" → "He caught the sauce and bit half"). Same acts, same order; no new verb for what someone said.
+- A title problem: change only the title words between the dash and the bracket. The numbers, the date and the place stay.
 - A quote not in the archive's language: translate that quote, faithful to its meaning and the speaker's register; change nothing else around it.
 - Every sentence keeps its message numbers, such as (#88). A sentence made from two keeps the numbers of both.
-- Keep each heading line and "PLOT:" exactly as they are. Do not add facts, quotes, interpretation or a closing line about what it meant.
+- Otherwise keep each heading line and "PLOT:" exactly as they are. Do not add facts, quotes, interpretation or a closing line about what it meant.
 Output only the fixed sections, in the same order, each starting with its heading line. Nothing else.`;
 
 // res: a compression's answer ({ text, … }). Returns it with the over-limit sections asked for again and swapped in
@@ -75,7 +111,12 @@ export async function checkCounts(res, { m, memo = '', force = false, maxWords =
     const english = archiveLang(m?.text || body) === 'en';
     const opt = { english, counts: !String(memo || '').trim(), maxWords };
     const blocks = rangedBlocks(body);
-    const bad = blocks.map(b => ({ ...b, probs: sectionProblems(b.text, opt) })).filter(b => b.probs.length);
+    // a title problem counts against its section until the fixed heading no longer has one
+    const titles = english ? titleProblems(blocks) : new Map();
+    const prevThe = key => { const k = blocks.findIndex(x => x.key === key); return k > 0 && titleShape(titleOf(blocks[k - 1].head)) === 'the'; };
+    const titleBad = (key, head) => { const sh = titleShape(titleOf(head)); return sh === 'and' || (sh === 'the' && prevThe(key)); };
+    const probsOf = (text, key, head) => [...sectionProblems(text, opt), ...(titles.has(key) && titleBad(key, head) ? [titles.get(key)] : [])];
+    const bad = blocks.map(b => ({ ...b, probs: probsOf(b.text, b.key, b.head) })).filter(b => b.probs.length);
     if (!bad.length) return { ...res, countFixed: 0, countLeft: 0 };
     const ask = bad.map(b => `[PROBLEMS: ${b.probs.join('; ')}]\n${b.text}`).join('\n\n');
     let fixed = [];
@@ -90,7 +131,7 @@ export async function checkCounts(res, { m, memo = '', force = false, maxWords =
     // swap from the end, so the earlier positions stay right
     for (const b of [...bad].reverse()) {
         const f = fixed.find(x => x.key === b.key);
-        const nowProbs = f ? sectionProblems(f.text, opt) : b.probs;
+        const nowProbs = f ? probsOf(f.text, b.key, f.head) : b.probs;
         // a fix that lost its bullets, or broke more than before, is not used
         const ok = f && /^\s*[-*•]\s/m.test(f.text) && nowProbs.length < b.probs.length;
         if (ok) { text = `${text.slice(0, b.start)}${f.text}\n\n${text.slice(b.end).replace(/^\s+/, '')}`; gone++; }

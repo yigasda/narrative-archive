@@ -20,6 +20,7 @@ import { svgA } from './theme.js';
 import { confirm, copyText, esc, timeLabel } from './util.js';
 import { nextRange, rangeRaw } from './wizard.js';
 import { checkCounts } from './rulecheck.js';
+import { nameTitles } from './retitle.js';
 
 const STUDIO_SYS = `GOAL
 Write the long-term-memory archive of a role-play together with its user, one scene at a time, in this conversation. You turn each scene the user sends into its section; the user reads every answer and corrects you. A correction holds for the rest of the conversation: apply it to every later scene too, not only the one it was about.
@@ -704,7 +705,14 @@ export async function openStudio() {
     if (!toAppend) return;
     m = getMeta(); st = sessionOf(m);
     if (!st?.secs.length) return;
-    const text = finalText(m, st);
+    let text = finalText(m, st);
+    // the titles are named here, all at once, as after 한 번에 압축 (1.0.3)
+    const t1 = toastr.info('형식 검사 중 · 탭을 유지하세요', '압축 작업실', { timeOut: 0, extendedTimeOut: 0, tapToDismiss: false });
+    try {
+        const named = await nameTitles({ text }, { m });
+        if (named.titleError) toastr.warning(`제목을 새로 짓지 못해서 처음 제목을 그대로 뒀어요 (${named.titleError})`, '압축 작업실', { timeOut: 6000 });
+        text = named.text;
+    } finally { toastr.clear(t1); }
     const upto = st.secs[st.secs.length - 1].b;
     m.lastExport = { from: st.from, to: upto, at: Date.now(), how: 'draft' };
     await saveMeta();

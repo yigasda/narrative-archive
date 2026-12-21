@@ -133,7 +133,7 @@ export const cfgTab = {}; // group → open tab
 const CFG_TABS = {
     inject: { tabs: [['place', '주입 위치'], ['size', '분량']], marks: [['#na_enabled', 'place'], ['#na_cap', 'size']] },
     call: { tabs: [['router', 'AI 라우터'], ['emb', '임베딩'], ['kw', '키워드 · 고정']], marks: [['#na_router_mode', 'router'], ['#na_emb_src', 'emb'], ['#na_link_depth', 'kw']] },
-    aimodel: { tabs: [['ai', 'AI 기능'], ['dr', '초안']], marks: [['#na_ai_profile', 'ai'], ['#na_dr_mode', 'dr'], ['#na_ai_max', 'ai'], ['#na_conn_note', 'all']] },
+    aimodel: { tabs: [['ai', 'AI 기능'], ['dr', '초안']], marks: [['#na_ai_profile', 'ai'], ['#na_dr_tip', 'dr'], ['#na_dr_mode', 'dr'], ['#na_ai_max', 'ai'], ['#na_conn_note', 'all']] },
     aitask: { tabs: [['lore', '로어북'], ['check', '점검'], ['etc', '기타']], marks: [['#na_fallback', 'etc'], ['#na_lore', 'lore'], ['#na_drift_auto', 'check'], ['#na_gloss_edit', 'etc']] },
 };
 const onOff = v => (v ? '켬' : '끔');
