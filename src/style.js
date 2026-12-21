@@ -8,7 +8,7 @@
 
 import { askFix, stripThink } from './ai.js';
 import { globalSettings } from './core.js';
-import { BASIC_PROMPT, activePrompt, archiveLang, langBlock } from './prompts.js';
+import { SHORT_PROMPT, activePrompt, archiveLang, langBlock } from './prompts.js';
 import { checkCounts, countCheckOn, rangedBlocks, sectionProblems } from './rulecheck.js';
 import { rawFor } from './retitle.js';
 import { lastSections, styleSamples } from './scenes.js';
@@ -16,7 +16,7 @@ import { splitTail } from './sections.js';
 
 // the voice rules of the instruction in use: 기본's "# 6.", an older basic's <tone> + <archive_voice>,
 // or 기본's for an instruction that has neither
-// the voice section of a numbered instruction, whatever its number (§6 in 상세, §8 in 기본)
+// the voice section of a numbered instruction, whatever its number (§8 in 기본)
 const VOICE_TIDY = /^# \d+\. The archive's voice\n([\s\S]*?)\n# \d+\./m;
 export function voiceRules(text) {
     const t = String(text || '');
@@ -24,7 +24,7 @@ export function voiceRules(text) {
     if (a) return a[1].trim();
     const tone = /<tone>[\s\S]*?<\/tone>/.exec(t)?.[0] || '', voice = /<archive_voice>[\s\S]*?<\/archive_voice>/.exec(t)?.[0] || '';
     if (voice) return `${tone}\n\n${voice}`.trim();
-    return VOICE_TIDY.exec(BASIC_PROMPT)[1].trim();
+    return VOICE_TIDY.exec(SHORT_PROMPT)[1].trim();
 }
 
 export const AI_SYS_STYLE = `GOAL
