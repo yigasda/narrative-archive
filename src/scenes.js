@@ -260,7 +260,8 @@ export const SCENES_SYS = `GOAL
 Find where the story turns in a stretch of role-play, so it can be summarized scene by scene.
 
 YOU GET
-MESSAGES: each starts with [number] and the speaker. The bot plays every non-user character under one name tag.
+- MESSAGES: each starts with [number] and the speaker. The bot plays every non-user character under one name tag.
+- EARLIER (sometimes): the messages right before MESSAGES, already divided into scenes. Read them to know where the story stands; no line of yours starts in them.
 
 STEPS
 1. Read to the end.
@@ -270,11 +271,12 @@ STEPS
 5. Sex is one scene from where it begins to where it ends, whatever acts it runs through. Cut inside it only where the relationship turns: consent moves, someone asks to stop, or something is said that matters afterwards. Its line names no act.
 
 OUTPUT
-One line per scene, in order: "#<its first message> <what the scene is, under 10 words>", or "#<its first message>! <…>" for a break in time. The first line starts at the first message. Nothing else.`;
+One line per scene, in order: "#<its first message> <what the scene is, under 10 words>", or "#<its first message>! <…>" for a break in time. Without EARLIER, the first line starts at the first message. With EARLIER, it starts at the first message only if the story turns there; otherwise at the first turn after it. Nothing else.`;
 
 // "#23 Set leaves Ombos" lines → [{ start, note, keep }] inside the range, first at its start.
-// keep: a break in time, marked "#230! …" (1.0.13): that scene stays its own however short
-export function parseScenes(out, from, to) {
+// keep: a break in time, marked "#230! …" (1.0.13): that scene stays its own however short.
+// first: false for a later part of a long stretch, where the first message need not start a scene
+export function parseScenes(out, from, to, { first = true } = {}) {
     const seen = new Map();
     for (const line of String(out || '').split('\n')) {
         const mt = line.match(/^\s*[-*•]?\s*#?(\d+)\s*(!?)(?:\s*[–—~-]\s*#?\d+)?\s*(!?)\s*[:.)·|-]?\s*(.*)$/);
@@ -283,15 +285,43 @@ export function parseScenes(out, from, to) {
         if (n < from || n > to || seen.has(n)) continue;
         seen.set(n, { note: mt[4].trim(), keep: !!(mt[2] || mt[3]) });
     }
-    if (!seen.has(from)) seen.set(from, { note: '', keep: false });
+    if (first && !seen.has(from)) seen.set(from, { note: '', keep: false });
     return [...seen.entries()].sort((x, y) => x[0] - y[0]).map(([start, v]) => ({ start, note: v.note, keep: v.keep }));
 }
-export async function detectScenes(items, g) {
-    const from = items[0].i, to = items[items.length - 1].i;
-    // the list is short, but a model that thinks spends its thinking out of the same limit: at 4,000 a long stretch
-    // came back cut in the middle of a line, and the rest was cut by message count (1.0.11)
-    const out = await askAI(`MESSAGES #${from}–#${to}:\n${formatExtract(items, g)}`, { system: SCENES_SYS, maxTokens: 16000 });
-    const list = parseScenes(out, from, to);
+// A long stretch is read in parts of about 40,000 tokens (1.0.14): one request over a whole range (170,000 tokens for
+// 265 messages) missed turns late in it. Each part starts just before a user turn; with no user turn for half a part
+// more, it is cut where it stands
+const SCENE_READ_TOK = 40000, SCENE_READ_BACK = 10;
+const readTok = t => { const s = String(t), h = (s.match(/[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]/g) || []).length; return Math.ceil(h + (s.length - h) / 3.6); };
+export function sceneReadParts(items, { chat = ctx().chat || [], tok = SCENE_READ_TOK } = {}) {
+    const sizes = items.map(x => readTok(x.text) + 8);
+    const total = sizes.reduce((a, t) => a + t, 0), n = Math.max(1, Math.ceil(total / tok));
+    if (n <= 1) return [items];
+    const target = total / n, parts = [];
+    let cur = [], acc = 0;
+    for (const [k, x] of items.entries()) {
+        if (cur.length && parts.length < n - 1 && ((acc >= target && chat[x.i]?.is_user) || acc >= target * 1.5)) { parts.push(cur); cur = []; acc = 0; }
+        cur.push(x); acc += sizes[k];
+    }
+    if (cur.length) parts.push(cur);
+    return parts;
+}
+// onStep(k, n): before each part's request
+export async function detectScenes(items, g, onStep = () => {}) {
+    const parts = sceneReadParts(items), list = [];
+    for (const [k, part] of parts.entries()) {
+        onStep(k, parts.length);
+        const from = part[0].i, to = part[part.length - 1].i;
+        // a later part reads the last messages of the part before it (EARLIER), so its first message starts a scene
+        // only where the story turns there
+        const back = k ? parts[k - 1].slice(-SCENE_READ_BACK) : [];
+        // the list is short, but a model that thinks spends its thinking out of the same limit: at 4,000 a long stretch
+        // came back cut in the middle of a line, and the rest was cut by message count (1.0.11)
+        const out = await askAI(`${back.length ? `EARLIER:\n${formatExtract(back, g)}\n\n` : ''}MESSAGES #${from}–#${to}:\n${formatExtract(part, g)}`, { system: SCENES_SYS, maxTokens: 16000 });
+        const got = parseScenes(out, from, to, { first: !k });
+        if (k && !got.length) throw new Error(`#${from}–#${to} 장면 목록이 비었습니다.`);
+        list.push(...got);
+    }
     return list.length > 1 || items.length <= sceneSize() * 1.5 ? list : null;
 }
 // scene starts → item groups: a start on a bot reply moves back to the user turn it answers, a scrap of a few messages

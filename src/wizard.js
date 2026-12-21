@@ -311,7 +311,7 @@ export async function quickCompress() {
     if (scenes) {
         const t0 = toastr.info(`#${from}–#${to} 장면 나누는 중… (${String(aiLabel()).replace(/^(커스텀|Vertex) · /, '')})`, '한 번에 압축', { timeOut: 0, extendedTimeOut: 0 });
         try {
-            const found = await detectScenes(items, g);
+            const found = await detectScenes(items, g, (k, total) => { if (total > 1) $(t0).find('.toast-message').text(`#${from}–#${to} 장면 나누는 중… ${k + 1}/${total} (${String(aiLabel()).replace(/^(커스텀|Vertex) · /, '')})`); });
             if (found) { sceneNotes = new Map(found.map(x => [x.start, x.note])); sceneList = chunksFromStarts(items, found); sceneBy = 'ai'; }
         } catch (e) { console.warn('[NarrativeArchive] scene detection', e); }
         finally { toastr.clear(t0); }

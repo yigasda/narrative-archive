@@ -763,7 +763,7 @@ async function setup() {
     if (!items.length) { toastr.info('이 범위에 메시지가 없어요.', '압축 작업실'); return false; }
     let list = null, notes = new Map(), by = 'ai';
     const t0 = toastr.info(`#${from}–#${to} 장면 나누는 중… (${short(aiLabel())})`, '압축 작업실', { timeOut: 0, extendedTimeOut: 0 });
-    try { const found = await detectScenes(items, g); if (found) { notes = new Map(found.map(x => [x.start, x.note])); list = chunksFromStarts(items, found); } }
+    try { const found = await detectScenes(items, g, (k, total) => { if (total > 1) $(t0).find('.toast-message').text(`#${from}–#${to} 장면 나누는 중… ${k + 1}/${total} (${short(aiLabel())})`); }); if (found) { notes = new Map(found.map(x => [x.start, x.note])); list = chunksFromStarts(items, found); } }
     catch (e) { console.warn('[NarrativeArchive] scene detection', e); }
     finally { toastr.clear(t0); }
     if (!list) { list = sceneChunks(items); by = 'tracker'; }
