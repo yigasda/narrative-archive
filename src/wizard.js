@@ -246,8 +246,9 @@ export async function draftCompress({ m, g, p, items, onStep = () => {}, grade =
 
 // 압축 방식: 'raw' sends the raw log itself (in parts when long), 'scenes' one section per scene.
 // (2단계, a one-line-per-message list first, was taken out in 3.87.3)
-export const COMPRESS_MODES = { raw: '원문 그대로', scenes: '장면별' };
-export const compressMode = () => (globalSettings().compressMode === 'scenes' ? 'scenes' : 'raw');
+// 장면별 is the default since 1.0.8; a setup that picked 원문 그대로 by hand keeps it
+export const COMPRESS_MODES = { scenes: '장면별', raw: '원문 그대로' };
+export const compressMode = () => (globalSettings().compressMode === 'raw' ? 'raw' : 'scenes');
 // the one entry for both buttons: the raw log, or scene by scene when 압축 → 설정 says so; then the titles and the count check
 export async function compressDraft(args) {
     const res = await (compressMode() === 'scenes' ? sceneCompress(args) : draftCompress(args));

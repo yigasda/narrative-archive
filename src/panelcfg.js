@@ -293,7 +293,7 @@ export function layoutCp() {
         if (show && md === 'quick') show = !($r.hasClass('na_cmode_sc') && cm !== 'scenes');
         $r.toggle(show);
     });
-    $('#na_cmode_sub').text({ raw: '결이 중요하면 장면별', scenes: '장면마다 섹션 하나씩' }[cm] || '');
+    $('#na_cmode_sub').text({ raw: '요청 수가 적어요', scenes: '장면마다 섹션 하나씩' }[cm] || '');
     $('#na_cp_for').text(`· ${CP_METHODS[md]}`);
     const flag = (id, on) => $(id).attr('aria-pressed', String(on)).toggleClass('on', on).find('b').text(on ? '켬' : '끔');
     flag('#na_flag_auto', !!g.quickAuto);
