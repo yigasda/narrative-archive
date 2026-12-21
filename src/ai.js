@@ -449,7 +449,14 @@ export function aiProfiles() {
 }
 
 // thinking a model writes out, and the <scenes> list the compress instruction asks for before the sections
-export const stripThink = t => String(t ?? '').replace(/<(think|thinking|reasoning|scenes)[^>]*>[\s\S]*?<\/\1>/gi, '').trim();
+export const stripThink = t => {
+    const s = String(t ?? '').replace(/<(think|thinking|reasoning|scenes)[^>]*>[\s\S]*?<\/\1>/gi, '').trim();
+    // an answer that opens a thinking block and never closes it (1.0.18): the thinking runs up to the first heading
+    // line, so everything before that line goes. With no heading the text is left as it is (it may hold JSON)
+    if (!/^<(think|thinking|reasoning)\b[^>]*>/i.test(s)) return s;
+    const at = s.search(/^#{1,2} /m);
+    return at > 0 ? s.slice(at).trim() : s;
+};
 
 // Sends one request: to the chosen Connection Manager profile, or to whatever is connected now.
 export const askAI = (prompt, opts = {}) => keepAwake(async () => {
