@@ -16,7 +16,7 @@ import { parseSections } from './sections.js';
 
 export const MODULE = 'narrative_archive';
 export const PROMPT_KEY = 'narrative_archive_injection';
-export const VERSION = '1.0.9';
+export const VERSION = '1.0.10';
 export const SNAPSHOT_MAX = 5;
 export const SNAPSHOT_MAX_CHARS = 2_000_000;
 
@@ -237,6 +237,13 @@ export function globalSettings() {
         if (g.activePrompt === 'tidy') g.activePrompt = untouched ? 'short' : tidy.id;
     }
     if (!g.prompts.some(p => p.id === g.activePrompt)) g.activePrompt = g.prompts[0].id;
+    // 1.0.10: the wizard's copy starts on 형식 안내 once, also for a setup that had 원문만 or 기본(추천) picked there
+    // (both copied the raw log alone). A prompt of the user's own stays picked, and so does a later choice.
+    // 기본(추천) moves only while it is the instruction in use, because 한 번에 and 작업실 read this pick too
+    if (!g.wizGuideOnce) {
+        if (g.wizPrompt === '__none' || (g.wizPrompt === 'short' && g.activePrompt === 'short')) g.wizPrompt = '__format';
+        g.wizGuideOnce = true;
+    }
     return g;
 }
 export const saveGlobal = () => ctx().saveSettingsDebounced?.();
