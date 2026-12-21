@@ -266,6 +266,7 @@ STEPS
 1. Read to the end.
 2. A new scene starts where the story turns: time or place changes, the mood flips, a conflict breaks out or settles, someone arrives or leaves, a decision is made, a secret comes out. Not every exchange: a scene usually runs 10–40 messages, but a sharp turn can be 3–5.
 3. When a change begins with a user's message, the scene starts at that message.
+4. Sex is one scene from where it begins to where it ends, whatever acts it runs through. Cut inside it only where the relationship turns: consent moves, someone asks to stop, or something is said that matters afterwards. Its line names no act.
 
 OUTPUT
 One line per scene, in order: "#<its first message> <what the scene is, under 10 words>". The first line starts at the first message. Nothing else.`;
