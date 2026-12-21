@@ -427,7 +427,8 @@ async function askDraftOnce(prompt, opts = {}) {
 }
 // Compression reads a long raw log and ties causes together: it gets its own thinking level (default high) and
 // room for that thinking (32,000 tokens, or the draft limit if that is larger). 'conn' = the connection's own setting.
-export const compressEffort = () => { const v = draftSettings().cEffort; return v === undefined || v === null || v === '' ? 'high' : v; };
+// 보통 since 1.0.16 (높게 ran to 12,000 characters of thinking a scene); a level picked by hand stays
+export const compressEffort = () => { const v = draftSettings().cEffort; return v === undefined || v === null || v === '' ? 'medium' : v; };
 export const SECTION_GUARD = /^#{1,3} |^\s*[-*•] |PLOT:/m;
 export const askCompress = (prompt, { system = '', guard = null, keepSystem = false } = {}) => {
     const e = compressEffort(), t = draftSettings();
