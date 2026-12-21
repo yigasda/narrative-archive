@@ -285,7 +285,9 @@ export function parseScenes(out, from, to) {
 }
 export async function detectScenes(items, g) {
     const from = items[0].i, to = items[items.length - 1].i;
-    const out = await askAI(`MESSAGES #${from}–#${to}:\n${formatExtract(items, g)}`, { system: SCENES_SYS, maxTokens: 4000 });
+    // the list is short, but a model that thinks spends its thinking out of the same limit: at 4,000 a long stretch
+    // came back cut in the middle of a line, and the rest was cut by message count (1.0.11)
+    const out = await askAI(`MESSAGES #${from}–#${to}:\n${formatExtract(items, g)}`, { system: SCENES_SYS, maxTokens: 16000 });
     const list = parseScenes(out, from, to);
     return list.length > 1 || items.length <= sceneSize() * 1.5 ? list : null;
 }
