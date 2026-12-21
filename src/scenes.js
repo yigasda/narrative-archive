@@ -264,25 +264,27 @@ MESSAGES: each starts with [number] and the speaker. The bot plays every non-use
 
 STEPS
 1. Read to the end.
-2. A new scene starts where the story turns: time or place changes, the mood flips, a conflict breaks out or settles, someone arrives or leaves, a decision is made, a secret comes out. Not every exchange: a scene usually runs 10–40 messages, but a sharp turn can be 3–5.
-3. When a change begins with a user's message, the scene starts at that message.
-4. Sex is one scene from where it begins to where it ends, whatever acts it runs through. Cut inside it only where the relationship turns: consent moves, someone asks to stop, or something is said that matters afterwards. Its line names no act.
+2. A new scene starts where the story turns: time or place changes, the mood flips, a conflict breaks out or settles, someone arrives or leaves, a decision is made, a secret comes out. Another room during the same visit is not a change of place. Not every exchange: a scene usually runs 10–40 messages, but a sharp turn can be 3–5.
+3. A break in time always starts a scene, even when that scene is one message long: months or years pass, or what happened is undone and the story returns to an earlier moment. Put "!" right after that scene's number.
+4. When a change begins with a user's message, the scene starts at that message.
+5. Sex is one scene from where it begins to where it ends, whatever acts it runs through. Cut inside it only where the relationship turns: consent moves, someone asks to stop, or something is said that matters afterwards. Its line names no act.
 
 OUTPUT
-One line per scene, in order: "#<its first message> <what the scene is, under 10 words>". The first line starts at the first message. Nothing else.`;
+One line per scene, in order: "#<its first message> <what the scene is, under 10 words>", or "#<its first message>! <…>" for a break in time. The first line starts at the first message. Nothing else.`;
 
-// "#23 Set leaves Ombos" lines → [{ start, note }] inside the range, first at its start
+// "#23 Set leaves Ombos" lines → [{ start, note, keep }] inside the range, first at its start.
+// keep: a break in time, marked "#230! …" (1.0.13): that scene stays its own however short
 export function parseScenes(out, from, to) {
     const seen = new Map();
     for (const line of String(out || '').split('\n')) {
-        const mt = line.match(/^\s*[-*•]?\s*#?(\d+)(?:\s*[–—~-]\s*#?\d+)?\s*[:.)·|-]?\s*(.*)$/);
+        const mt = line.match(/^\s*[-*•]?\s*#?(\d+)\s*(!?)(?:\s*[–—~-]\s*#?\d+)?\s*(!?)\s*[:.)·|-]?\s*(.*)$/);
         if (!mt) continue;
         const n = Number(mt[1]);
         if (n < from || n > to || seen.has(n)) continue;
-        seen.set(n, mt[2].trim());
+        seen.set(n, { note: mt[4].trim(), keep: !!(mt[2] || mt[3]) });
     }
-    if (!seen.has(from)) seen.set(from, '');
-    return [...seen.entries()].sort((x, y) => x[0] - y[0]).map(([start, note]) => ({ start, note }));
+    if (!seen.has(from)) seen.set(from, { note: '', keep: false });
+    return [...seen.entries()].sort((x, y) => x[0] - y[0]).map(([start, v]) => ({ start, note: v.note, keep: v.keep }));
 }
 export async function detectScenes(items, g) {
     const from = items[0].i, to = items[items.length - 1].i;
@@ -296,15 +298,17 @@ export async function detectScenes(items, g) {
 // joins the scene before it (the section writer can still split it off), a scene far over the size is cut at a user turn
 export function chunksFromStarts(items, starts, { size = sceneSize(), exact = false, chat = ctx().chat || [] } = {}) {
     const idx = new Map(items.map((x, k) => [x.i, k]));
-    let ks = [...new Set(starts.map(s => idx.get(s.start ?? s)).filter(k => k !== undefined))].sort((a, b) => a - b);
-    if (!exact) ks = ks.map(k => (k > 0 && !chat[items[k].i]?.is_user && chat[items[k - 1].i]?.is_user ? k - 1 : k));
-    ks = [...new Set([0, ...ks])].sort((a, b) => a - b);
+    const back = k => (!exact && k > 0 && !chat[items[k].i]?.is_user && chat[items[k - 1].i]?.is_user ? k - 1 : k);
+    const found = starts.map(s => ({ k: idx.get(s.start ?? s), keep: !!s.keep })).filter(x => x.k !== undefined).map(x => ({ ...x, k: back(x.k) }));
+    // a break in time (parseScenes' keep) is never joined to the scene before it
+    const kept = new Set(found.filter(x => x.keep).map(x => items[x.k].i));
+    const ks = [...new Set([0, ...found.map(x => x.k)])].sort((a, b) => a - b);
     let groups = ks.map((k, j) => items.slice(k, ks[j + 1] ?? items.length)).filter(x => x.length);
     if (exact) return groups;
     const max = Math.round(size * 1.5);
     const merged = [];
     for (const gr of groups) {
-        if (merged.length && gr.length < 5 && merged[merged.length - 1].length + gr.length <= max) merged[merged.length - 1] = merged[merged.length - 1].concat(gr);
+        if (merged.length && gr.length < 5 && !kept.has(gr[0].i) && merged[merged.length - 1].length + gr.length <= max) merged[merged.length - 1] = merged[merged.length - 1].concat(gr);
         else merged.push(gr);
     }
     const out = [];
