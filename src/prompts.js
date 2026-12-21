@@ -92,16 +92,23 @@ PLOT:
 - Ivo pressed her to take the river road; Mara refused it because it was his idea, and the question was left there (#71, #74).
 
 # 11. Before you write
-In your thinking, not in the answer, check each section and fix what fails:
-- Every reaction, decision or change of heart has its cause before it.
-- Every reading has its owner.
-- Each character's feeling toward the other, and how it moved, is there.
-- Mixed feelings stay mixed; a conflict the log leaves open stays open.
-- What someone held back, hid or only half admitted is kept.
-- No movement that only carries the scene; no physical act that is not the event itself and drives no choice or conflict.
-- Nothing stronger, broader or more than the log shows.
-- At most one -ing opener; no bullet carried by said, asked or told. Rewrite with the subject first, the act instead of the saying.`;
-export const OLD_SHORT_HASHES = new Set(['1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv']); // earlier built-in short ones, upgraded when untouched
+<check>
+- Before the sections, run this check in your thinking, not in the answer. Fix what fails.
+
+1. Cause Check:
+   - [ ] Does every reaction, decision or change of heart have its cause before it?
+   - [ ] Does every reading have its owner?
+2. Emotion Check:
+   - [ ] Is each character's feeling toward the other, and how it moved, there?
+   - [ ] Do mixed feelings stay mixed, and does a conflict the log leaves open stay open?
+   - [ ] Is what someone held back, hid or only half admitted kept?
+3. Cut Check:
+   - [ ] Is there no movement that only carries the scene, and no physical act that is not the event itself and drives no choice or conflict?
+   - [ ] Is nothing stronger, broader or more than the log shows?
+4. Voice Check:
+   - [ ] At most one -ing opener, and no bullet carried by said, asked or told?
+</check>`;
+export const OLD_SHORT_HASHES = new Set(['1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo']); // earlier built-in short ones, upgraded when untouched
 export const BUILTIN_PROMPTS = new Set(['short']);
 const BUILTIN_TEXT = { short: () => SHORT_PROMPT };
 // 기본 (정리본) as it shipped in 3.84.0–3.86.x, before it became 기본 itself: an untouched copy is taken out
