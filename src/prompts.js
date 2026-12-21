@@ -250,35 +250,46 @@ function compressExtra(tpl, vars, m, memo, size) {
 }
 // where the closing "# N. Before you write" step starts (its number moved from 9 to 8 in 3.89.2; custom copies keep theirs)
 export const beforeAt = text => { let at = -1; for (const mt of String(text).matchAll(/\n# \d+\. Before you write/g)) at = mt.index; return at; };
-export const compressPrompt = (tpl, vars, m, memo = '', size = '') => {
+// A template that opens with <raw_log> … <current_state> and closes on "# N. Before you write" goes out block by block,
+// each in its own tag, in the order 장면별 uses (1.0.7): the rules, the AU note, STATE, the lorebook, the raw log,
+// this stretch's notes, and the closing check last. Returns null for any other template.
+const AU_HEAD = /^\[AU — read this first\]\n/;
+function compressBlocks(tpl, vars, m, memo, size, lore) {
+    const body = fillPrompt(tpl, { recent: recentSections(vars.archive ?? m.text), ...vars });
+    const cut = body.indexOf('</current_state>'), last = beforeAt(body);
+    if (!/^\s*<raw_log\b/.test(body) || cut < 0 || last < cut) return null;
+    const head = body.slice(0, cut + 16).trim(), at = head.lastIndexOf('<current_state>');
+    if (at < 0) return null;
+    const rules = body.slice(cut + 16, last).trim();
+    const au = auBlock(m).trim().replace(AU_HEAD, ''), notes = compressExtra(tpl, vars, m, memo, size).trim(), lb = String(lore || '').trim();
+    return {
+        rules: /^<rules>/.test(rules) ? rules : `<rules>\n${rules}\n</rules>`,
+        bare: rules,
+        rest: `${au ? `<au>\n${au}\n</au>\n\n` : ''}${head.slice(at)}${lb ? `\n\n<lorebook>\n${lb}\n</lorebook>` : ''}\n\n${head.slice(0, at).trim()}${notes ? `\n\n<this_request>\n${notes}\n</this_request>` : ''}\n\n${body.slice(last + 1)}`,
+    };
+}
+// lore: the lorebook block (lore.js loreBlock), '' when there is none
+export const compressPrompt = (tpl, vars, m, memo = '', size = '', lore = '') => {
+    const bl = compressBlocks(tpl, vars, m, memo, size, lore);
+    if (bl) return `${bl.rules}\n\n${bl.rest}`;
+    // any other template keeps its own order: the AU note after <current_state> (or on top), the notes before a closing
+    // check, the lorebook at the end
     const body = fillPrompt(tpl, { recent: recentSections(vars.archive ?? m.text), ...vars });
     const au = auBlock(m), cut = body.indexOf('</current_state>');
     const extra = compressExtra(tpl, vars, m, memo, size);
-    // a template that opens with <raw_log> … <current_state> goes in the order of a story preset: the rules first,
-    // then the AU note, the raw log and STATE, this stretch's notes, and the closing check last
-    const last = beforeAt(body);
-    if (/^\s*<raw_log\b/.test(body) && cut >= 0 && last > cut) {
-        const head = body.slice(0, cut + 16).trim(), rules = body.slice(cut + 16, last).trim();
-        return `${rules}${au ? `\n\n${au.trim()}` : ''}\n\n${head}${extra}\n\n${body.slice(last + 1)}`;
-    }
     const withAu = !au ? body : cut >= 0 ? `${body.slice(0, cut + 16)}\n\n${au.trim()}${body.slice(cut + 16)}` : au + body;
     const at = beforeAt(withAu);
-    return at >= 0 ? `${withAu.slice(0, at).replace(/\s+$/, '')}${extra}\n\n${withAu.slice(at + 1)}` : withAu + extra;
+    return (at >= 0 ? `${withAu.slice(0, at).replace(/\s+$/, '')}${extra}\n\n${withAu.slice(at + 1)}` : withAu + extra) + lore;
 };
 
 // 규칙은 시스템 메시지로: the rules (after <current_state>, up to "# N. Before you write") go in the system part;
-// the raw log, the state, the AU block, this stretch's notes and the closing step stay in the request.
+// the AU block, the state, the lorebook, the raw log, this stretch's notes and the closing step stay in the request.
 // Turned off, or a template without both marks: everything in the request, as before.
 export const rulesInSystem = () => !!globalSettings().rulesInSystem;
-export function compressParts(tpl, vars, m, memo = '', size = '') {
-    const whole = () => ({ system: '', prompt: compressPrompt(tpl, vars, m, memo, size) });
-    if (!rulesInSystem()) return whole();
-    const body = fillPrompt(tpl, { recent: recentSections(vars.archive ?? m.text), ...vars });
-    const cut = body.indexOf('</current_state>'), last = beforeAt(body);
-    if (cut < 0 || last < cut) return whole();
-    const rules = body.slice(cut + 16, last).trim();
-    const au = auBlock(m).trim(), notes = compressExtra(tpl, vars, m, memo, size).trim();
-    return { system: rules, prompt: `${body.slice(0, cut + 16)}${au ? `\n\n${au}` : ''}\n\n[The rules for this job are in the system message. Follow them.]${notes ? `\n\n${notes}` : ''}\n\n${body.slice(last + 1)}` };
+export function compressParts(tpl, vars, m, memo = '', size = '', lore = '') {
+    const bl = rulesInSystem() ? compressBlocks(tpl, vars, m, memo, size, lore) : null;
+    if (!bl) return { system: '', prompt: compressPrompt(tpl, vars, m, memo, size, lore) };
+    return { system: bl.bare, prompt: `[The rules for this job are in the system message. Follow them.]\n\n${bl.rest}` };
 }
 
 // An AU answer that forgot its prefix or divider gets them: "## #12–#30" → "## AU #12–#30",
