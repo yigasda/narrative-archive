@@ -239,7 +239,39 @@ _True at #{{to}}. A character's reading marked as such is not canon._
 # OPEN AT #{{to}}
 _Unresolved at #{{to}}; check recent messages before treating any as pending._
 \`\`\`
-The heading is always "STATE AT", never "CURRENT STATE". The STATE rules in 8 apply: short lines, no events already in the sections, a character's reading attributed to them. OPEN may be split into groups (e.g. ## Deep past · ## Relationships · ## World and live plot); keep threads short and do not prescribe future actions.`;
+The heading is always "STATE AT", never "CURRENT STATE". The STATE rules apply: short lines, no events already in the sections, a character's reading attributed to them. OPEN may be split into groups (e.g. ## Deep past · ## Relationships · ## World and live plot); keep threads short and do not prescribe future actions.`;
+
+// 형식 안내 (1.0.9): the archive's format alone, for the wizard's copy. Someone new pastes it with the raw log into any
+// model and gets sections and STATE / OPEN the append window can read. It is not a built-in instruction: no voice,
+// arc or cause rules. Without a STATE yet, the NEW CHAT note follows it (compressExtra)
+export const FORMAT_GUIDE = `Summarize the role-play log in <raw_log> (#{{from}}–#{{to}}) for a long-term memory archive: sections for what happened, then what changed in STATE and OPEN.
+
+SECTIONS
+## #start–#end — Short title (date, part of day, place)
+PLOT:
+- What happened, why, and what it changed, in two to four sentences. (#12, #15)
+- …
+- The sections cover #{{from}}–#{{to}} in order, with no gap and no overlap. Start a new section where the story turns; most cover 10–20 messages.
+- 2–6 bullets a section. One bullet is one event, not one message.
+- Every sentence ends with the number of the message it comes from, as in (#12).
+- Only what the log shows. Quote a line only when it turns the moment, word for word.
+
+STATE AND OPEN
+STATE is where each character, each relationship and the situation stand now; OPEN is the threads still unresolved. After the sections write a line \`---\`, then:
+- If <current_state> is empty, follow the NEW CHAT note below.
+- Otherwise list only what this stretch changes, one change per line under \`# STATE CHANGES\` and \`# OPEN CHANGES\`: \`ADD ## Heading :: - new line\`, \`EDIT ## Heading :: - old line copied exactly ==> - new line\`, \`DROP ## Heading :: - old line copied exactly\`. An empty list is (none). Never write the blocks out in full.
+
+OUTPUT
+- No greeting, no comment, no code block around the answer.
+- Write in the language of the log unless a note below says otherwise.
+
+<current_state>
+{{state}}
+</current_state>
+
+<raw_log range="#{{from}}–#{{to}}">
+{{raw}}
+</raw_log>`;
 
 // the note, the size and the language go before a closing "Before you write" step, so that step is read last
 // (a later part of a long range already has the STATE the first part wrote, so it gets change lists again)

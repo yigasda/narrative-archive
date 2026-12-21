@@ -15,7 +15,7 @@ import { checkCounts, countCheckOn } from './rulecheck.js';
 import { nameTitles } from './retitle.js';
 import { chunksFromStarts, cutScores, detectScenes, sceneChunks, sceneCompress, sceneModel, sceneModelLabel, sceneSize, scenesFromText, scenesText, stateModel } from './scenes.js';
 import { buildExtract, cleanMessage, formatExtract, guessEndNumber } from './extract.js';
-import { BUILTIN_PROMPTS, LANG_NAME, SHORT_PROMPT, activePrompt, answerLangOk, archiveLang, auFix, auOf, compressParts, compressPrompt, dropReproduced, hasAuDivider, referenceSection, renderPromptSettings, sizeBlock } from './prompts.js';
+import { BUILTIN_PROMPTS, FORMAT_GUIDE, LANG_NAME, SHORT_PROMPT, activePrompt, answerLangOk, archiveLang, auFix, auOf, compressParts, compressPrompt, dropReproduced, hasAuDivider, referenceSection, renderPromptSettings, sizeBlock } from './prompts.js';
 import { RANGE_HEAD, headingRanges, lastRangeEnd, parseSections, rangeIssues, splitTail, trimEnd } from './sections.js';
 import { openSource } from './source.js';
 import { refreshStatus } from './status.js';
@@ -521,9 +521,10 @@ export async function openWizard() {
     });
     $root.find('.na_wz2_skip').on('click', () => go(4));
     $root.append('<button type="button" class="na_wz_add" hidden></button>');
-    // last choice is remembered; "__none" copies the raw log only
-    $root.find('.na_wz_prompt').html(`<option value="__none">지시문 없이 (원문만)</option>${g.prompts.map(p => `<option value="${esc(p.id)}">지시문: ${esc(p.name)}${p.fav ? ' ★' : ''}</option>`).join('')}`)
-        .val(g.prompts.some(p => p.id === g.wizPrompt) ? g.wizPrompt : '__none'); // default: raw only
+    // last choice is remembered; "__format" (the default since 1.0.9) copies the format guide with the raw log,
+    // "__none" the raw log only
+    $root.find('.na_wz_prompt').html(`<option value="__format">형식 안내와 함께</option><option value="__none">원문만</option>${g.prompts.map(p => `<option value="${esc(p.id)}">지시문: ${esc(p.name)}${p.fav ? ' ★' : ''}</option>`).join('')}`)
+        .val(g.wizPrompt === '__none' || g.prompts.some(p => p.id === g.wizPrompt) ? g.wizPrompt : '__format');
     $root.find('.na_wz_prompt').on('change', function () { g.wizPrompt = this.value; saveGlobal(); });
     // shared with 압축 → 설정 → 원문 추출
     $root.find('.na_wz_hidden').prop('checked', !!g.skipHidden).on('change', function () { g.skipHidden = this.checked; saveGlobal(); renderPromptSettings(); build(); });
@@ -541,11 +542,12 @@ export async function openWizard() {
         items = all.filter(x => !(g.skipHidden && c.chat[x.i]?.is_system)).map(x => ({ ...x, text: cleanMessage(x.text, g) })).filter(x => x.text);
         raw = formatExtract(items, g);
         const pid = $root.find('.na_wz_prompt').val();
-        const p = pid === '__none' ? null : (g.prompts.find(x => x.id === pid) || activePrompt(g));
+        const guide = pid === '__format';
+        const p = pid === '__none' || guide ? null : (g.prompts.find(x => x.id === pid) || activePrompt(g));
         // the built-in prompts are not copied out: with one of them picked, the messages go alone (3.238.21)
         const cp = p && !BUILTIN_PROMPTS.has(p.id) ? p : null;
-        full = cp ? compressPrompt(cp.text, vars(), m) : raw;
-        $root.find('.na_wz_copy span').text(cp ? '지시문과 함께 복사' : '원문만 복사');
+        full = guide ? compressPrompt(FORMAT_GUIDE, vars(), m) : cp ? compressPrompt(cp.text, vars(), m) : raw;
+        $root.find('.na_wz_copy span').text(guide ? '형식 안내와 함께 복사' : cp ? '지시문과 함께 복사' : '원문만 복사');
         // the first and last message of the range, a line each; held down they open in full (docs/mockups/ext-wizard B + 가)
         const card = (x, k) => `<div class="na_wz3_msg" data-i="${x.i}" role="button" tabindex="0" title="꾹 누르면 전체 원문"><b>#${x.i} · ${esc(x.name)}</b><span>${esc(x.text.replace(/\s+/g, ' ').slice(0, 140))}</span></div>`;
         $root.find('.na_wz3_msgs').html(!items.length ? '' : items.length === 1 ? card(items[0])
