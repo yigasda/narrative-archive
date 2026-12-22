@@ -507,12 +507,16 @@ export async function openStyleSamples() {
     const t = splitTail(String(m.text || ''))[0];
     const secs = parseSections(t).filter(x => !x.group && RANGE_HEAD.test(x.title)).reverse();
     const textOf = x => trimEnd(t.slice(x.start, x.end)).replace(/\n-{3,}\s*$/, '').trim();
-    const picked = new Set(styleSamples(m).map(x => x.title));
+    // 직접 넣기 (1.0.64): a section pasted in from anywhere, for a chat whose archive has none to pick yet
+    const pastedOld = styleSamples(m).find(x => x.pasted)?.text || '';
+    const picked = new Set(styleSamples(m).filter(x => !x.pasted).map(x => x.title));
     const $root = $(`
-      <div class="na_popup na_v2 na_ss">
+      <div class="na_popup na_v2 na_ss na_wn">
         <div class="na_v2_title"><b>문체 예시</b><small>마음에 드는 섹션 ${STYLE_MAX}개까지 · 압축할 때 이 목소리로 쓰게 해요</small></div>
         <input type="search" class="text_pole na_ss_find" placeholder="제목으로 찾기">
         <div class="na_ss_list"></div>
+        <div class="na_v2_label">직접 넣기</div>
+        <textarea class="text_pole na_wn_ta na_ss_paste" rows="5" spellcheck="false" placeholder="섹션 붙여넣기"></textarea>
         <small class="na_v2_note na_ss_info"></small>
       </div>`);
     const draw = () => {
@@ -521,13 +525,17 @@ export async function openStyleSamples() {
             const first = (textOf(x).split('\n').find(l => /^\s*-\s/.test(l)) || '').replace(/^\s*-\s*/, '');
             return `<label class="na_ss_row${picked.has(x.title) ? ' on' : ''}"><input type="checkbox" data-t="${esc(x.title)}" ${picked.has(x.title) ? 'checked' : ''}><span><b>${esc(x.title)}</b><small>${esc(first.slice(0, 120))}</small></span></label>`;
         }).join('') || '<small class="na_v2_note">섹션이 없어요</small>');
-        $root.find('.na_ss_info').text(picked.size ? `${picked.size}개 골랐어요` : '안 골랐어요 · 그동안은 최근 섹션 문체를 따라가요');
+        info();
     };
+    const pasted = () => String($root.find('.na_ss_paste').val() || '').trim();
+    const count = () => picked.size + (pasted() ? 1 : 0);
+    const info = () => $root.find('.na_ss_info').text(count() > STYLE_MAX ? `${STYLE_MAX}개까지 · 직접 넣은 것과 먼저 고른 섹션을 씁니다` : count() ? `${count()}개 골랐어요` : '안 골랐어요 · 그동안은 최근 섹션 문체를 따라가요');
+    $root.find('.na_ss_paste').val(pastedOld).on('input', info);
     $root.on('input', '.na_ss_find', draw);
     $root.on('change', '.na_ss_row input', function () {
         const k = this.dataset.t;
         if (this.checked) {
-            if (picked.size >= STYLE_MAX) { this.checked = false; return toastr.info(`${STYLE_MAX}개까지예요. 하나를 먼저 빼 주세요.`, '문체 예시'); }
+            if (count() >= STYLE_MAX) { this.checked = false; return toastr.info(`${STYLE_MAX}개까지예요. 하나를 먼저 빼 주세요.`, '문체 예시'); }
             picked.add(k);
         } else picked.delete(k);
         draw();
@@ -537,10 +545,11 @@ export async function openStyleSamples() {
     if (!(r === c.POPUP_RESULT.AFFIRMATIVE || r === true)) return;
     // the old sample's text stays when its section is no longer in the archive
     const old = new Map(styleSamples(m).map(x => [x.title, x.text]));
-    getMeta().styleSamples = [...picked].map(k => { const x = secs.find(y => y.title === k); return { title: k, text: x ? textOf(x) : old.get(k) || '' }; }).filter(x => x.text);
+    const own = pasted() ? [{ title: (pasted().match(/^##\s+(.+)$/m) || [])[1] || '직접 넣은 예시', text: pasted(), pasted: true }] : [];
+    getMeta().styleSamples = [...own, ...[...picked].map(k => { const x = secs.find(y => y.title === k); return { title: k, text: x ? textOf(x) : old.get(k) || '' }; }).filter(x => x.text)].slice(0, STYLE_MAX);
     await saveMeta();
     $('#na_style_sub').text(styleLabel(getMeta()));
-    toastr.success(picked.size ? '문체 예시을 저장했어요' : '문체 예시을 비웠어요', '문체 예시');
+    toastr.success(count() ? '문체 예시를 저장했어요' : '문체 예시를 비웠어요', '문체 예시');
 }
 export const styleLabel = m => { const xs = styleSamples(m); return xs.length ? xs.map(x => x.title.replace(RANGE_HEAD, '$5').replace(/^\s*[—–-]\s*/, '').replace(/\s*\([^()]*\)\s*$/, '')).join(' · ') : '마음에 드는 섹션 1–2개'; };
 
