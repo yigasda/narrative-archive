@@ -32,9 +32,9 @@ You write the next stretch of a role-play's long-term memory (the archive): #{{f
 
 # 3. What to keep
 Test every line: "Without it, would the bot's next scene go wrong, feel unmotivated or lose who these two are?" Being in the raw log is not a reason. Cutting so hard that the story breaks is also a failure: never shrink the core of a trigger or an arc.
-- Keep: the reason behind a reaction · why a character held a line or crossed it, when the raw log shows it (when it gives none, do not supply one) · what a character chose not to do · an act and its contradiction together. Most bullets need one of these or none.
+- Keep: the reason behind a reaction · why a character held a line or crossed it, when the raw log shows it (when it gives none, do not supply one) · what a character chose not to do · an act and its contradiction together · a question with its answer. Most bullets need one of these or none.
 - Keep the small act that gives someone away, such as a coat closed round her in the middle of a scolding.
-- Cut staging: movement, gestures, props, scenery, light, weather, rooms, clothing, bodies, onlookers and staff. A gesture stays only when it is the event itself or gives someone away; an object, only when a choice or a feeling turns on it, and then named exactly ("a jar of pickled plums", not "food").
+- Cut staging: movement, gestures, props, scenery, light, weather, rooms, clothing, bodies, onlookers and staff; anxiety gets one word. A gesture stays only when it is the event itself or gives someone away; an object, only when a choice or a feeling turns on it, and then named exactly ("a jar of pickled plums", not "food").
 - A beat that repeats a pattern STATE already holds gets a clause; one that breaks or turns it gets the space.
 - When one of this RP's recurring devices returns (a phrase, an object, a song, a ritual), keep that event and line, and what has changed about it since.
 
@@ -61,7 +61,7 @@ Preserve the emotional thread of the scene: what each character feels toward the
 - Where months or years pass inside a section, open that bullet with the date, and a character's new age when the log gives it: "- [March 1972 · Ren 14] …", or "- [1972 to 1975] …" for a stretch. Hours or days go in the sentence itself ("Four days later, …").
 - Length: a section is about 250 words. A narratively important scene gets more, 700 at most. Nothing is added to fill. One long message in which much turns is told as fully as a scene. Never split a section only for its size.
 - A bullet is one beat: the line or act that matters, and how the other took it. The moves that led up to it get a clause, or nothing.
-- Give the beats that count their lines and answers, and pass over the rest of the talk in a clause; never every turn of it ("He asked… She replied…").
+- Give the beats that count their lines and answers, and pass over the rest of the talk in a clause; never every turn of it ("He asked… She replied…"). Verbs like asked, explained, argued, countered, admitted in a row mean you are reporting turns.
 - A message number closes what came from it: (#88), or (#88, #91). Sentences in a row from the same messages share one. A sentence you cannot point to a message for does not go in.
 - Say each thing once. Do not lean on one verb ("explaining", "insisting") line after line.
 - Title: two or three plain words for now; the sections are named afterwards.
@@ -111,14 +111,14 @@ Only what this stretch changes, one change per line under \`# STATE CHANGES\` an
 - [ ] Is there something someone held back, hid or only partly admitted that I dropped? If yes, restore it.
 - [ ] Is there movement that only carries the scene, or anything there to fill? If yes, remove it.
 - [ ] Is there anything stated more strongly or more broadly than the log shows, or a fact the log does not give? If yes, bring it back to what the log says.
-- [ ] Sentences: each says one thing. At most one -ing opener in a section; no bullet is carried by said, asked or told.
+- [ ] Sentences: each says one thing. Does more than one sentence in the section open on an -ing word, or do said, asked or told carry a bullet? If yes, rewrite: the subject first, the act instead of the saying.
 - Close the block with </thinking>, then write the sections. Nothing from the check goes into them.
 - **A SECTION IS USUALLY ABOUT 250 WORDS.** A narratively important scene: 700 at most.
 - **A SENTENCE IS USUALLY ABOUT 15 WORDS.** 21 at most.
 - **NO EM DASHES.** Do not use em dashes (—) anywhere in the bullets, in dialogue or narration.
 - **QUOTE THE MEMORABLE LINES.** Do not paraphrase them.
 </check>`;
-export const OLD_SHORT_HASHES = new Set(['oexayn', 'io91ok', 'g3k9x8', '121qql8', '9w6zsw', '1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
+export const OLD_SHORT_HASHES = new Set(['w11ipi', 'oexayn', 'io91ok', 'g3k9x8', '121qql8', '9w6zsw', '1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
 export const BUILTIN_PROMPTS = new Set(['short']);
 const BUILTIN_TEXT = { short: () => SHORT_PROMPT };
 // 기본 (정리본) as it shipped in 3.84.0–3.86.x, before it became 기본 itself: an untouched copy is taken out
