@@ -313,7 +313,7 @@ export function batchScenes(chunks, { tok = BATCH_TOK, max = BATCH_SCENES, alone
     return out;
 }
 // the plan is filled in once a section: its size limit is a section's
-const planPerSection = check => String(check || '').replace('Notes only, under 1,000 tokens:', 'Notes only, under 1,000 tokens a section:');
+const planPerSection = check => String(check || '').replace(/Notes only, under ([\d,]+) tokens:/, 'Notes only, under $1 tokens a section:');
 
 // 장면 나누기: the AI 기능 모델 reads the whole stretch once and names where the story turns
 export const SCENES_SYS = `GOAL
