@@ -41,7 +41,7 @@ YOU GET
 WHAT YOU LOOK FOR, bullet by bullet
 1. Tone: a quiet, exact chronicler. Plain sentences, names instead of descriptions. The more serious the moment, the plainer the sentence; a sentence that sounds impressive is too much.
 2. Length and rhythm
-   - One sentence says one thing. Short sentences are the default: about 13 words. A long one is rare. Split a sentence that packs a cause, an act, a reaction and a reason together.
+   - One sentence says one thing. Short sentences are the default: about 12 words. 15 at most. Split a sentence that packs a cause, an act, a reaction and a reason together.
    - A short run of acts toward one purpose may stay one sentence ("he barred the door, carried the lamp upstairs and banked the fire"). Start a new sentence only when the purpose changes.
    - A closing beat, often the one that shows without saying what the scene was to the character, stays in the sentence that led to it ("…carried the lamp upstairs, banked the fire and stood by her empty chair"), or stands alone as a short, flat sentence.
    - Never patch a split or a repeated opening with "also".
@@ -53,7 +53,7 @@ WHAT YOU LOOK FOR, bullet by bullet
    - Do not give every bullet the same build (an act, then a trailing "furious at…" or "stung that…"): vary where a feeling or reason sits from bullet to bullet.
 4. Feeling: a named feeling or a stated motive stays, brief and attributed. Cut bodily signs that only repeat a feeling already named ("flushed and angry", "pale with fear": keep one). No commentary of the narrator's own.
 5. Images and endings: no narrator metaphors. An image stays only if the raw log has it; with no raw log, write it plainly ("her smile melted his anger" becomes what happened: "and his anger was gone"). A bullet does not end on what it meant.
-6. Punctuation: a colon only to introduce a line, a reason, or what something meant to someone; a semicolon for two acts that answer each other; at most one em dash in a section's bullets, the rest a comma, a colon or a new sentence. No long "and… and… and" sentences.
+6. Punctuation: a colon only to introduce a reason, or what something meant to someone, never a quote; a semicolon for two acts that answer each other; no em dashes in the bullets: a comma or a new sentence instead. No long "and… and… and" sentences.
 
 STEPS
 1. For each section, first write <notes>…</notes>: one line per change, "B<bullet number>: what is wrong → what you do". A bullet with nothing wrong gets no line and stays word for word.

@@ -261,9 +261,12 @@ export function answerBlocks(out) {
 }
 
 // cuts: <rules> already say where a section turns, so the list is not said twice; a prompt of the user's own gets it here
+// the plan line: the same words whether one scene goes or several (1.0.130)
+export const PLAN_LINE = '- Fill in the plan once for each section.';
 export const SCENE_ASK = (from, to, prefix, cuts = false) => `[THIS REQUEST]
 Write the section for #${from}–#${to}, the raw log in <raw_log>, following <rules> (ignore what they say about output parts, change lists, scene lists and section counts: here you write the section for this scene and nothing else).
 - ONE section: this scene was already cut where the story turns. Write TWO only when the story clearly turns to something else inside it${cuts ? ', as <rules> describe a section' : ' (a new scene opens in another time or place, an arrival or a leaving changes the situation, the mood flips, a conflict breaks out or settles, a decision is made, a secret comes out). What decides is what happens, not how much time has passed'}. The first then covers #${from} up to the turn and the second from the turn to #${to}, with no gap.
+${PLAN_LINE}
 - <previous_section> is already written and ends right before #${from}: do not repeat its events; carry on from where it stops.
 - <recent_archive> and <current_state> are context only: nothing in them goes into this section unless <raw_log> shows it happening.
 - <style_sample>, when present, is the voice to write in: how long its sentences run, how it quotes, how it names feelings. Take its voice, never its events or its length.
@@ -284,7 +287,7 @@ export const BATCH_ASK = (ranges, prefix) => {
 Write the sections for #${from}–#${to}, the raw log in <raw_log>, following <rules> (ignore what they say about output parts, change lists, scene lists and section counts: here you write these sections and nothing else).
 - ${ranges.length} sections, one for each scene, in this order: ${ranges.map(([a, b]) => `#${a}–#${b}`).join(', ')}. The scenes were already cut where the story turns: keep these ranges exactly.
 - Size each section on its own: a light scene stays short beside an important one.
-- Fill in the plan once for each section.
+${PLAN_LINE}
 - <previous_section> is already written and ends right before #${from}: do not repeat its events; carry on from where it stops.
 - <recent_archive> and <current_state> are context only: nothing in them goes into these sections unless <raw_log> shows it happening.
 - <style_sample>, when present, is the voice to write in: how long its sentences run, how it quotes, how it names feelings. Take its voice, never its events or its length.
@@ -312,8 +315,6 @@ export function batchScenes(chunks, { tok = BATCH_TOK, max = BATCH_SCENES, alone
     if (cur.length) out.push(cur);
     return out;
 }
-// the plan is filled in once a section: its size limit is a section's
-const planPerSection = check => String(check || '').replace(/Notes only, under ([\d,]+) tokens:/, 'Notes only, under $1 tokens a section:');
 
 // 장면 나누기: the AI 기능 모델 reads the whole stretch once and names where the story turns
 export const SCENES_SYS = `GOAL
@@ -596,7 +597,7 @@ export async function sceneCompress({ m, g, p, items, onStep = () => {}, memo = 
         at += group.length;
         // the instruction's closing "Before you write" check goes last, after the request, so it is the last thing read
         const [rules, check0] = splitCheck(rulesFor(from, to));
-        const check = group.length > 1 ? planPerSection(check0) : weighCheck(check0, markedWeight(notes?.get(from)));
+        const check = group.length > 1 ? check0 : weighCheck(check0, markedWeight(notes?.get(from)));
         // 규칙은 시스템 메시지로: the same rules, in the system part instead of <rules>
         const sys = rulesInSystem() ? rules : '';
         // the order of a story preset: the rules first, then the context, the raw log near the end, then the request and the check

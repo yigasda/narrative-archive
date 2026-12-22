@@ -96,7 +96,7 @@ export function sectionProblems(text, { english = false, counts = true, maxWords
     if (boxed.length) out.push(`${boxed.length} quote${boxed.length > 1 ? 's' : ''} in parentheses: ${boxed.slice(0, 6).join(' ')} (take each out of the brackets: a line of its own after the sentence)`);
     const slips = english ? selfFixes(plain) : [];
     if (slips.length) out.push(`${slips.length} sentence${slips.length > 1 ? 's' : ''} where the narrator speaks as itself: "${slips[0].slice(0, 140)}" (write only what happened, in plain third person; drop the aside and whatever was taken back)`);
-    if (dashes > MAX_DASHES) out.push(`${dashes} em dashes in the bullets (at most ${MAX_DASHES}: rewrite the rest with a comma, a colon or a new sentence)`);
+    if (dashes > MAX_DASHES) out.push(`${dashes} em dashes in the bullets (at most ${MAX_DASHES}: rewrite the rest with a comma or a new sentence)`);
     if (english) {
         const hits = [...new Set((plain.join(' ').match(bannedRe) || []).map(w => w.toLowerCase()))];
         if (hits.length) out.push(`banned wording: ${hits.map(w => `"${w}"`).join(', ')} (say the same thing plainly without it)`);
@@ -114,7 +114,7 @@ const FIX_SYS = `You fix sections of a role-play archive that break a few counte
 - Too many bullets: merge bullets that belong together. Never drop a cause, a reason, a decision or a quote to get there; merge instead.
 - Too many words: cut staging (movement, gestures, props, scenery), repeated content and lower-priority detail. Keep every cause before its reaction and every trigger before its decision. Quotes that stay stay exactly as written.
 - A quote in parentheses: take it out of the brackets and give it its place in the bullet, as a line of its own after the sentence (He scolded her ("Leave it."). → He scolded her. "Leave it."). Never after a colon. The words of the quote stay exactly as written.
-- Too many em dashes: rewrite the extra ones with a comma, a colon or a new sentence.
+- Too many em dashes: rewrite the extra ones with a comma or a new sentence.
 - A sentence where the narrator speaks as itself (it corrects itself midway, says "I" or "my", exclaims): it is a slip. Write only what happened, in plain third person, and drop the aside and whatever was taken back.
 - Banned wording: say the same thing plainly, without it and without a new image.
 - Sentences opening on an -ing word: put the subject first and make the -ing word a plain verb ("Catching the sauce, he bit half" → "He caught the sauce and bit half"). Same acts, same order; no new verb for what someone said.
