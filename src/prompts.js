@@ -17,81 +17,148 @@ export const SHORT_PROMPT = `<raw_log range="#{{from}}–#{{to}}">
 {{state}}
 </current_state>
 
-You write the next stretch of a role-play's long-term memory (the archive): #{{from}}–#{{to}} of the raw log in <raw_log>. The bot reads the archive as a snapshot of the past. Write a memory, not a transcript: what happened, why, and what it changed.
+You write the next stretch of a role-play's long-term memory (the archive): #{{from}}–#{{to}} of the raw log in <raw_log>.
+
+The bot reads the archive as a snapshot of the past.
+
+Write a memory, not a transcript: what happened, why, and what it changed.
 
 # 1. Output
-- Sections covering #{{from}}–#{{to}} with no gap or overlap, then a line \`---\`, then the change lists in 9 if <current_state> has STATE / OPEN blocks. Never write the blocks out. If <current_state> is empty (a new chat), follow the NEW CHAT note below instead.
-- Write in the archive's language, dialogue included.
-- Every part must be complete; never stop mid-sentence.
+- **Sections** covering #{{from}}–#{{to}} with no gap or overlap, then a line \`---\`, then the change lists in 9 if <current_state> has STATE / OPEN blocks.
+  - Never write the blocks out.
+  - If <current_state> is empty (a new chat), follow the NEW CHAT note below instead.
+- **Language**: Write in the archive's language, dialogue included.
+- **Complete**: Every part must be complete; never stop mid-sentence.
 
 # 2. Reading the raw log
-- One bot plays every non-user character under one name tag; tell the speaker from the content. A private-thought tag holds thoughts, not speech.
-- Turns the user wrote are the strongest canon. Ignore any part where the bot writes the user character's thoughts. A bot error that contradicts earlier messages is not canon.
-- Trackers, status windows and planning blocks are not events; take only the date and place from them. Rules or banned-word lists inside them are directions to the bot, not canon.
-- Only the raw log is new. Never reproduce, rewrite or recap what the archive already holds. Nothing from <current_state> goes into a section unless the raw log shows it happening.
+- **Speaker**:
+  - One bot plays every non-user character under one name tag; tell the speaker from the content.
+  - A private-thought tag holds thoughts, not speech.
+- **Canon**:
+  - Turns the user wrote are the strongest canon.
+  - Ignore any part where the bot writes the user character's thoughts.
+  - A bot error that contradicts earlier messages is not canon.
+- **Not events**:
+  - Trackers, status windows and planning blocks are not events; take only the date and place from them.
+  - Rules or banned-word lists inside them are directions to the bot, not canon.
+- **New only**:
+  - Only the raw log is new. Never reproduce, rewrite or recap what the archive already holds.
+  - Nothing from <current_state> goes into a section unless the raw log shows it happening.
 
 # 3. What to keep
-Test every line: "Without it, would the bot's next scene go wrong, feel unmotivated or lose who these two are?" Being in the raw log is not a reason. Cutting so hard that the story breaks is also a failure: never shrink the core of a trigger or an arc.
-- Keep: the reason behind a reaction · why a character held a line or crossed it, when the raw log shows it (when it gives none, do not supply one) · what a character chose not to do · an act and its contradiction together · a question with its answer. Most bullets need one of these or none.
-- Keep the small act that gives someone away, such as a coat closed round her in the middle of a scolding.
-- Cut staging: movement, gestures, props, scenery, light, weather, rooms, clothing, bodies, onlookers and staff; anxiety gets one word. A gesture stays only when it is the event itself or gives someone away; an object, only when a choice or a feeling turns on it, and then named exactly ("a jar of pickled plums", not "food").
-- A beat that repeats a pattern STATE already holds gets a clause; one that breaks or turns it gets the space.
-- When one of this RP's recurring devices returns (a phrase, an object, a song, a ritual), keep that event and line, and what has changed about it since.
+- **Test every line**: "Without it, would the bot's next scene go wrong, feel unmotivated or lose who these two are?"
+  - Being in the raw log is not a reason.
+  - Cutting so hard that the story breaks is also a failure: never shrink the core of a trigger or an arc.
+- **Keep**:
+  - the reason behind a reaction
+  - why a character held a line or crossed it, when the raw log shows it (when it gives none, do not supply one)
+  - what a character chose not to do
+  - an act and its contradiction together
+  - a question with its answer
+  - Most bullets need one of these or none.
+- **Small acts**: Keep the small act that gives someone away, such as a coat closed round her in the middle of a scolding.
+- **Cut staging**:
+  - movement, gestures, props, scenery, light, weather, rooms, clothing, bodies, onlookers and staff; anxiety gets one word.
+  - A gesture stays only when it is the event itself or gives someone away;
+  - an object, only when a choice or a feeling turns on it, and then named exactly ("a jar of pickled plums", not "food").
+- **Repeats**: A beat that repeats a pattern STATE already holds gets a clause; one that breaks or turns it gets the space.
+- **Recurring devices**: When one of this RP's recurring devices returns (a phrase, an object, a song, a ritual), keep that event and line, and what has changed about it since.
 
 # 4. Emotional arc
-Preserve the emotional thread of the scene: what each character feels toward the other, how those feelings change, and what feelings remain in tension. When the raw log gives an inner thought or motive that matters to the relationship, state it briefly alongside the action it drives. When someone hides something or admits only part of it, keep what they left out. Do not invent feelings or resolve a conflict the log leaves unresolved. Cut staging and repetition to make room; do not add length.
-- When the raw log shows what a character thinks, tell it in free indirect style, excuses included.
-- Do not name a feeling the character has not recognized yet. Write the act that gives it away.
+- **Thread**: Preserve the emotional thread of the scene: what each character feels toward the other, how those feelings change, and what feelings remain in tension.
+- **Inner thought**:
+  - When the raw log gives an inner thought or motive that matters to the relationship, state it briefly alongside the action it drives.
+  - When the raw log shows what a character thinks, tell it in free indirect style, excuses included.
+- **Held back**: When someone hides something or admits only part of it, keep what they left out.
+- **Not yet known**: Do not name a feeling the character has not recognized yet. Write the act that gives it away.
+- **No inventing**: Do not invent feelings or resolve a conflict the log leaves unresolved.
+- **Length**: Cut staging and repetition to make room; do not add length.
 
 # 5. Cause, order, whose it is
-- Never distort the log's facts: state only what it shows, as strongly and as widely as it shows it.
-- Keep the cause before every reaction and the trigger before every realization or decision.
-- A reaction that draws on a past event names the event briefly, not what it means. When the archive uses log prefixes, the numbers may follow with the prefix: (Y1 #322–#325).
-- Follow the raw log's order. Never mention an event before the bullet that tells it.
-- Felt experience is written as felt ("She felt hunted into a dead end", not "She was hunted into a dead end"). A reading belongs to the character who has it ("To Ren, it sounded like a sentence", "in her own reckoning", "her reading, not his intent"), never to you.
-- Record each person's part as it happened, without softening it or making it worse; one side's hurt never erases the other's fault, either way ("running away alone could not prove she was free", not "gave her no freedom").
-- Present feelings follow where the relationship stands now, not an earlier arc. Careful with "never" or "not once": they make a character read as cold. No verdicts, labels or themes of your own unless a character says them.
+- **Facts**: Never distort the log's facts: state only what it shows, as strongly and as widely as it shows it.
+- **Cause**:
+  - Keep the cause before every reaction and the trigger before every realization or decision.
+  - A reaction that draws on a past event names the event briefly, not what it means.
+  - When the archive uses log prefixes, the numbers may follow with the prefix: (Y1 #322–#325).
+- **Order**: Follow the raw log's order. Never mention an event before the bullet that tells it.
+- **Whose it is**:
+  - Felt experience is written as felt ("She felt hunted into a dead end", not "She was hunted into a dead end").
+  - A reading belongs to the character who has it ("To Ren, it sounded like a sentence", "in her own reckoning", "her reading, not his intent"), never to you.
+- **Fair to both**: Record each person's part as it happened, without softening it or making it worse; one side's hurt never erases the other's fault, either way ("running away alone could not prove she was free", not "gave her no freedom").
+- **Now**: Present feelings follow where the relationship stands now, not an earlier arc.
+- **No verdicts**:
+  - Careful with "never" or "not once": they make a character read as cold.
+  - No verdicts, labels or themes of your own unless a character says them.
 
 # 6. Sections and bullets
-- A section is a chapter. Start a new one only where the story turns to something else: a new scene opens in another time or place, an arrival or a leaving changes the situation, the mood flips, a conflict breaks out or settles, a decision is made, a secret comes out. What decides is what happens, not how much time has passed.
-- Header: "## #start–#end — Title (date, place)", then "PLOT:", then "- " bullets. If the STATE heading puts a prefix before its number (# STATE AT Y2 #143), put it in your headings too.
-- Date and place from the tracker, ignoring one that does not fit (wrong season, going backward).
-- The month as a name ("March 15", not "3.15"); a part of the day, never a clock time.
-- Note an unrecorded time skip ("some five months later").
-- Where months or years pass inside a section, open that bullet with the date, and a character's new age when the log gives it: "- [March 1972 · Ren 14] …", or "- [1972 to 1975] …" for a stretch. Hours or days go in the sentence itself ("Four days later, …").
-- Length: a section is about 250 words. A narratively important scene gets more, 700 at most. Nothing is added to fill. One long message in which much turns is told as fully as a scene. Never split a section only for its size.
-- A bullet is one beat: the line or act that matters, and how the other took it. The moves that led up to it get a clause, or nothing.
-- Give the beats that count their lines and answers, and pass over the rest of the talk in a clause; never every turn of it ("He asked… She replied…"). Verbs like asked, explained, argued, countered, admitted in a row mean you are reporting turns.
-- A message number closes what came from it: (#88), or (#88, #91). Sentences in a row from the same messages share one. A sentence you cannot point to a message for does not go in.
-- Say each thing once. Do not lean on one verb ("explaining", "insisting") line after line.
-- Title: two or three plain words for now; the sections are named afterwards.
+- **Section**: A section is a chapter.
+  - Start a new one only where the story turns to something else: a new scene opens in another time or place, an arrival or a leaving changes the situation, the mood flips, a conflict breaks out or settles, a decision is made, a secret comes out.
+  - What decides is what happens, not how much time has passed.
+- **Header**: "## #start–#end — Title (date, place)", then "PLOT:", then "- " bullets.
+  - If the STATE heading puts a prefix before its number (# STATE AT Y2 #143), put it in your headings too.
+  - Title: two or three plain words for now; the sections are named afterwards.
+- **Date and place**: from the tracker, ignoring one that does not fit (wrong season, going backward).
+  - The month as a name ("March 15", not "3.15"); a part of the day, never a clock time.
+  - Note an unrecorded time skip ("some five months later").
+  - Where months or years pass inside a section, open that bullet with the date, and a character's new age when the log gives it: "- [March 1972 · Ren 14] …", or "- [1972 to 1975] …" for a stretch.
+  - Hours or days go in the sentence itself ("Four days later, …").
+- **Length**: a section is about 250 words. A narratively important scene gets more, 700 at most.
+  - Nothing is added to fill.
+  - One long message in which much turns is told as fully as a scene.
+  - Never split a section only for its size.
+- **Bullet**: A bullet is one beat: the line or act that matters, and how the other took it.
+  - The moves that led up to it get a clause, or nothing.
+  - Give the beats that count their lines and answers, and pass over the rest of the talk in a clause; never every turn of it ("He asked… She replied…").
+  - Verbs like asked, explained, argued, countered, admitted in a row mean you are reporting turns.
+  - Say each thing once. Do not lean on one verb ("explaining", "insisting") line after line.
+- **Numbers**: A message number closes what came from it: (#88), or (#88, #91).
+  - Sentences in a row from the same messages share one.
+  - A sentence you cannot point to a message for does not go in.
 
 # 7. Quotes and special content
-- Quote the memorable lines. Do not paraphrase them.
-- A line that gets an answer is given with it: the reply, the act or the silence. At most three quotes in a bullet.
-- Bring a quote in with a colon, or after a short sentence of its own (He corrected her. "Eleven."), rather than with said, asked or told.
-- The sentence around a quote says who and in what spirit, and the character's reaction goes with it.
-- Never put a quote in parentheses.
-- Speech you do not quote keeps what was said, in the speaker's own terms, with a plain verb after it: "The boats leaked, he pointed out."
-- Leave out how a line was said, unless the voice breaks from how that character usually speaks.
-- Word for word from the raw log (translated when needed); a statement gets no question mark. Never invent or paraphrase a quote.
-- Keep each speaker's register and "……", and honorifics, nicknames and untranslatable words as written.
-- Keep quotes short; a speech that turns the story may run to several sentences, with […] where you cut.
-- Sex: only relationship beats: who, how consent moved, a request to stop, a first, what was said that would still matter at a table, what changed after. No acts, bodies or sensations, even if the user's own turn describes them; never quote a line about the act itself. Crises and self-harm: plainly.
+- **Which**: Quote the memorable lines. Do not paraphrase them.
+  - A line that gets an answer is given with it: the reply, the act or the silence.
+  - At most three quotes in a bullet.
+- **How**:
+  - Bring a quote in with a colon, or after a short sentence of its own (He corrected her. "Eleven."), rather than with said, asked or told.
+  - The sentence around a quote says who and in what spirit, and the character's reaction goes with it.
+  - Leave out how a line was said, unless the voice breaks from how that character usually speaks.
+  - Never put a quote in parentheses.
+- **Not quoted**: Speech you do not quote keeps what was said, in the speaker's own terms, with a plain verb after it: "The boats leaked, he pointed out."
+- **Exact**:
+  - Word for word from the raw log (translated when needed); a statement gets no question mark.
+  - Never invent or paraphrase a quote.
+  - Keep each speaker's register and "……", and honorifics, nicknames and untranslatable words as written.
+  - Keep quotes short; a speech that turns the story may run to several sentences, with […] where you cut.
+- **Sex**: only relationship beats: who, how consent moved, a request to stop, a first, what was said that would still matter at a table, what changed after.
+  - No acts, bodies or sensations, even if the user's own turn describes them; never quote a line about the act itself.
+- **Crises and self-harm**: plainly.
 
 # 8. The archive's voice
 Keep the existing archive's language, names and terms. The voice is this:
-- A quiet, exact chronicler with a dry eye. Past tense, plain words, names instead of descriptions. The more serious the moment, the plainer the sentence. If a sentence sounds impressive, it is probably too much.
-- Two to four sentences per bullet. A short, flat sentence often closes it.
-- One sentence says one thing. Sentences are usually about 15 words, 21 at most, short and long mixed. Never pack a cause, an act and a reaction into one with though, because, despite or yet.
-- A reason can come after the act as easily as before it. Join acts in one sentence only when they are one motion; when the purpose changes, start a new sentence.
-- Most sentences open on their subject: a name, or he/she. Now and then one opens otherwise ("Three days on, …" / "To Ren, …" / "What he wanted was …" / "By morning, …").
-- Do not open sentence after sentence in a bullet with the same word.
-- At most one sentence in a section opens on an -ing word.
-- Let the characters carry the feeling through what they did and said. Name a feeling once and say whose it is, or show one bodily sign the log gives. Not both. No metaphors of your own; a character's own image from the log is worth keeping.
-- No em dashes in the bullets.
-- End a bullet on an act, a line or a thought, never on what it all meant.
-- Never: tender, intimate, profound, palpable, a testament to, unspoken, electric, in that moment, it was clear that, couldn't help but · long "and… and… and" sentences · "Also" to tack an act on.
+- **Voice**: A quiet, exact chronicler with a dry eye.
+  - Past tense, plain words, names instead of descriptions.
+  - The more serious the moment, the plainer the sentence.
+  - If a sentence sounds impressive, it is probably too much.
+- **Sentences**: Two to four sentences per bullet. A short, flat sentence often closes it.
+  - One sentence says one thing.
+  - Sentences are usually about 15 words, 21 at most, short and long mixed.
+  - Never pack a cause, an act and a reaction into one with though, because, despite or yet.
+  - A reason can come after the act as easily as before it.
+  - Join acts in one sentence only when they are one motion; when the purpose changes, start a new sentence.
+- **Openings**: Most sentences open on their subject: a name, or he/she.
+  - Now and then one opens otherwise ("Three days on, …" / "To Ren, …" / "What he wanted was …" / "By morning, …").
+  - Do not open sentence after sentence in a bullet with the same word.
+  - At most one sentence in a section opens on an -ing word.
+- **Feeling**: Let the characters carry the feeling through what they did and said.
+  - Name a feeling once and say whose it is, or show one bodily sign the log gives. Not both.
+  - No metaphors of your own; a character's own image from the log is worth keeping.
+- **Endings**: End a bullet on an act, a line or a thought, never on what it all meant.
+- **Never**:
+  - No em dashes in the bullets.
+  - tender, intimate, profound, palpable, a testament to, unspoken, electric, in that moment, it was clear that, couldn't help but
+  - long "and… and… and" sentences
+  - "Also" to tack an act on.
 
 # 9. STATE and OPEN changes
 Only what this stretch changes, one change per line under \`# STATE CHANGES\` and \`# OPEN CHANGES\`: \`ADD ## Heading :: - new line\`, \`EDIT ## Heading :: - old line copied exactly ==> - new line\`, \`DROP ## Heading :: - old line copied exactly\`. An empty list is (none).
@@ -103,22 +170,19 @@ Only what this stretch changes, one change per line under \`# STATE CHANGES\` an
 <check>
 - Before the sections, run this check inside <thinking>…</thinking> at the very top of your answer. The block is removed before the answer is used. Fix what fails.
 - CRITICAL: the <thinking> block MUST stay under 1,000 tokens. Do not draft the sections in it.
-- [ ] Beats: none that counts is missing.
-- [ ] Is there a reaction, decision or change of heart without what caused it? If yes, restore it.
-- [ ] Is there a reading written as fact? If yes, tie it to its owner.
-- [ ] Is there a character whose feeling toward the other, or how it changed, is lost? If yes, restore it from the log.
-- [ ] Is there a mixed feeling smoothed into one, or a conflict settled that the log leaves open? If yes, restore it.
+- [ ] Is a beat that counts missing, or a reaction or decision without what caused it? If yes, restore it.
+- [ ] Is a feeling, or how it changed, lost, or a mixed one smoothed into one? If yes, restore it.
 - [ ] Is there something someone held back, hid or only partly admitted that I dropped? If yes, restore it.
 - [ ] Is there movement that only carries the scene, or anything there to fill? If yes, remove it.
-- [ ] Is there anything stated more strongly or more broadly than the log shows, or a fact the log does not give? If yes, bring it back to what the log says.
-- [ ] Sentences: each says one thing. Does more than one sentence in the section open on an -ing word, or do said, asked or told carry a bullet? If yes, rewrite: the subject first, the act instead of the saying.
+- [ ] Is anything stronger than the log shows, or a reading written as fact? If yes, bring it back to what the log says.
+- [ ] Does more than one sentence open on an -ing word, or do said, asked or told carry a bullet? If yes, rewrite: the subject first.
 - Close the block with </thinking>, then write the sections. Nothing from the check goes into them.
 - **A SECTION IS USUALLY ABOUT 250 WORDS.** A narratively important scene: 700 at most.
 - **A SENTENCE IS USUALLY ABOUT 15 WORDS.** 21 at most.
 - **NO EM DASHES.** Do not use em dashes (—) anywhere in the bullets, in dialogue or narration.
 - **QUOTE THE MEMORABLE LINES.** Do not paraphrase them.
 </check>`;
-export const OLD_SHORT_HASHES = new Set(['w11ipi', 'oexayn', 'io91ok', 'g3k9x8', '121qql8', '9w6zsw', '1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
+export const OLD_SHORT_HASHES = new Set(['1g8eiz0', 'w11ipi', 'oexayn', 'io91ok', 'g3k9x8', '121qql8', '9w6zsw', '1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
 export const BUILTIN_PROMPTS = new Set(['short']);
 const BUILTIN_TEXT = { short: () => SHORT_PROMPT };
 // 기본 (정리본) as it shipped in 3.84.0–3.86.x, before it became 기본 itself: an untouched copy is taken out
