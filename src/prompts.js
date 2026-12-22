@@ -128,7 +128,6 @@ Keep the existing archive's language, names and terms. The voice is this:
   - Now and then one opens otherwise ("Three days on, …" / "To Ren, …" / "What he wanted was …" / "By morning, …").
   - Do not open sentence after sentence in a bullet with the same word.
   - No sentence opens on an -ing or -ed word. Rewrite it: the subject first.
-  - No bullet is carried by said, asked or told: write the act instead of the saying.
 - **Feeling**: Let the characters carry the feeling through what they did and said.
   - Name a feeling once and say whose it is, or show one bodily sign the log gives. Not both.
   - No metaphors of your own; a character's own image from the log is worth keeping.
@@ -139,7 +138,7 @@ Keep the existing archive's language, names and terms. The voice is this:
   - A line that gets an answer is given with it: the reply, the act or the silence.
   - At most three quotes in a bullet.
 - **How**:
-  - Bring a quote in with a colon, or after a short sentence of its own (He corrected her. "Eleven."), rather than with said, asked or told.
+  - Bring a quote in with a colon, or after a short sentence of its own (He corrected her. "Eleven.").
   - The sentence around a quote says who, and the character's reaction goes with it.
   - Leave out how a line was said, unless the voice breaks from how that character usually speaks.
 - **Not quoted**: Speech you do not quote keeps what was said, in the speaker's own terms, with a plain verb after it: "The boats leaked, he pointed out."
@@ -189,7 +188,7 @@ Only what this stretch changes, one change per line under \`# STATE CHANGES\` an
 - **QUOTE THE MEMORABLE LINES.** Do not paraphrase them.
 - **DO NOT REPEAT A SPEECH VERB.** Not said, asked or told, nor any other, line after line.
 </check>`;
-export const OLD_SHORT_HASHES = new Set(['1k502cb', 'zunz28', 'q79rmx', '5gk0n6', '1g8eiz0', 'w11ipi', 'oexayn', 'io91ok', 'g3k9x8', '121qql8', '9w6zsw', '1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
+export const OLD_SHORT_HASHES = new Set(['dgcmga', '1k502cb', 'zunz28', 'q79rmx', '5gk0n6', '1g8eiz0', 'w11ipi', 'oexayn', 'io91ok', 'g3k9x8', '121qql8', '9w6zsw', '1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
 export const BUILTIN_PROMPTS = new Set(['short']);
 const BUILTIN_TEXT = { short: () => SHORT_PROMPT };
 // 기본 (정리본) as it shipped in 3.84.0–3.86.x, before it became 기본 itself: an untouched copy is taken out
