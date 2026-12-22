@@ -12,7 +12,7 @@ import { archiveLang, langBlock } from './prompts.js';
 import { RANGE_HEAD, splitTail } from './sections.js';
 
 export const MAX_BULLETS = 20; // only a runaway section counts as over (6 until 1.0.22, 18 until 1.0.36)
-export const MAX_WORDS = 850; // the instruction says about 250, 300 up to 700 for an important scene: only a runaway section counts as over (275 until 1.0.22, 750 until 1.0.36)
+export const MAX_WORDS = 850; // the instruction says about 200, 300 up to 700 for an important scene: only a runaway section counts as over (275 until 1.0.22, 750 until 1.0.36)
 const LENGTH_PROBLEM = /^about \d+ words /;
 export const MAX_DASHES = 1;
 export const MAX_ING = 1; // "at most one sentence in a section opens on an -ing word"
@@ -51,6 +51,18 @@ export function titleProblems(blocks) {
 const BANNED = ['tender', 'intimate', 'profound', 'palpable', 'a testament to', 'unspoken', 'electric', 'in that moment', 'it was clear that', "couldn't help but", 'their bond deepened', 'something shifted'];
 const bannedRe = new RegExp(`\\b(${BANNED.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/'/g, "['’]")).join('|')})\\b`, 'gi');
 
+// the narrator speaking as itself: a slip of the model's pen left in the answer ("…off the linen—no, he told her …",
+// "wait, my mistake!!"). The archive's narration is third person and flat, so three signs outside the quotes give it away
+// whatever the words are: a first person, an exclamation mark, or talking to oneself. Never looked for inside a quote,
+// where a character may well say any of it (1.0.127)
+const NARRATOR_SIGNS = [
+    /\b(?:I|I'm|I've|I'll|I'd|my|me|mine|myself|we|we're|our|ours|us|let's)\b/,
+    /!/,
+    /(?:[—–]|--)\s*no\b[,:]|\bno,\s+(?:wait|rather|actually|sorry)\b|\bor rather,|\bscratch that\b|\bcorrection:|\b(?:oops|whoops)\b|\bwait,|\bsorry,|\bmy mistake\b|\bI mean\b/i,
+];
+export const selfFixes = plain => plain.map(l => l.replace(/^\s*\[[^\]]*\]\s*/, '').replace(/["“][^"”]*["”]/g, ' ')).flatMap(l => l.split(/(?<=[.!?])\s+/))
+    .filter(x => NARRATOR_SIGNS.some(re => re.test(x))).map(x => x.trim());
+
 export const countCheckOn = () => true; // always on since 3.87.8: it only asks again when a section breaks a count
 
 // the "## #a–#b — Title" blocks of an answer's body, with where each one sits
@@ -81,7 +93,9 @@ export function sectionProblems(text, { english = false, counts = true, maxWords
     if (counts && words > maxWords) out.push(`about ${words} words (about ${maxWords} at most: cut staging, repeats and lower-priority detail)`);
     // a line of dialogue tucked into brackets after the sentence: ("A gift.")
     const boxed = bullets.join('\n').match(/\(\s*["“][^"”\n]*["”][.,]?\s*\)/g) || [];
-    if (boxed.length) out.push(`${boxed.length} quote${boxed.length > 1 ? 's' : ''} in parentheses: ${boxed.slice(0, 6).join(' ')} (take each out of the brackets: after a colon, or as a line of its own)`);
+    if (boxed.length) out.push(`${boxed.length} quote${boxed.length > 1 ? 's' : ''} in parentheses: ${boxed.slice(0, 6).join(' ')} (take each out of the brackets: a line of its own after the sentence)`);
+    const slips = english ? selfFixes(plain) : [];
+    if (slips.length) out.push(`${slips.length} sentence${slips.length > 1 ? 's' : ''} where the narrator speaks as itself: "${slips[0].slice(0, 140)}" (write only what happened, in plain third person; drop the aside and whatever was taken back)`);
     if (dashes > MAX_DASHES) out.push(`${dashes} em dashes in the bullets (at most ${MAX_DASHES}: rewrite the rest with a comma, a colon or a new sentence)`);
     if (english) {
         const hits = [...new Set((plain.join(' ').match(bannedRe) || []).map(w => w.toLowerCase()))];
@@ -99,12 +113,13 @@ export function sectionProblems(text, { english = false, counts = true, maxWords
 const FIX_SYS = `You fix sections of a role-play archive that break a few counted rules. Each section comes with what is wrong with it. Change only what the problem needs; keep everything else word for word.
 - Too many bullets: merge bullets that belong together. Never drop a cause, a reason, a decision or a quote to get there; merge instead.
 - Too many words: cut staging (movement, gestures, props, scenery), repeated content and lower-priority detail. Keep every cause before its reaction and every trigger before its decision. Quotes that stay stay exactly as written.
-- A quote in parentheses: take it out of the brackets and give it its place in the bullet, after a colon or as a line of its own (He scolded her ("Leave it.") → He scolded her: "Leave it."). The words of the quote stay exactly as written.
+- A quote in parentheses: take it out of the brackets and give it its place in the bullet, as a line of its own after the sentence (He scolded her ("Leave it."). → He scolded her. "Leave it."). Never after a colon. The words of the quote stay exactly as written.
 - Too many em dashes: rewrite the extra ones with a comma, a colon or a new sentence.
+- A sentence where the narrator speaks as itself (it corrects itself midway, says "I" or "my", exclaims): it is a slip. Write only what happened, in plain third person, and drop the aside and whatever was taken back.
 - Banned wording: say the same thing plainly, without it and without a new image.
 - Sentences opening on an -ing word: put the subject first and make the -ing word a plain verb ("Catching the sauce, he bit half" → "He caught the sauce and bit half"). Same acts, same order; no new verb for what someone said.
 - A title problem: change only the title words between the dash and the bracket. The numbers, the date and the place stay.
-- A quote not in the archive's language: translate that quote, faithful to its meaning and the speaker's register; change nothing else around it.
+- A quote not in the archive's language: translate it only when the section's problems name it, faithful to its meaning and the speaker's register; change nothing else around it. A cry, a pet name or a few words a character says in their own language stay as written, whatever else is being fixed.
 - Keep every message number, such as (#88), after the sentences it closes; sentences in a row may share one. A sentence made from two keeps the numbers of both.
 - Otherwise keep each heading line and "PLOT:" exactly as they are. Do not add facts, quotes, interpretation or a closing line about what it meant.
 Output only the fixed sections, in the same order, each starting with its heading line. Nothing else.`;
