@@ -270,7 +270,7 @@ STEPS
 4. When a change begins with a user's message, the scene starts at that message.
 5. Sex is cut like any other scene, wherever the relationship turns. Its line names no act.
 6. A scene far longer than the rest is cut once where it turns most, sex included.
-7. Weigh each scene against the others: [minor] passes the time or repeats what is already known, [major] is one the story turns on, [usual] is the rest. Most scenes are [usual].
+7. After the scenes are cut, weigh each one against the others: [minor] passes the time or repeats what is already known, [major] is one the story turns on, [usual] is the rest. Most scenes are [usual]. Weight never decides where a scene starts.
 
 OUTPUT
 One line per scene, in order: "#<its first message> [<weight>] <what the scene is, under 10 words>", or "#<its first message>! [<weight>] <…>" for a break in time. Without EARLIER, the first line starts at the first message. With EARLIER, it starts at the first message only if the story turns there; otherwise at the first turn after it. Nothing else.`;
