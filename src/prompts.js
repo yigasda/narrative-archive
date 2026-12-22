@@ -99,12 +99,10 @@ Write a memory, not a transcript: what happened, why, and what it changed.
   - Note an unrecorded time skip ("some five months later").
   - Where months or years pass inside a section, open that bullet with the date, and a character's new age when the log gives it: "- [March 1972 · Ren 14] …", or "- [1972 to 1975] …" for a stretch.
   - Hours or days go in the sentence itself ("Four days later, …").
-- **Length**: a section is about 250 words. A minor stretch: as few as 100. A narratively important scene gets more: about 450, up to 800.
-  - Nothing is added to fill.
-  - One long message in which much turns is told as fully as a scene.
+- **Length**: One long message in which much turns is told as fully as a scene.
   - Never split a section only for its size.
-- **Bullet**: A bullet is one beat: the line or act that matters, and how the other took it.
-  - The moves that led up to it get a clause, or nothing.
+- **Bullet**: **A BULLET IS ONE BEAT**: the line or act that matters, and how the other took it.
+  - **THE MOVES THAT LED UP TO IT GET A CLAUSE, OR NOTHING.**
   - Give the beats that count their lines and answers, and pass over the rest of the talk in a clause; never every turn of it ("He asked… She replied…").
   - Verbs like asked, explained, argued, countered, admitted in a row mean you are reporting turns.
   - Say each thing once. Do not lean on one verb ("explaining", "insisting") line after line.
@@ -135,13 +133,13 @@ Keep the existing archive's language, names and terms. The voice is this:
 - **Endings**: End a bullet on an act, a line or a thought, never on what it all meant.
 
 # 8. Quotes and special content
-- **NEVER PUT A QUOTE IN PARENTHESES, WHATEVER HAPPENS.** A quote usually follows a short sentence that ends in a full stop. A colon now and then. Never in the middle of a sentence.
+- **NEVER PUT A QUOTE IN PARENTHESES, WHATEVER HAPPENS.** A quote follows a short sentence that ends in a full stop. Never in the middle of a sentence.
 - **Which**: Each beat keeps its best line in quotes, three at most, if anyone speaks in it. Retell the talk around it.
   - Now and then the second is the comeback to the first.
   - A line that gets an answer is given with it: the reply, the act or the silence.
   - At most three quotes in a bullet.
 - **How**:
-  - Bring a quote in after a short sentence of its own (He corrected her. "Eleven."), now and then with a colon.
+  - Bring a quote in after a short sentence of its own (He corrected her. "Eleven.").
   - The sentence around a quote says who, and the character's reaction goes with it.
   - Leave out how a line was said, unless the voice breaks from how that character usually speaks.
 - **Not quoted**: Speech you do not quote keeps what was said, in the speaker's own terms, with a plain verb after it: "The boats leaked, he pointed out."
@@ -188,7 +186,7 @@ Your answer, in this order:
 - **NO -ING OR -ED OPENERS. NO EM DASHES. NO QUOTES IN PARENTHESES.**
 - **EACH BEAT KEEPS ITS BEST LINE IN QUOTES, THREE AT MOST**, if anyone speaks in it. Retell the talk around it.
 </check>`;
-export const OLD_SHORT_HASHES = new Set(['piwj64', '1ddsmk2', '181lrhh', '15nr83k', 'ls4btq', '6gnt7i', 'rrnw96', '1vh2rfu', '1abmqas', 'dmjw64', '1g8zlmm', 'kt86gu', '1wgqho8', '8oyiri', '1logend', 'jb5n1n', 'athp1', 'rr3tiv', '716vjt', 'dgcmga', '1k502cb', 'zunz28', 'q79rmx', '5gk0n6', '1g8eiz0', 'w11ipi', 'oexayn', 'io91ok', 'g3k9x8', '121qql8', '9w6zsw', '1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
+export const OLD_SHORT_HASHES = new Set(['12u55mu', 'piwj64', '1ddsmk2', '181lrhh', '15nr83k', 'ls4btq', '6gnt7i', 'rrnw96', '1vh2rfu', '1abmqas', 'dmjw64', '1g8zlmm', 'kt86gu', '1wgqho8', '8oyiri', '1logend', 'jb5n1n', 'athp1', 'rr3tiv', '716vjt', 'dgcmga', '1k502cb', 'zunz28', 'q79rmx', '5gk0n6', '1g8eiz0', 'w11ipi', 'oexayn', 'io91ok', 'g3k9x8', '121qql8', '9w6zsw', '1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
 export const BUILTIN_PROMPTS = new Set(['short']);
 const BUILTIN_TEXT = { short: () => SHORT_PROMPT };
 // 기본 (정리본) as it shipped in 3.84.0–3.86.x, before it became 기본 itself: an untouched copy is taken out
