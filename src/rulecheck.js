@@ -12,7 +12,8 @@ import { archiveLang, langBlock } from './prompts.js';
 import { RANGE_HEAD, splitTail } from './sections.js';
 
 export const MAX_BULLETS = 20; // only a runaway section counts as over (6 until 1.0.22, 18 until 1.0.36)
-export const MAX_WORDS = 850; // the instruction sets no length: only a runaway section counts as over (275 until 1.0.22, 750 until 1.0.36)
+export const MAX_WORDS = 850; // the instruction says 200 to 600, 700 at most: only a runaway section counts as over (275 until 1.0.22, 750 until 1.0.36)
+const LENGTH_PROBLEM = /^about \d+ words /;
 export const MAX_DASHES = 1;
 export const MAX_ING = 1; // "at most one sentence in a section opens on an -ing word"
 // words that end in -ing and open a sentence without being a participle
@@ -137,7 +138,9 @@ export async function checkCounts(res, { m, memo = '', force = false, maxWords =
         const f = fixed.find(x => x.key === b.key);
         const nowProbs = f ? probsOf(f.text, b.key, f.head) : b.probs;
         // a fix that lost its bullets, or broke more than before, is not used
-        const ok = f && /^\s*[-*•]\s/m.test(f.text) && nowProbs.length < b.probs.length;
+        // a section sent back for its length is swapped only when the new one is really shorter (1.0.56)
+        const long = b.probs.some(p => LENGTH_PROBLEM.test(p)), words = t => t.split(/\s+/).length;
+        const ok = f && /^\s*[-*•]\s/m.test(f.text) && nowProbs.length < b.probs.length && (!long || words(f.text) < words(b.text) * 0.9);
         if (ok) { text = `${text.slice(0, b.start)}${f.text}\n\n${text.slice(b.end).replace(/^\s+/, '')}`; gone++; }
         if ((ok ? nowProbs : b.probs).length) left++;
     }

@@ -34,7 +34,7 @@ You write the next stretch of a role-play's long-term memory (the archive): #{{f
 Test every line: "Without it, would the bot's next scene go wrong, feel unmotivated or lose who these two are?" Being in the raw log is not a reason.
 - Keep: the reason behind a reaction · why a character held a line or crossed it, when the raw log shows it (when it gives none, do not supply one) · what a character chose not to do · an act and its contradiction together.
 - Keep the small act that gives someone away, such as a coat closed round her in the middle of a scolding. A touch or gesture that gives nothing away goes.
-- Keep the concrete things a scene runs on, named exactly: what was brought, given, eaten, worn or kept ("a jar of pickled plums", not "food"). Cut what only sets a mood: scenery, light, weather, rooms, bodies, onlookers and staff.
+- Keep an object only when a choice or a feeling turns on it, and then name it exactly ("a jar of pickled plums", not "food"). Everything else in the room goes: furniture, scenery, light, weather, clothing, bodies, onlookers and staff.
 - A beat that repeats a pattern STATE already holds gets a clause; one that breaks or turns it gets the space.
 - When one of this RP's recurring devices returns (a phrase, an object, a song, a ritual), keep that event and line, and what has changed about it since.
 
@@ -63,7 +63,7 @@ Test every line: "Without it, would the bot's next scene go wrong, feel unmotiva
 - The month as a name ("March 15", not "3.15"); a part of the day, never a clock time.
 - Note an unrecorded time skip ("some five months later").
 - Where a section passes over time in a few lines, open that bullet with it: "- [Two winters later] …".
-- Length follows what happened, not a target: nothing is added to fill. One long message in which much turns is told as fully as a scene. Never split a section only for its size.
+- Length: a section is 200 to 600 words; one that changes how the two stand with each other may reach 700. Nothing is added to fill. One long message in which much turns is told as fully as a scene. Never split a section only for its size.
 - A bullet is one beat, whole: what set it off, the line or act, the answer, and what it did to someone. Usually a few short sentences; one flat sentence when that is all there is.
 - Give the beats that count their lines and answers, and pass over the rest of the talk in a clause; never every turn of it ("He asked… She replied…").
 - A message number closes what came from it: (#88), or (#88, #91). Sentences in a row from the same messages share one. A sentence you cannot point to a message for does not go in.
@@ -85,7 +85,7 @@ Test every line: "Without it, would the bot's next scene go wrong, feel unmotiva
 # 8. The archive's voice
 Keep the existing archive's language, names and terms. The voice is this:
 - A quiet, exact chronicler with a dry eye. Past tense, plain words, names instead of descriptions. The more serious the moment, the plainer the sentence. If a sentence sounds impressive, it is probably too much.
-- One sentence says one thing. Most are short, and their lengths vary. Never pack a cause, an act and a reaction into one with though, because, despite or yet.
+- One sentence says one thing. Sentences average about 14 words, short and long mixed. Never pack a cause, an act and a reaction into one with though, because, despite or yet.
 - Most sentences open on their subject: a name, or he/she. Now and then one opens otherwise ("Three days on, …" / "To Ren, …" / "What he wanted was …" / "By morning, …").
 - Do not open sentence after sentence in a bullet with the same word.
 - At most one sentence in a section opens on an -ing word.
@@ -124,7 +124,7 @@ PLOT:
 - [ ] Each sentence says one thing; no bullet is carried by said, asked or told.
 - Close the block with </thinking>, then write the sections. Nothing from the check goes into them.
 </check>`;
-export const OLD_SHORT_HASHES = new Set(['1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
+export const OLD_SHORT_HASHES = new Set(['hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
 export const BUILTIN_PROMPTS = new Set(['short']);
 const BUILTIN_TEXT = { short: () => SHORT_PROMPT };
 // 기본 (정리본) as it shipped in 3.84.0–3.86.x, before it became 기본 itself: an untouched copy is taken out
