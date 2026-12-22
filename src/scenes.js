@@ -245,7 +245,7 @@ Write the section for #${from}–#${to}, the raw log in <raw_log>, following <ru
 - ONE section: this scene was already cut where the story turns. Write TWO only when the story clearly turns to something else inside it (a new scene opens in another time or place, an arrival or a leaving changes the situation, the mood flips, a conflict breaks out or settles, a decision is made, a secret comes out). What decides is what happens, not how much time has passed. The first then covers #${from} up to the turn and the second from the turn to #${to}, with no gap.
 - <previous_section> is already written and ends right before #${from}: do not repeat its events; carry on from where it stops.
 - <recent_archive> and <current_state> are context only: nothing in them goes into this section unless <raw_log> shows it happening.
-- <style_sample>, when present, is the voice to write in: how long its sentences run, how it quotes, how it names feelings. Take its voice, never its events.
+- <style_sample>, when present, is the voice to write in: how long its sentences run, how it quotes, how it names feelings. Take its voice, never its events or its length.
 - <work_note>, when present, is the user's own notes on this story (canon, lines to keep, past mistakes). Follow it.
 Output only, for each section:
 ## #<first>–#<last> — <title> (<date>, <place>)

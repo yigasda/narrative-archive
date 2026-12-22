@@ -70,7 +70,7 @@ Test every line: "Without it, would the bot's next scene go wrong, feel unmotiva
 - Title: two or three plain words for now; the sections are named afterwards.
 
 # 7. Quotes and special content
-- Quote the lines that turn something (a confession, a refusal, a promise, an accusation) and the lines only this character would say: a retort, a rule made up on the spot, a compliment that comes out wrong.
+- Quote the lines that turn something, and the lines only this character would say.
 - A line that gets an answer is given with it: the reply, the act or the silence. At most three quotes in a bullet.
 - Bring a quote in with a colon, or after a short sentence of its own (He corrected her. "Eleven."), rather than with said, asked or told.
 - Never put a quote in parentheses.
@@ -85,7 +85,7 @@ Test every line: "Without it, would the bot's next scene go wrong, feel unmotiva
 Keep the existing archive's language, names and terms. The voice is this:
 - A quiet, exact chronicler with a dry eye. Past tense, plain words, names instead of descriptions. The more serious the moment, the plainer the sentence. If a sentence sounds impressive, it is probably too much.
 - Two to four sentences per bullet. A short, flat sentence often closes it.
-- One sentence says one thing. Sentences average about 14 words, short and long mixed. Never pack a cause, an act and a reaction into one with though, because, despite or yet.
+- One sentence says one thing. Sentences are usually about 15 words, 21 at most, short and long mixed. Never pack a cause, an act and a reaction into one with though, because, despite or yet.
 - Join acts in one sentence only when they are one motion; when the purpose changes, start a new sentence.
 - Most sentences open on their subject: a name, or he/she. Now and then one opens otherwise ("Three days on, …" / "To Ren, …" / "What he wanted was …" / "By morning, …").
 - Do not open sentence after sentence in a bullet with the same word.
@@ -105,15 +105,15 @@ Only what this stretch changes, one change per line under \`# STATE CHANGES\` an
 <check>
 - Before the sections, run this check inside <thinking>…</thinking> at the very top of your answer. The block is removed before the answer is used. Fix what fails.
 - CRITICAL: the <thinking> block MUST stay under 1,000 tokens. Do not draft the sections in it.
-- [ ] Every reaction and decision has its cause before it, and every line that was answered has its answer.
-- [ ] No beat that counts is missing, and nothing is there to fill. No movement is left that only carries the scene.
-- [ ] What each feels toward the other, and how it moved, is there. Every reading has its owner.
-- [ ] What each one thought is there where the log gives it: the excuse, the misreading, the thing held back.
-- [ ] Nothing is stronger or more than the log shows; what it leaves open stays open.
-- [ ] Each sentence says one thing; no bullet is carried by said, asked or told.
+- [ ] Beats: none that counts is missing.
+- [ ] Cut: no movement is left that only carries the scene, and nothing is there to fill.
+- [ ] Facts: nothing is stronger or more than the log shows; what it leaves open stays open. Every reading has its owner.
+- [ ] Sentences: each says one thing. At most one -ing opener and one em dash in a section; no bullet is carried by said, asked or told.
 - Close the block with </thinking>, then write the sections. Nothing from the check goes into them.
+- **A SECTION IS USUALLY ABOUT 250 WORDS.** An important scene: 700 at most.
+- **A SENTENCE IS USUALLY ABOUT 15 WORDS.** 21 at most.
 </check>`;
-export const OLD_SHORT_HASHES = new Set(['1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
+export const OLD_SHORT_HASHES = new Set(['1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
 export const BUILTIN_PROMPTS = new Set(['short']);
 const BUILTIN_TEXT = { short: () => SHORT_PROMPT };
 // 기본 (정리본) as it shipped in 3.84.0–3.86.x, before it became 기본 itself: an untouched copy is taken out
