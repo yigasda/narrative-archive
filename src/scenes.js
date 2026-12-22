@@ -242,7 +242,7 @@ export function answerBlocks(out) {
 
 const SCENE_ASK = (from, to, prefix) => `[THIS REQUEST]
 Write the section for #${from}–#${to}, the raw log in <raw_log>, following <rules> (ignore what they say about output parts, change lists, scene lists and section counts: here you write the section for this scene and nothing else).
-- Usually ONE section. Write TWO only when the story clearly turns inside this scene; then the first covers #${from} up to the turn and the second from the turn to #${to}, with no gap.
+- ONE section when the scene is one movement. When the relationship turns inside it (a confession, a refusal, someone leaves), write TWO: the first covers #${from} up to the turn and the second from the turn to #${to}, with no gap.
 - <previous_section> is already written and ends right before #${from}: do not repeat its events; carry on from where it stops.
 - <recent_archive> and <current_state> are context only: nothing in them goes into this section unless <raw_log> shows it happening.
 - <style_sample>, when present, is the voice to write in: how long its sentences run, how it quotes, how it names feelings. Take its voice, never its events. Without it, follow the voice of <recent_archive>.
@@ -268,7 +268,7 @@ STEPS
 2. A new scene starts where the story turns: time or place changes, the mood flips, a conflict breaks out or settles, someone arrives or leaves, a decision is made, a secret comes out. Another room during the same visit is not a change of place. Not every exchange: a scene usually runs 10–40 messages, but a sharp turn can be 3–5.
 3. A break in time always starts a scene, even when that scene is one message long: months or years pass, or what happened is undone and the story returns to an earlier moment. Days or weeks passing is an ordinary change of time, not a break. Put "!" right after that scene's number.
 4. When a change begins with a user's message, the scene starts at that message.
-5. Sex is one scene from where it begins to where it ends, whatever acts it runs through. Cut inside it only where the relationship turns: consent moves, someone asks to stop, or something is said that matters afterwards. Its line names no act.
+5. During sex, a change of act is not a turn. A turn in the relationship still is, and a scene starts there: consent moves, someone asks to stop, a confession, a quarrel, someone leaves. Its line names no act.
 
 OUTPUT
 One line per scene, in order: "#<its first message> <what the scene is, under 10 words>", or "#<its first message>! <…>" for a break in time. Without EARLIER, the first line starts at the first message. With EARLIER, it starts at the first message only if the story turns there; otherwise at the first turn after it. Nothing else.`;
