@@ -46,7 +46,6 @@ export const apiFormat = t => t.fmt === 'anthropic' || t.fmt === 'openai' ? t.fm
 // opened for it, as an assistant turn the model carries on from. A model asked in words alone skipped the plan.
 // An API that will not take an answer started for it (400) is asked plainly from then on, and remembered.
 const PLAN_OPEN = /inside <thinking>…<\/thinking> at the very top of your answer/;
-const NO_PREFILL = /\b400\b|must end with|user role|prefill|last message|assistant message|final position/i;
 export async function callConn(t, system, prompt, maxTokens, effort = '', force = false, keepSystem = false) {
     const text = `${system || ''}\n${turnsOf(prompt).map(x => x.content).join('\n')}`;
     if (PLAN_OPEN.test(text) && !t.noPrefill) {
@@ -61,8 +60,9 @@ export async function callConn(t, system, prompt, maxTokens, effort = '', force 
             if (!got || /^<thinking>/i.test(got)) { const body = raw.replace(/<\/?thinking>/gi, ''), at = body.search(/^#{1,2} /m); got = at >= 0 ? body.slice(at).trim() : ''; }
             if (got) return got;
         }
-        // refused (400), an empty answer, or a plan with no sections after it: this model is asked plainly from now on
-        if (err && !NO_PREFILL.test(String(err?.message || err)) && !/빈 응답/.test(String(err?.message || err))) throw err;
+        // any error (APIs word a refusal in many ways: "400", "Bad Request" under a 200, …), an empty answer, or a plan with
+        // no sections after it: this model is asked plainly from now on. A real fault shows again on the plain request (1.0.85)
+        if (err) console.warn('[narrative-archive] started answer refused, asking plainly', err);
         t.noPrefill = true; saveGlobal();
     }
     return stripThink(await callConnOnce(t, system, prompt, maxTokens, effort, force, keepSystem));
