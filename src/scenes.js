@@ -270,24 +270,40 @@ STEPS
 4. When a change begins with a user's message, the scene starts at that message.
 5. Sex is cut like any other scene, wherever the relationship turns. Its line names no act.
 6. A scene far longer than the rest is cut once where it turns most, sex included.
-7. After the scenes are cut, weigh each one against the others: [minor] passes the time or repeats what is already known, [major] is one the story turns on, [usual] is the rest. Most scenes are [usual]. Weight never decides where a scene starts.
 
 OUTPUT
-One line per scene, in order: "#<its first message> [<weight>] <what the scene is, under 10 words>", or "#<its first message>! [<weight>] <…>" for a break in time. Without EARLIER, the first line starts at the first message. With EARLIER, it starts at the first message only if the story turns there; otherwise at the first turn after it. Nothing else.`;
+One line per scene, in order: "#<its first message> <what the scene is, under 10 words>", or "#<its first message>! <…>" for a break in time. Without EARLIER, the first line starts at the first message. With EARLIER, it starts at the first message only if the story turns there; otherwise at the first turn after it.
+
+WEIGHTS
+After the scenes are cut, weigh each one against the others: [minor] leaves the story where it was, [major] is one the story turns on, [usual] is the rest. Most scenes are [usual]. Weight never decides where a scene starts.
+Under the scene lines, add a line "WEIGHTS", then one line per scene: "#<its first message> [<weight>]". Nothing else.`;
 
 // "#23 Set leaves Ombos" lines → [{ start, note, keep }] inside the range, first at its start.
 // keep: a break in time, marked "#230! …" (1.0.13): that scene stays its own however short.
 // first: false for a later part of a long stretch, where the first message need not start a scene
 export function parseScenes(out, from, to, { first = true } = {}) {
     const seen = new Map();
-    for (const line of String(out || '').split('\n')) {
-        const mt = line.match(/^\s*[-*•]?\s*#?(\d+)\s*(!?)(?:\s*[–—~-]\s*#?\d+)?\s*(!?)\s*[:.)·|-]?\s*(.*)$/);
+    // the weights come in a list of their own under a "WEIGHTS" line (1.0.107): cutting is done before any weight is written
+    const [head, ...rest] = String(out || '').split(/^[ \t#*_-]*WEIGHTS?[ \t*_:]*$/im);
+    const marks = new Map();
+    for (const line of rest.join('\n').split('\n')) {
+        const w = line.match(/^\s*[-*•]?\s*#?\[?(\d+)\]?\s*!?\s*[:.)·|–—-]?\s*[[(*_]*\s*(minor|usual|major)\b/i);
+        if (w) marks.set(Number(w[1]), w[2].toLowerCase());
+    }
+    for (const line of head.split('\n')) {
+        // the number may come in brackets, as the messages do in the raw log ("#[115] …", 1.0.106), or after its weight ("[usual] #115 …")
+        const lead = line.match(/^\s*[-*•]?\s*\**\s*(\[\s*(?:minor|usual|major)\s*\])\s*\**\s*(?=#?\[?\d)/i);
+        const body = lead ? line.slice(lead[0].length) : line;
+        const mt0 = body.match(/^\s*[-*•]?\s*#?\[?(\d+)\]?\s*(!?)(?:\s*[–—~-]\s*#?\[?\d+\]?)?\s*(!?)\s*[:.)·|-]?\s*(.*)$/);
+        const mt = mt0 && lead ? [mt0[0], mt0[1], mt0[2], mt0[3], `${lead[1]} ${mt0[4]}`] : mt0;
         if (!mt) continue;
         const n = Number(mt[1]);
         if (n < from || n > to || seen.has(n)) continue;
         seen.set(n, { note: mt[4].trim(), keep: !!(mt[2] || mt[3]) });
     }
     if (first && !seen.has(from)) seen.set(from, { note: '', keep: false });
+    // a weight goes in front of its scene's words, where the list the user edits shows it; one the line already carries stays
+    for (const [n, w] of marks) { const v = seen.get(n); if (v && w !== 'usual' && !/^[\s*_]*[[(]\s*(minor|usual|major)\s*[\])]/i.test(v.note)) v.note = `[${w}] ${v.note}`.trim(); }
     return [...seen.entries()].sort((x, y) => x[0] - y[0]).map(([start, v]) => ({ start, note: v.note, keep: v.keep }));
 }
 // A long stretch is read in parts of about 40,000 tokens (1.0.14): one request over a whole range (170,000 tokens for
@@ -321,7 +337,7 @@ export async function detectScenes(items, g, onStep = () => {}) {
         // came back cut in the middle of a line, and the rest was cut by message count (1.0.11)
         const out = await askAI(`${back.length ? `EARLIER:\n${formatExtract(back, g)}\n\n` : ''}MESSAGES #${from}–#${to}:\n${formatExtract(part, g)}`, { system: SCENES_SYS, maxTokens: 16000 });
         const got = parseScenes(out, from, to, { first: !k });
-        if (k && !got.length) throw new Error(`#${from}–#${to} 장면 목록이 비었습니다.`);
+        if (k && !got.length) throw new Error(`#${from}–#${to} 장면 목록을 읽지 못했습니다.`);
         list.push(...got);
     }
     return list.length > 1 || items.length <= sceneSize() * 1.5 ? list : null;
@@ -449,7 +465,7 @@ export const cutOff = secs => (secs.length && !/[.!?…"”’')\]]\s*$/.test(se
 // 장면의 무게 (1.0.104): the scene divider marks each line [minor] · [usual] · [major], and that mark travels in the scene's
 // note, in front of its words, through the list the user can edit. No mark, or any other word, is [usual].
 export const WEIGHTS = ['minor', 'usual', 'major'];
-export const weightOf = note => { const w = (String(note || '').match(/^\s*\[\s*(minor|usual|major)\s*\]/i) || [])[1]; return w ? w.toLowerCase() : 'usual'; };
+export const weightOf = note => { const w = (String(note || '').match(/^[\s*_]*[[(]\s*(minor|usual|major)\s*[\])]/i) || [])[1]; return w ? w.toLowerCase() : 'usual'; };
 // the last lines a scene's request ends on: this scene's own length, not three to choose from
 export const WEIGHT_LINE = {
     minor: 'THIS SCENE IS MINOR: ABOUT 100 TO 150 WORDS.',

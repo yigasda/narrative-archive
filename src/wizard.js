@@ -341,7 +341,7 @@ export async function quickCompress() {
     if (m.evProgress || m.lastEvents) { delete m.evProgress; delete m.lastEvents; await saveMeta(); }
     const scenes = compressMode() === 'scenes';
     // 장면별: the AI 기능 모델 names the scenes first (the tracker cutter if that fails); the list can be edited below
-    let sceneList = null, sceneBy = '', sceneNotes = new Map();
+    let sceneList = null, sceneBy = '', sceneNotes = new Map(), sceneFail = '';
     // 개발자 모드 · 장면 목록: the list put in by hand is used as it is, and nothing is read
     const pasted = scenes ? pastedScenes(m) : '';
     if (pasted) {
@@ -354,8 +354,10 @@ export async function quickCompress() {
         try {
             const found = await detectScenes(items, g, (k, total) => { if (total > 1) $(t0).find('.toast-message').text(`#${from}–#${to} 장면 나누는 중… ${k + 1}/${total} (${String(aiLabel()).replace(/^(커스텀|Vertex) · /, '')})`); });
             if (found) { sceneNotes = new Map(found.map(x => [x.start, x.note])); sceneList = chunksFromStarts(items, found); sceneBy = 'ai'; }
-        } catch (e) { console.warn('[NarrativeArchive] scene detection', e); }
+        } catch (e) { console.warn('[NarrativeArchive] scene detection', e); sceneFail = String(e?.message || e); }
         finally { toastr.clear(t0); }
+        // the reading failed: say so, and ask before going on with scenes cut by message count (1.0.106)
+        if (!sceneList && sceneFail && !await confirm('장면 나누기 실패', `장면을 나누지 못했습니다.<br><small>${esc(sceneFail)}</small><br><b>메시지 수로 나눠서 계속할까요?</b>`, '메시지 수로 나누기', { no: '취소' })) return;
         if (!sceneList) { sceneList = sceneChunks(items); sceneBy = 'tracker'; }
     }
     const sceneLines = scenes ? scenesText(sceneList, notesForChunks(sceneList, sceneNotes)) : '';
