@@ -99,7 +99,7 @@ Write a memory, not a transcript: what happened, why, and what it changed.
   - Note an unrecorded time skip ("some five months later").
   - Where months or years pass inside a section, open that bullet with the date, and a character's new age when the log gives it: "- [March 1972 · Ren 14] …", or "- [1972 to 1975] …" for a stretch.
   - Hours or days go in the sentence itself ("Four days later, …").
-- **Length**: a section is about 250 words. A narratively important scene gets more, 700 at most.
+- **Length**: a section is about 250 words. A narratively important scene gets more: about 450, up to 800.
   - Nothing is added to fill.
   - One long message in which much turns is told as fully as a scene.
   - Never split a section only for its size.
@@ -108,8 +108,7 @@ Write a memory, not a transcript: what happened, why, and what it changed.
   - Give the beats that count their lines and answers, and pass over the rest of the talk in a clause; never every turn of it ("He asked… She replied…").
   - Verbs like asked, explained, argued, countered, admitted in a row mean you are reporting turns.
   - Say each thing once. Do not lean on one verb ("explaining", "insisting") line after line.
-- **Numbers**: A message number closes what came from it: (#88), or (#88, #91).
-  - Sentences in a row from the same messages share one.
+- **Numbers**: Close each bullet with the messages it came from, once, at its end: (#88), or (#88–#91).
   - A sentence you cannot point to a message for does not go in.
 
 # 7. The archive's voice
@@ -122,12 +121,14 @@ Keep the existing archive's language, names and terms. The voice is this:
 - **Sentences**: Two to four sentences per bullet. A short, flat sentence often closes it.
   - One sentence says one thing.
   - Sentences are usually about 15 words, 21 at most, short and long mixed.
+  - Never pack a cause, an act and a reaction into one with though, because, despite or yet.
   - A reason can come after the act as easily as before it.
   - Join acts in one sentence only when they are one motion; when the purpose changes, start a new sentence.
 - **Openings**: Most sentences open on their subject: a name, or he/she.
   - Now and then one opens otherwise ("Three days on, …" / "To Ren, …" / "What he wanted was …" / "By morning, …").
   - Do not open sentence after sentence in a bullet with the same word.
-  - At most one sentence in a section opens on an -ing word.
+  - At most one sentence in a section opens on an -ing word. Rewrite the others: the subject first.
+  - No bullet is carried by said, asked or told: write the act instead of the saying.
 - **Feeling**: Let the characters carry the feeling through what they did and said.
   - Name a feeling once and say whose it is, or show one bodily sign the log gives. Not both.
   - No metaphors of your own; a character's own image from the log is worth keeping.
@@ -139,7 +140,7 @@ Keep the existing archive's language, names and terms. The voice is this:
   - At most three quotes in a bullet.
 - **How**:
   - Bring a quote in with a colon, or after a short sentence of its own (He corrected her. "Eleven."), rather than with said, asked or told.
-  - The sentence around a quote says who and in what spirit, and the character's reaction goes with it.
+  - The sentence around a quote says who, and the character's reaction goes with it.
   - Leave out how a line was said, unless the voice breaks from how that character usually speaks.
 - **Not quoted**: Speech you do not quote keeps what was said, in the speaker's own terms, with a plain verb after it: "The boats leaked, he pointed out."
 - **Exact**:
@@ -147,8 +148,9 @@ Keep the existing archive's language, names and terms. The voice is this:
   - Never invent or paraphrase a quote.
   - Keep each speaker's register and "……", and honorifics, nicknames and untranslatable words as written.
   - Keep quotes short; a speech that turns the story may run to several sentences, with […] where you cut.
-- **Sex**: only relationship beats: who, how consent moved, a request to stop, a first, what was said that would still matter at a table, what changed after.
-  - No acts, bodies or sensations, even if the user's own turn describes them; never quote a line about the act itself.
+- **Sex**: told like any other scene: what was said, how consent moved, a request to stop, a first, what changed after.
+  - An act is named plainly, in a clause, when a beat turns on it. No bodies or sensations, even if the user's own turn describes them.
+  - Lines said during it are quoted like any others.
 - **Crises and self-harm**: plainly.
 
 # 9. Never
@@ -171,21 +173,21 @@ Only what this stretch changes, one change per line under \`# STATE CHANGES\` an
 
 # 11. Before you write
 <check>
-- Before the sections, run this check inside <thinking>…</thinking> at the very top of your answer. The block is removed before the answer is used. Fix what fails.
-- CRITICAL: the <thinking> block MUST stay under 1,000 tokens. Do not draft the sections in it.
-- [ ] Is a beat that counts missing, or a reaction or decision without what caused it? If yes, restore it.
-- [ ] Is a feeling, or how it changed, lost, or a mixed one smoothed into one? If yes, restore it.
-- [ ] Is there something someone held back, hid or only partly admitted that I dropped? If yes, restore it.
-- [ ] Is there movement that only carries the scene, or anything there to fill? If yes, remove it.
-- [ ] Is anything stronger than the log shows, or a reading written as fact? If yes, bring it back to what the log says.
-- [ ] Does more than one sentence open on an -ing word, or do said, asked or told carry a bullet? If yes, rewrite: the subject first.
-- Close the block with </thinking>, then write the sections. Nothing from the check goes into them.
-- **A SECTION IS USUALLY ABOUT 250 WORDS.** A narratively important scene: 700 at most.
+- Plan first, inside <thinking>…</thinking> at the very top of your answer. The block is removed before the answer is used.
+- CRITICAL: the <thinking> block MUST stay under 1,000 tokens. Notes only: do not draft the sections in it.
+- [ ] Beats: list the moments that count, in order, a few words each. Each one becomes one bullet.
+- [ ] For each beat: what caused it, and the line to quote if it has one.
+- [ ] Feelings: what each feels toward the other and how it moves here; what stays mixed or open.
+- [ ] Held back: what someone hides, holds back or only partly admits.
+- [ ] Cut: strike what is only movement, staging or filler.
+- [ ] Facts: nothing in the plan is stronger or broader than the log shows; every reading has its owner.
+- Close the block with </thinking>, then write the sections from the plan. Nothing from the plan goes into them.
+- **A SECTION IS USUALLY ABOUT 250 WORDS.** A narratively important scene: about 450, up to 800.
 - **A SENTENCE IS USUALLY ABOUT 15 WORDS.** 21 at most.
 - **NO EM DASHES.** Do not use em dashes (—) anywhere in the bullets, in dialogue or narration.
 - **QUOTE THE MEMORABLE LINES.** Do not paraphrase them.
 </check>`;
-export const OLD_SHORT_HASHES = new Set(['5gk0n6', '1g8eiz0', 'w11ipi', 'oexayn', 'io91ok', 'g3k9x8', '121qql8', '9w6zsw', '1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
+export const OLD_SHORT_HASHES = new Set(['q79rmx', '5gk0n6', '1g8eiz0', 'w11ipi', 'oexayn', 'io91ok', 'g3k9x8', '121qql8', '9w6zsw', '1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
 export const BUILTIN_PROMPTS = new Set(['short']);
 const BUILTIN_TEXT = { short: () => SHORT_PROMPT };
 // 기본 (정리본) as it shipped in 3.84.0–3.86.x, before it became 기본 itself: an untouched copy is taken out
