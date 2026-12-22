@@ -13,7 +13,7 @@ import { driftHtml } from './drift.js';
 import { hasChanges, resolveChanges } from './statechg.js';
 import { checkCounts, countCheckOn, rangedBlocks } from './rulecheck.js';
 import { nameTitles } from './retitle.js';
-import { chunksFromStarts, cutScores, detectScenes, pastedScenes, scenesFromPasted, sceneChunks, sceneCompress, sceneModel, sceneModelLabel, sceneSize, scenesFromText, scenesText, stateModel } from './scenes.js';
+import { chunksFromStarts, cutScores, detectScenes, notesForChunks, pastedScenes, scenesFromPasted, sceneLines as sceneLinesOf, sceneChunks, sceneCompress, sceneModel, sceneModelLabel, sceneSize, scenesFromText, scenesText, stateModel } from './scenes.js';
 import { buildExtract, cleanMessage, formatExtract, guessEndNumber } from './extract.js';
 import { BUILTIN_PROMPTS, FORMAT_GUIDE, LANG_NAME, SHORT_PROMPT, activePrompt, answerLangOk, archiveLang, auFix, auOf, compressParts, compressPrompt, dropReproduced, hasAuDivider, referenceSection, renderPromptSettings, sizeBlock } from './prompts.js';
 import { RANGE_HEAD, headingRanges, lastRangeEnd, parseSections, rangeIssues, splitTail, trimEnd } from './sections.js';
@@ -358,7 +358,7 @@ export async function quickCompress() {
         finally { toastr.clear(t0); }
         if (!sceneList) { sceneList = sceneChunks(items); sceneBy = 'tracker'; }
     }
-    const sceneLines = scenes ? scenesText(sceneList, { get: k => sceneNotes.get(k) || sceneNotes.get(k + 1) || '' }) : '';
+    const sceneLines = scenes ? scenesText(sceneList, notesForChunks(sceneList, sceneNotes)) : '';
     const n = scenes ? sceneList.length : chunkItems(items).length;
     const ce = compressEffort();
     // the 채점 box lives in the confirm dialog; its state is remembered as soon as it changes
@@ -405,6 +405,9 @@ export async function quickCompress() {
             if (ed.items.length < items.length) { items = ed.items; to = items[items.length - 1].i; raw = formatExtract(items, g); }
         }
     }
+    // each scene's line as it stands in the list (edited or not): its weight mark goes along to the scene's request (1.0.104)
+    const lineNotes = scenes ? new Map(sceneLinesOf(quickScenes !== null ? quickScenes : sceneLines).map(l => [l.start, l.note])) : null;
+    const noteFor = lineNotes && sceneList ? new Map(sceneList.map(ch => [ch[0].i, lineNotes.get(ch[0].i) ?? lineNotes.get(ch[0].i + 1) ?? ''])) : null;
     quickBusy = true;
     const runMemo = quickMemo;
     // 원문 대조: with 바로 넣기 its verdict decides whether the summary goes straight in, so it is waited for;
@@ -413,7 +416,7 @@ export async function quickCompress() {
     const toast = toastr.info(`#${from}–#${to} 요약 중 · 탭을 유지하세요`, '한 번에 압축', { timeOut: 0, extendedTimeOut: 0, tapToDismiss: false });
     let r;
     try {
-        r = await (() => compressDraft({ m, g, p, items, grade: gradeNow && !scenes, memo: runMemo, chunks: sceneList,
+        r = await (() => compressDraft({ m, g, p, items, grade: gradeNow && !scenes, memo: runMemo, chunks: sceneList, notes: noteFor,
             onStep: (k, total, a, b, stage) => {
                 const msg = stage === 'scenes' ? `장면 ${k + 1}/${total} · #${a}–#${b} 쓰는 중` : stage === 'state' ? 'STATE·OPEN 바뀌는 것 정리 중' : stage === 'check' ? '형식 검사 중' : total > 1 ? `#${a}–#${b} 요약 중 ${k + 1}/${total}` : '';
                 if (msg) $(toast).find('.toast-message').text(`${msg} · 탭을 유지하세요`);

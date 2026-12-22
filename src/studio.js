@@ -11,7 +11,7 @@ import { aiLabel, askCompress, drLabel, draftReady, stripThink } from './ai.js';
 import { openAppend } from './append.js';
 import { ctx, getMeta, globalSettings, saveGlobal, saveMeta } from './core.js';
 import { activePrompt, archiveLang, auBlock, auFix, auOf, langBlock } from './prompts.js';
-import { NOTE_PARTS, STATE_SYS, answerBlocks, noteInsert, openStyleSamples, styleBlock, styleSamples, chunksFromStarts, detectScenes, pastedScenes, scenesFromPasted, lastSections, openWorkNote, parseSceneAnswer, rulesText, sceneChunks, scenesFromText, scenesText } from './scenes.js';
+import { NOTE_PARTS, STATE_SYS, WEIGHT_LINE, weightOf, notesForChunks, answerBlocks, noteInsert, openStyleSamples, styleBlock, styleSamples, chunksFromStarts, detectScenes, pastedScenes, scenesFromPasted, lastSections, openWorkNote, parseSceneAnswer, rulesText, sceneChunks, scenesFromText, scenesText } from './scenes.js';
 import { CITE_RE, headingRanges, lastRangeEnd, splitTail, stripCites } from './sections.js';
 import { openSource } from './source.js';
 import { refreshStatus } from './status.js';
@@ -170,7 +170,7 @@ function turnsFor(st) {
             const ask = t.outline
                 ? `Scene ${t.scene + 1}/${st.scenes.length}, #${sc.a}–#${sc.b}: first give only its outline, no section yet: 3–5 numbered lines in order, each "what happened → what it changed (#N)". The user checks it before you write.`
                 : `Scene ${t.scene + 1}/${st.scenes.length}: write the section for #${sc.a}–#${sc.b}.`;
-            return { role: 'user', content: `<raw_log range="#${sc.a}–#${sc.b}">\n${raw}\n</raw_log>\n\n${ask}${t.note ? `\n\nThe user's note for this scene: ${t.note}` : ''}` };
+            return { role: 'user', content: `<raw_log range="#${sc.a}–#${sc.b}">\n${raw}\n</raw_log>\n\n${ask}${t.note ? `\n\nThe user's note for this scene: ${t.note}` : ''}\n\n**${WEIGHT_LINE[weightOf(sc.note)]}**` };
         }
         if (t.kind === 'write') { const sc = st.scenes[t.scene]; return { role: 'user', content: `Write the section for #${sc.a}–#${sc.b} now, following the outline as the user corrected it.${t.note ? `\n\nThe user's note: ${t.note}` : ''}` }; }
         // the blocks go with the request itself: the copy in the system part is far back by now, and some relays drop it
@@ -775,7 +775,7 @@ async function setup() {
     catch (e) { console.warn('[NarrativeArchive] scene detection', e); }
     finally { toastr.clear(t0); }
     if (!list) { list = sceneChunks(items); by = 'tracker'; }
-    const lines = scenesText(list, { get: k => notes.get(k) || notes.get(k + 1) || '' });
+    const lines = scenesText(list, notesForChunks(list, notes));
     const note = String(m.workNote || '').trim();
     const $d = $(`<div class="na_popup na_qc">
         <div class="na_qc_head"><b>#${from} – #${to}</b><small>메시지 ${items.length}개 · 장면 ${list.length}개 · ${by === 'pasted' ? '직접 넣은 장면 목록' : by === 'ai' ? `${esc(short(aiLabel()))}가 나눔` : '트래커·메시지 수로 나눔'}</small></div>

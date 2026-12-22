@@ -270,9 +270,10 @@ STEPS
 4. When a change begins with a user's message, the scene starts at that message.
 5. Sex is cut like any other scene, wherever the relationship turns. Its line names no act.
 6. A scene far longer than the rest is cut once where it turns most, sex included.
+7. Weigh each scene against the others: [minor] passes the time or repeats what is already known, [major] is one the story turns on, [usual] is the rest. Most scenes are [usual].
 
 OUTPUT
-One line per scene, in order: "#<its first message> <what the scene is, under 10 words>", or "#<its first message>! <…>" for a break in time. Without EARLIER, the first line starts at the first message. With EARLIER, it starts at the first message only if the story turns there; otherwise at the first turn after it. Nothing else.`;
+One line per scene, in order: "#<its first message> [<weight>] <what the scene is, under 10 words>", or "#<its first message>! [<weight>] <…>" for a break in time. Without EARLIER, the first line starts at the first message. With EARLIER, it starts at the first message only if the story turns there; otherwise at the first turn after it. Nothing else.`;
 
 // "#23 Set leaves Ombos" lines → [{ start, note, keep }] inside the range, first at its start.
 // keep: a break in time, marked "#230! …" (1.0.13): that scene stays its own however short.
@@ -445,8 +446,43 @@ export function splitCheck(text) {
 // A bullet ends on a full stop, a quote mark, a bracket or a message mark
 export const cutOff = secs => (secs.length && !/[.!?…"”’')\]]\s*$/.test(secs[secs.length - 1].bullets.at(-1) || '') ? null : secs);
 
+// 장면의 무게 (1.0.104): the scene divider marks each line [minor] · [usual] · [major], and that mark travels in the scene's
+// note, in front of its words, through the list the user can edit. No mark, or any other word, is [usual].
+export const WEIGHTS = ['minor', 'usual', 'major'];
+export const weightOf = note => { const w = (String(note || '').match(/^\s*\[\s*(minor|usual|major)\s*\]/i) || [])[1]; return w ? w.toLowerCase() : 'usual'; };
+// the last lines a scene's request ends on: this scene's own length, not three to choose from
+export const WEIGHT_LINE = {
+    minor: 'THIS SCENE IS MINOR: ABOUT 100 TO 150 WORDS.',
+    usual: 'THIS SCENE IS A USUAL ONE: ABOUT 250 WORDS.',
+    major: 'THIS SCENE IS NARRATIVELY IMPORTANT: ABOUT 450 WORDS, UP TO 800.',
+};
+// the instruction's closing part for one scene: the general length line gives way to this scene's own, and the plan
+// starts from it. A closing part without that line (an instruction of the user's own) is left as it is
+const LENGTH_LINE = /^- \*\*THIS IS A SUMMARY FOR THE ARCHIVE\. A SECTION IS USUALLY[^\n]*$/m;
+export function weighCheck(check, weight) {
+    const t = String(check || '');
+    if (!LENGTH_LINE.test(t)) return t;
+    return t.replace(LENGTH_LINE, `- **THIS IS A SUMMARY FOR THE ARCHIVE. ${WEIGHT_LINE[weight] || WEIGHT_LINE.usual}** That is a ceiling, not something to fill.`)
+        .replace(/^- \[ \] Beats: /m, `- [ ] Weight: this scene is marked ${weight}. Plan only as many beats as that length holds.\n- [ ] Beats: `);
+}
+
+// the notes of the scenes as they ended up after short scraps were joined to the scene before them: each scene keeps its own
+// words, and the heaviest weight of everything that went into it (a [major] scrap joined to a [usual] scene is not lost)
+export function notesForChunks(chunks, notes) {
+    const starts = [...notes.keys()].sort((a, b) => a - b);
+    return new Map(chunks.map(ch => {
+        const a = ch[0].i, b = ch[ch.length - 1].i;
+        const own = notes.get(a) ?? notes.get(a + 1) ?? '';
+        const inside = starts.filter(s => s >= a && s <= b).map(s => weightOf(notes.get(s)));
+        const top = WEIGHTS[Math.max(WEIGHTS.indexOf(weightOf(own)), ...inside.map(w => WEIGHTS.indexOf(w)))];
+        const words = String(own).replace(/^\s*\[[^\]]*\]\s*/, '');
+        return [a, /^\s*\[/.test(own) || top !== 'usual' ? `[${top}] ${words}`.trim() : words];
+    }));
+}
+
 // the whole run: sections scene by scene, then the change lists. Same shape as draftCompress's answer.
-export async function sceneCompress({ m, g, p, items, onStep = () => {}, memo = '', chunks: given = null }) {
+// notes: Map(first message of a scene → its line in the list, "[minor] …"), for the scene's weight
+export async function sceneCompress({ m, g, p, items, onStep = () => {}, memo = '', chunks: given = null, notes = null }) {
     const chunks = given?.length ? given : sceneChunks(items);
     const au = auOf(m);
     const prefix = au.on ? au.name : (headingRanges(splitTail(m.text)[0]).pop()?.prefix || '');
@@ -462,7 +498,8 @@ export async function sceneCompress({ m, g, p, items, onStep = () => {}, memo = 
         const from = part[0].i, to = part[part.length - 1].i;
         onStep(k, chunks.length, from, to, 'scenes');
         // the instruction's closing "Before you write" check goes last, after SCENE_ASK, so it is the last thing read
-        const [rules, check] = splitCheck(rulesFor(from, to));
+        const [rules, check0] = splitCheck(rulesFor(from, to));
+        const check = weighCheck(check0, weightOf(notes?.get(from)));
         // 규칙은 시스템 메시지로: the same rules, in the system part instead of <rules>
         const sys = rulesInSystem() ? rules : '';
         // the order of a story preset: the rules first, then the context, the raw log near the end, then the request and the check
