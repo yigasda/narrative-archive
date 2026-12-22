@@ -205,6 +205,10 @@ export function renderPanel() {
                   <div class="na_cp_row na_cp_keep_row"><span class="na_cp_txt"><span>숨길 때 남길 메시지</span><small>경계선 바로 앞 몇 개는 보이게</small></span><span class="na_fd_step na_cp_step"><button type="button" class="na_fd_btn na_keep_btn" data-d="-1" aria-label="줄이기">−</button><input type="number" id="na_keep" class="text_pole" min="0" max="50"><button type="button" class="na_fd_btn na_keep_btn" data-d="1" aria-label="늘리기">+</button></span></div>
                   </details>
                 </div>
+                <div class="na_v2_label">개발자 모드</div>
+                <div class="na_v2_card na_v2_list na_cp_set">
+                  <button type="button" class="na_cp_row" id="na_scenelist"><span class="na_cp_txt"><span>장면 목록</span><small id="na_scenelist_sub">직접 넣은 목록대로 압축</small></span><span class="na_cp_more" id="na_scenelist_on" hidden>켜짐</span>${svgA(ICO_A.right, 16, 2.2)}</button>
+                </div>
               </div>
             </section>
 

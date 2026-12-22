@@ -13,7 +13,7 @@ import { driftHtml } from './drift.js';
 import { hasChanges, resolveChanges } from './statechg.js';
 import { checkCounts, countCheckOn } from './rulecheck.js';
 import { nameTitles } from './retitle.js';
-import { chunksFromStarts, cutScores, detectScenes, sceneChunks, sceneCompress, sceneModel, sceneModelLabel, sceneSize, scenesFromText, scenesText, stateModel } from './scenes.js';
+import { chunksFromStarts, cutScores, detectScenes, pastedScenes, scenesFromPasted, sceneChunks, sceneCompress, sceneModel, sceneModelLabel, sceneSize, scenesFromText, scenesText, stateModel } from './scenes.js';
 import { buildExtract, cleanMessage, formatExtract, guessEndNumber } from './extract.js';
 import { BUILTIN_PROMPTS, FORMAT_GUIDE, LANG_NAME, SHORT_PROMPT, activePrompt, answerLangOk, archiveLang, auFix, auOf, compressParts, compressPrompt, dropReproduced, hasAuDivider, referenceSection, renderPromptSettings, sizeBlock } from './prompts.js';
 import { RANGE_HEAD, headingRanges, lastRangeEnd, parseSections, rangeIssues, splitTail, trimEnd } from './sections.js';
@@ -309,7 +309,14 @@ export async function quickCompress() {
     const scenes = compressMode() === 'scenes';
     // 장면별: the AI 기능 모델 names the scenes first (the tracker cutter if that fails); the list can be edited below
     let sceneList = null, sceneBy = '', sceneNotes = new Map();
-    if (scenes) {
+    // 개발자 모드 · 장면 목록: the list put in by hand is used as it is, and nothing is read
+    const pasted = scenes ? pastedScenes(m) : '';
+    if (pasted) {
+        const got = scenesFromPasted(items, pasted);
+        if (!got) return toastr.info(`장면 목록에 #${from} 이후 장면이 없습니다.`, '한 번에 압축');
+        sceneList = got.list; sceneNotes = got.notes; sceneBy = 'pasted';
+        if (got.items.length < items.length) { items = got.items; to = items[items.length - 1].i; raw = formatExtract(items, g); }
+    } else if (scenes) {
         const t0 = toastr.info(`#${from}–#${to} 장면 나누는 중… (${String(aiLabel()).replace(/^(커스텀|Vertex) · /, '')})`, '한 번에 압축', { timeOut: 0, extendedTimeOut: 0 });
         try {
             const found = await detectScenes(items, g, (k, total) => { if (total > 1) $(t0).find('.toast-message').text(`#${from}–#${to} 장면 나누는 중… ${k + 1}/${total} (${String(aiLabel()).replace(/^(커스텀|Vertex) · /, '')})`); });
@@ -335,7 +342,7 @@ export async function quickCompress() {
     const row = (k, v, sub = '') => `<div class="na_qc_row"><span>${k}</span><b>${v}${sub ? `<small>${sub}</small>` : ''}</b></div>`;
     const rows = [
         ...(scenes ? [
-            row('장면', `${n}개`, sceneBy === 'ai' ? `${esc(short(aiLabel()))}가 나눔 · 아래에서 고쳐도 돼요` : '트래커·메시지 수로 나눔 · 아래에서 고쳐도 돼요'),
+            row('장면', `${n}개`, sceneBy === 'pasted' ? '직접 넣은 장면 목록' : sceneBy === 'ai' ? `${esc(short(aiLabel()))}가 나눔 · 아래에서 고쳐도 돼요` : '트래커·메시지 수로 나눔 · 아래에서 고쳐도 돼요'),
             row('섹션', esc(short(sceneModelLabel(sceneModel()))), `장면마다 · ${n}번`),
             row('STATE', esc(short(sceneModelLabel(stateModel()))), '마지막에 한 번'),
             ...(String(m.workNote || '').trim() ? [row('작업 노트', '있음', `약 ${fmt(estTok(m.workNote))} 토큰`)] : []),

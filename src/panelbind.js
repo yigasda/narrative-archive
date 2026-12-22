@@ -33,7 +33,7 @@ import { openQuotes } from './quotes.js';
 import { openReader } from './reader.js';
 import { offKinds, setOffKind } from './recall.js';
 import { routerCfg, routerState, runRouter } from './router.js';
-import { openStyleSamples, openWorkNote, recentTrackers } from './scenes.js';
+import { openSceneList, openStyleSamples, openWorkNote, recentTrackers } from './scenes.js';
 import { groupLabel, parseSections, sectionKey } from './sections.js';
 import { refreshStatus } from './status.js';
 import { openStudio } from './studio.js';
@@ -419,6 +419,7 @@ export function bindPanel() {
     $('#na_since').on('click', '.na_cp_to_btn', function () { setTo((parseInt($('#na_cp_to').val(), 10) || 0) + Number(this.dataset.d)); });
     $('#na_scsize').on('change', function () { globalSettings().sceneSize = Number(this.value); saveGlobal(); });
     $('#na_worknote').on('click', needChat(() => openWorkNote()));
+    $('#na_scenelist').on('click', needChat(() => openSceneList()));
     $('#na_stylesample').on('click', needChat(() => openStyleSamples()));
     $('#na_cmode').on('change', function () { globalSettings().compressMode = this.value; saveGlobal(); layoutCp(); });
     $('#na_track').on('change', async function () {

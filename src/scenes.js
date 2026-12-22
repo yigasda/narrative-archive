@@ -580,6 +580,57 @@ const NOTE_HINT = {
 
 // 작업 노트: the user's handover for this story, in four parts picked from the row on top. Sent with every scene;
 // kept with the chat and carried into the next one.
+// 개발자 모드 · 장면 목록 (1.0.62): a scene list put in by hand, used in place of 장면 읽기. It lives in the chat.
+const SCENE_LINE = /^\s*#?(\d+)(?:\s*[–—~-]\s*#?(\d+))?\s*(.*)$/;
+export const sceneLines = text => String(text || '').split('\n').map(l => l.match(SCENE_LINE)).filter(Boolean).map(mt => ({ start: Number(mt[1]), end: mt[2] === undefined ? null : Number(mt[2]), note: mt[3].trim() }));
+export const pastedScenes = (m = getMeta()) => (m?.sceneList?.on && sceneLines(m.sceneList.text).length ? String(m.sceneList.text) : '');
+// the list against the messages about to be compressed: lines that are already behind them are skipped, the rest are
+// taken as given, and the run stops at the list's last end number. null when no line reaches these messages
+export function scenesFromPasted(items, text) {
+    if (!items.length) return null;
+    const lo = items[0].i, hi = items[items.length - 1].i;
+    // a line whose first message is not among them (empty, left out) starts at the next one that is
+    const lines = sceneLines(text).filter(l => (l.end ?? l.start) >= lo && l.start <= hi)
+        .map(l => ({ ...l, at: items.find(x => x.i >= l.start && x.i <= (l.end ?? l.start))?.i })).filter(l => l.at !== undefined);
+    if (!lines.length) return null;
+    const got = scenesFromText(items, lines.map(l => `#${l.at}${l.end === null ? '' : `–#${l.end}`}`).join('\n'));
+    return { ...got, notes: new Map(lines.map(l => [l.at, l.note])) };
+}
+const sceneListLabel = text => { const ls = sceneLines(text); return ls.length ? `장면 ${ls.length}개 · #${ls[0].start}–#${ls[ls.length - 1].end ?? ls[ls.length - 1].start}` : ''; };
+export function syncSceneList(m = getMeta()) {
+    const s = m?.sceneList || {}, label = sceneListLabel(s.text);
+    $('#na_scenelist_sub').text(label || '직접 넣은 목록대로 압축');
+    $('#na_scenelist_on').prop('hidden', !(s.on && label));
+}
+export async function openSceneList() {
+    const c = ctx(), s = getMeta().sceneList || {};
+    const $root = $(`
+      <div class="na_popup na_v2 na_wn na_sl">
+        <div class="na_v2_title"><b>장면 목록</b><small>한 줄에 장면 하나 · 이 채팅에 저장</small></div>
+        <div class="na_v2_card na_v2_list"><label class="na_cp_row"><span class="na_cp_txt"><span>이 목록대로 압축</span><small>장면 읽기 생략</small></span><input type="checkbox" class="na_toggle na_sl_on"></label></div>
+        <textarea class="text_pole na_wn_ta na_sl_ta" rows="12" spellcheck="false" placeholder="#0–#21  …"></textarea>
+        <div class="na_v2_row2"><button type="button" class="na_v2_btn na_sl_paste">붙여넣기</button><button type="button" class="na_v2_btn na_sl_clear">비우기</button></div>
+        <small class="na_v2_note na_sl_info"></small>
+      </div>`);
+    const $ta = $root.find('.na_sl_ta').val(String(s.text || ''));
+    $root.find('.na_sl_on').prop('checked', !!s.on);
+    const info = () => $root.find('.na_sl_info').text(sceneListLabel($ta.val()) || '비어 있음');
+    $ta.on('input', info);
+    $root.find('.na_sl_clear').on('click', () => { $ta.val(''); info(); });
+    $root.find('.na_sl_paste').on('click', async () => {
+        try { $ta.val(await navigator.clipboard.readText()); info(); }
+        catch { toastr.warning('클립보드를 읽을 수 없습니다. 칸에 직접 붙여 넣으세요.'); }
+    });
+    info();
+    const r = await c.callGenericPopup($root, c.POPUP_TYPE.CONFIRM, '', { wide: true, large: false, allowVerticalScrolling: true, okButton: '저장', cancelButton: '취소' });
+    if (!(r === c.POPUP_RESULT.AFFIRMATIVE || r === true)) return;
+    const m = getMeta(), text = String($ta.val() || '').replace(/\s+$/, '');
+    m.sceneList = { on: !!$root.find('.na_sl_on').prop('checked'), text };
+    await saveMeta();
+    syncSceneList(m);
+    toastr.success('장면 목록을 저장했습니다.');
+}
+
 export async function openWorkNote() {
     const c = ctx(), m = getMeta();
     const note = noteParts(m.workNote);

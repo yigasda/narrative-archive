@@ -33,7 +33,7 @@ import { openQuotes } from './quotes.js';
 import { openReader } from './reader.js';
 import { OFF_KINDS, offKinds } from './recall.js';
 import { routerCandidates, routerCfg, routerState } from './router.js';
-import { recentTrackers, sceneSize, styleLabel } from './scenes.js';
+import { recentTrackers, sceneSize, styleLabel, syncSceneList } from './scenes.js';
 import { gradeSummary } from './gradeui.js';
 import { cachedTokens, checkHeadings, filterMuted, linkedMap, mutedCount, parseSections, pinnedSet, RANGE_HEAD, sectionKey } from './sections.js';
 import { refreshStatus } from './status.js';
@@ -313,6 +313,7 @@ export function syncPanel() {
     $('#na_cmode').val(compressMode()); layoutCp();
     $('#na_scsize').val(String(sceneSize()));
     $('#na_style_sub').text(styleLabel(getMeta()));
+    syncSceneList();
     { const wn = String(getMeta().workNote || '').trim(); $('#na_worknote_sub').text(wn ? `약 ${wn.length.toLocaleString()}자 · 장면마다 같이` : '장면마다 같이 보내요'); }
     {
         const au = auOf(m);

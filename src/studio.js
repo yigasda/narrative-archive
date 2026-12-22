@@ -11,7 +11,7 @@ import { aiLabel, askCompress, drLabel, draftReady, stripThink } from './ai.js';
 import { openAppend } from './append.js';
 import { ctx, getMeta, globalSettings, saveGlobal, saveMeta } from './core.js';
 import { activePrompt, archiveLang, auBlock, auFix, auOf, langBlock } from './prompts.js';
-import { NOTE_PARTS, STATE_SYS, answerBlocks, noteInsert, openStyleSamples, styleBlock, styleSamples, chunksFromStarts, detectScenes, lastSections, openWorkNote, parseSceneAnswer, rulesText, sceneChunks, scenesFromText, scenesText } from './scenes.js';
+import { NOTE_PARTS, STATE_SYS, answerBlocks, noteInsert, openStyleSamples, styleBlock, styleSamples, chunksFromStarts, detectScenes, pastedScenes, scenesFromPasted, lastSections, openWorkNote, parseSceneAnswer, rulesText, sceneChunks, scenesFromText, scenesText } from './scenes.js';
 import { CITE_RE, headingRanges, lastRangeEnd, splitTail, stripCites } from './sections.js';
 import { openSource } from './source.js';
 import { refreshStatus } from './status.js';
@@ -764,15 +764,19 @@ async function setup() {
     let { items } = rangeRaw(c, g, from, to, keepUpTo);
     if (!items.length) { toastr.info('이 범위에 메시지가 없어요.', '압축 작업실'); return false; }
     let list = null, notes = new Map(), by = 'ai';
-    const t0 = toastr.info(`#${from}–#${to} 장면 나누는 중… (${short(aiLabel())})`, '압축 작업실', { timeOut: 0, extendedTimeOut: 0 });
-    try { const found = await detectScenes(items, g, (k, total) => { if (total > 1) $(t0).find('.toast-message').text(`#${from}–#${to} 장면 나누는 중… ${k + 1}/${total} (${short(aiLabel())})`); }); if (found) { notes = new Map(found.map(x => [x.start, x.note])); list = chunksFromStarts(items, found); } }
+    // 개발자 모드 · 장면 목록: the list put in by hand is used as it is, and nothing is read
+    const pasted = pastedScenes(m), got = pasted ? scenesFromPasted(items, pasted) : null;
+    if (pasted && !got) { toastr.info(`장면 목록에 #${from} 이후 장면이 없습니다.`, '압축 작업실'); return false; }
+    if (got) { list = got.list; notes = got.notes; by = 'pasted'; if (got.items.length < items.length) { items = got.items; to = items[items.length - 1].i; } }
+    const t0 = got ? null : toastr.info(`#${from}–#${to} 장면 나누는 중… (${short(aiLabel())})`, '압축 작업실', { timeOut: 0, extendedTimeOut: 0 });
+    if (!got) try { const found = await detectScenes(items, g, (k, total) => { if (total > 1) $(t0).find('.toast-message').text(`#${from}–#${to} 장면 나누는 중… ${k + 1}/${total} (${short(aiLabel())})`); }); if (found) { notes = new Map(found.map(x => [x.start, x.note])); list = chunksFromStarts(items, found); } }
     catch (e) { console.warn('[NarrativeArchive] scene detection', e); }
     finally { toastr.clear(t0); }
     if (!list) { list = sceneChunks(items); by = 'tracker'; }
     const lines = scenesText(list, { get: k => notes.get(k) || notes.get(k + 1) || '' });
     const note = String(m.workNote || '').trim();
     const $d = $(`<div class="na_popup na_qc">
-        <div class="na_qc_head"><b>#${from} – #${to}</b><small>메시지 ${items.length}개 · 장면 ${list.length}개 · ${by === 'ai' ? `${esc(short(aiLabel()))}가 나눔` : '트래커·메시지 수로 나눔'}</small></div>
+        <div class="na_qc_head"><b>#${from} – #${to}</b><small>메시지 ${items.length}개 · 장면 ${list.length}개 · ${by === 'pasted' ? '직접 넣은 장면 목록' : by === 'ai' ? `${esc(short(aiLabel()))}가 나눔` : '트래커·메시지 수로 나눔'}</small></div>
         <small class="na_qc_note">장면마다 ${esc(short(drLabel()))}에게 보내요 · 고칠 점은 뒤 장면까지 따라가요${note ? '' : ' · 작업 노트가 비어 있어요'}</small>
         <label class="na_qc_sclabel">장면 나누기 <small>한 줄에 장면 하나 · 앞 번호(시작)에서 나눠요 · 줄을 추가하면 나누고, 중간 줄을 지우면 앞 장면에 합쳐요 · 뒤쪽 줄을 지우면 마지막 줄의 끝 번호까지만 압축해요</small></label>
         <textarea class="text_pole na_st_scenes" rows="${Math.min(10, Math.max(3, list.length))}" spellcheck="false">${esc(lines)}</textarea>
