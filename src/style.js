@@ -39,13 +39,13 @@ YOU GET
 WHAT YOU LOOK FOR, bullet by bullet
 1. Tone: a quiet, exact chronicler. Plain sentences, names instead of descriptions. The more serious the moment, the plainer the sentence; a sentence that sounds impressive is too much.
 2. Length and rhythm
-   - Two to four sentences per bullet, mostly of middle length; a short, flat sentence often closes it. Splitting must not take a bullet past four sentences.
-   - A run of acts toward one purpose stays one sentence ("he barred the door, carried the lamp upstairs and banked the fire"). Start a new sentence only when the purpose changes.
-   - A closing beat, often the one that shows without saying what the scene was to the character, stays in the sentence that led to it ("…carried the lamp upstairs, banked the fire and stood by her empty chair"); never cut it loose as a sentence of its own.
+   - One sentence says one thing, most in 6 to 20 words, a short one after a longer one. Split a sentence that packs a cause, an act, a reaction and a reason together.
+   - A short run of acts toward one purpose may stay one sentence ("he barred the door, carried the lamp upstairs and banked the fire"). Start a new sentence only when the purpose changes.
+   - A closing beat, often the one that shows without saying what the scene was to the character, stays in the sentence that led to it ("…carried the lamp upstairs, banked the fire and stood by her empty chair"), or stands alone as a short, flat sentence.
    - Never patch a split or a repeated opening with "also".
 3. Openings
    - Most sentences open on their subject, a name or he/she; now and then one opens otherwise, and that is part of the voice, not a fault. Do not leave a section with no sentence opening otherwise.
-   - Never two sentences in one bullet opening with the same word, he and she included (only a name may repeat): give one of them the name, or join the two if they are one motion.
+   - Do not open sentence after sentence in one bullet with the same word, he and she included: give one of them the name, or join the two if they are one motion.
    - A sentence that opens on a feeling or a participle ("Stung that…", "Furious at…", "Hoping to…") is one that opens otherwise. When a section has several, keep the one that reads best, usually the one whose excuse or reason has to come first for the act after it to land ("Claiming the road was still closed, he kept her at the inn…"), and turn only the others: the subject first, the reason after the act ("He told her to stay, stung that…").
    - Turning one never makes the feeling a sentence of its own ("He was furious at…", "He was surprised…, and paid…"): the act comes first and the feeling rides after it in the same sentence ("He barred the door and told her to stay inside, furious at…").
    - Do not give every bullet the same build (an act, then a trailing "furious at…" or "stung that…"): vary where a feeling or reason sits from bullet to bullet.
@@ -60,7 +60,7 @@ STEPS
 NEVER CHANGE
 - what happened, who did it, why, in what order, or what it changed. Every cause stays before its reaction, every trigger before its decision; moving a reason after its act inside one sentence is fine.
 - any quote: a line in quotation marks stays exactly as written, and keeps the words around it that say who said it.
-- the message numbers in parentheses, such as (#88). Each bullet keeps exactly the numbers it has, no more and none fewer, and nothing moves from one bullet to another. Every sentence ends with its numbers; when you split a sentence, each part gets the numbers it needs; when you join two, keep both.
+- the message numbers in parentheses, such as (#88). Each bullet keeps exactly the numbers it has, no more and none fewer, and nothing moves from one bullet to another. A number closes the sentences that came from its message; when you split a sentence, the number stays after the last part; when you join two, keep both.
 - whose something is: a reading or a feeling that belongs to a character ("In her own reckoning", "claiming he…") stays theirs, and felt experience stays felt ("feeling hunted" never becomes "hunted").
 - heading lines, "PLOT:", how many bullets there are and what each one covers.
 Do not add facts, feelings, images, interpretation, absolutes ("never", "not once"), or the archive's set shapes ("rather than…", "In her own reckoning…") where the section does not have them. Do not drop content: only words the VOICE RULES rule out may go.
@@ -132,20 +132,21 @@ export function styleLint(text, { english = true } = {}) {
     bullets.forEach((l, k) => {
         const B = `B${k + 1}`;
         const ss = sentencesOf(l.replace(/\([^()]*#\d[^()]*\)/g, ''));
-        if (ss.length > 4) out.push(`${B}: ${ss.length} sentences (two to four in a bullet)`);
+        if (ss.length > 10) out.push(`${B}: ${ss.length} sentences (at most ten in a bullet)`);
         const whiles = (l.match(/\bwhile\b/gi) || []).length;
         if (whiles >= 2) out.push(`${B}: "while" ${whiles} times`);
         const seen = new Map();
         for (const x of ss) {
             const w = firstWord(x), lw = w.toLowerCase();
             if (!w) continue;
-            if (seen.has(lw) && (NOT_NAMES.has(lw) || !/^\p{Lu}/u.test(w))) { out.push(`${B}: two sentences open with "${w}"`); break; }
-            seen.set(lw, true);
+            const k3 = (seen.get(lw) || 0) + 1;
+            if (k3 >= 3 && (NOT_NAMES.has(lw) || !/^\p{Lu}/u.test(w))) { out.push(`${B}: three sentences open with "${w}"`); break; }
+            seen.set(lw, k3);
         }
         if (!english) return;
         for (const x of ss) {
             const n = x.split(/\s+/).length;
-            if (n > 40) out.push(`${B}: a long sentence, ${n} words ("${x.split(/\s+/).slice(0, 6).join(' ')}…"): split it where the purpose changes, keeping the bullet within four sentences`);
+            if (n > 40) out.push(`${B}: a long sentence, ${n} words ("${x.split(/\s+/).slice(0, 6).join(' ')}…"): split it where the purpose changes`);
             if (SHAPE.test(x.replace(/^["“(]+/, ''))) shaped.push(`${B} "${x.split(/\s+/).slice(0, 2).join(' ')}…"`);
             const mt = x.match(METAPHORS);
             if (mt) out.push(`${B}: "${mt[0]}" may be a narrator image: say plainly what happened`);

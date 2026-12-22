@@ -210,7 +210,7 @@ export function parseSceneAnswer(out, from, to) {
         const cut = secs[1].a;
         // the split must fall inside the scene; anything else goes back to one section
         if (Number.isFinite(cut) && cut > from && cut <= to) return [{ ...secs[0], a: from, b: cut - 1 }, { ...secs[1], a: cut, b: to }];
-        return [{ title: secs[0].title, a: from, b: to, bullets: [...secs[0].bullets, ...secs[1].bullets].slice(0, 6) }];
+        return [{ title: secs[0].title, a: from, b: to, bullets: [...secs[0].bullets, ...secs[1].bullets] }];
     }
     return [{ ...secs[0], a: from, b: to }];
 }

@@ -11,8 +11,8 @@ import { globalSettings } from './core.js';
 import { archiveLang, langBlock } from './prompts.js';
 import { RANGE_HEAD, splitTail } from './sections.js';
 
-export const MAX_BULLETS = 6;
-export const MAX_WORDS = 275; // "rarely more than about 250": a little room before it counts as over
+export const MAX_BULLETS = 18; // the instruction asks for about 6 to 14 in a full scene (6 until 1.0.22)
+export const MAX_WORDS = 750; // the instruction asks for 300 to 600 in a full scene: only a runaway section counts as over (275 until 1.0.22)
 export const MAX_DASHES = 1;
 export const MAX_ING = 1; // "at most one sentence in a section opens on an -ing word"
 // words that end in -ing and open a sentence without being a participle
@@ -77,7 +77,7 @@ export function sectionProblems(text, { english = false, counts = true, maxWords
     const dashes = plain.join(' ').split('—').length - 1;
     const out = [];
     if (counts && bullets.length > MAX_BULLETS) out.push(`${bullets.length} bullets (at most ${MAX_BULLETS}: merge bullets that belong together)`);
-    if (counts && words > maxWords) out.push(`about ${words} words (about 250 at most: cut staging, repeats and lower-priority detail)`);
+    if (counts && words > maxWords) out.push(`about ${words} words (about ${maxWords} at most: cut staging, repeats and lower-priority detail)`);
     if (dashes > MAX_DASHES) out.push(`${dashes} em dashes in the bullets (at most ${MAX_DASHES}: rewrite the rest with a comma, a colon or a new sentence)`);
     if (english) {
         const hits = [...new Set((plain.join(' ').match(bannedRe) || []).map(w => w.toLowerCase()))];
@@ -98,13 +98,13 @@ const FIX_SYS = `You fix sections of a role-play archive that break a few counte
 - Sentences opening on an -ing word: put the subject first and make the -ing word a plain verb ("Catching the sauce, he bit half" → "He caught the sauce and bit half"). Same acts, same order; no new verb for what someone said.
 - A title problem: change only the title words between the dash and the bracket. The numbers, the date and the place stay.
 - A quote not in the archive's language: translate that quote, faithful to its meaning and the speaker's register; change nothing else around it.
-- Every sentence keeps its message numbers, such as (#88). A sentence made from two keeps the numbers of both.
+- Keep every message number, such as (#88), after the sentences it closes; sentences in a row may share one. A sentence made from two keeps the numbers of both.
 - Otherwise keep each heading line and "PLOT:" exactly as they are. Do not add facts, quotes, interpretation or a closing line about what it meant.
 Output only the fixed sections, in the same order, each starting with its heading line. Nothing else.`;
 
 // res: a compression's answer ({ text, … }). Returns it with the over-limit sections asked for again and swapped in
 // where the new one breaks fewer rules. memo: a user's note wins over the counts, so with one only dashes and wording are checked
-// force: asked for by hand (작업실's 고쳐 받기), so it runs with the switch off; maxWords: 작업실 marks from 250 on
+// force: asked for by hand (작업실's 고쳐 받기), so it runs with the switch off
 export async function checkCounts(res, { m, memo = '', force = false, maxWords = MAX_WORDS } = {}) {
     if ((!force && !countCheckOn()) || !res?.text) return res;
     const [body, tail] = splitTail(res.text);

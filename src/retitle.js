@@ -71,7 +71,7 @@ STEPS
 2. New facts and quotes come only from SECTION or RAW LOG. A line in quotation marks is copied exactly from RAW LOG — every word, same order. Never invent or paraphrase a line and present it as a quote.
 3. Keep the archive's rules: one bullet = one event; keep the action that caused a reaction before the reaction; a character's interpretation only as theirs ("In her own reckoning, …"); no commentary or verdicts.
 4. Same language as the section.
-5. Every sentence in a bullet carries the number of the message it comes from: (#88), or (#88, #91). Keep the numbers already there; a new sentence needs its own. Only messages inside that section's range, and for a reason or motive only messages up to the moment it explains. A sentence you cannot point to a message for (a motive, a fear, a meaning the log does not state) does not go in; if the request needs one, say so on the NOTE line.
+5. The number of the message closes the sentences that come from it: (#88), or (#88, #91). Keep the numbers already there; a new sentence from another message needs its own. Only messages inside that section's range, and for a reason or motive only messages up to the moment it explains. A sentence you cannot point to a message for (a motive, a fear, a meaning the log does not state) does not go in; if the request needs one, say so on the NOTE line.
 6. If part of the request cannot be done (it needs something that is in neither SECTION nor RAW LOG), do the rest and say what was not done on a last line that starts with "NOTE:", in Korean.
 
 EXAMPLE

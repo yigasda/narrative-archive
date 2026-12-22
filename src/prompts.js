@@ -17,7 +17,7 @@ export const SHORT_PROMPT = `<raw_log range="#{{from}}–#{{to}}">
 {{state}}
 </current_state>
 
-You write the next stretch of a role-play's long-term memory (the archive): #{{from}}–#{{to}} of the raw log in <raw_log>. The bot reads the archive as a snapshot of the past. Write a memory, not a transcript: what happened, why, and what it changed.
+You write the next stretch of a role-play's long-term memory (the archive): #{{from}}–#{{to}} of the raw log in <raw_log>. The bot reads the archive as a snapshot of the past. Write it as a story someone remembers, not a transcript and not a digest: what each one did, what set it off, how the other took it, and what neither of them admitted.
 
 # 1. Output
 - Sections covering #{{from}}–#{{to}} with no gap or overlap, then a line \`---\`, then the change lists in 9 if <current_state> has STATE / OPEN blocks. Never write the blocks out. If <current_state> is empty (a new chat), follow the NEW CHAT note below instead.
@@ -31,17 +31,23 @@ You write the next stretch of a role-play's long-term memory (the archive): #{{f
 - Only the raw log is new. Never reproduce, rewrite or recap what the archive already holds. Nothing from <current_state> goes into a section unless the raw log shows it happening.
 
 # 3. What to keep
-Test every line: "Without it, would the bot's next scene go wrong or feel unmotivated?" Being in the raw log is not a reason. Cutting so hard that the story breaks is also a failure: never shrink the core of a trigger or an arc.
-- Keep: the reason behind an emotional reaction · why a character held a line or crossed it, when the raw log shows it (when it gives none, do not supply one) · what a character chose not to do ("…rather than knock") · an act and its contradiction together ("…swore he would never forgive it, and still did not let go") · a question with its answer. Most bullets need one of these or none.
-- A beat that repeats a pattern STATE already holds gets a clause at most; one that breaks or turns it gets the space.
-- Cut staging: movement, gestures, props, how a line was said, scenery; light, rooms, weather, clothing or bodies described for mood; anxiety gets one word. A gesture stays only when it is the event itself, such as a slap, a kiss or a door locked against someone. Leave out small touches, such as feeding by hand or licking a finger. Cut what only fills the room too: onlookers and staff, lists of what was ordered, brought or worn. One stays only when a choice or a feeling turns on it.
-- When one of this RP's recurring devices returns (a phrase, an object, a song, a ritual), keep that event and line.
+Test every line: "Without it, would the bot's next scene go wrong, feel unmotivated or lose who these two are?" Being in the raw log is not a reason.
+- Keep: the reason behind a reaction · why a character held a line or crossed it, when the raw log shows it (when it gives none, do not supply one) · what a character chose not to do ("…rather than knock") · an act and its contradiction together ("…swore he would never forgive it, and still did not let go").
+- Keep the small act that gives someone away: a letter pushed under a book before she could see it, a coat closed round her in the middle of a scolding. A touch or gesture that gives nothing away goes.
+- Cut staging: movement, props, scenery, light, rooms, weather, clothing or bodies described for mood, onlookers and staff, lists of what was ordered, brought or worn. One stays only when a choice or a feeling turns on it.
+- A beat that repeats a pattern STATE already holds gets a clause; one that breaks or turns it gets the space.
+- When one of this RP's recurring devices returns (a phrase, an object, a song, a ritual), keep that event and line, and what has changed about it since.
 
-# 4. Emotional arc
-Preserve the emotional thread of the scene: what each character feels toward the other, how those feelings change, and what feelings remain in tension. When the raw log gives an inner thought or motive that matters to the relationship, state it briefly alongside the action it drives. When someone hides something or admits only part of it, keep what they left out. Do not invent feelings or resolve a conflict the log leaves unresolved. Cut staging and repetition to make room; do not add length.
+# 4. Inside the characters
+Give this room.
+- When the raw log shows what a character thinks, write it in that character's own terms, with the excuse they make to themselves: "He had only gone down to see to the lamp, by his own account."
+- When what someone says or does and what they think do not match, set the two side by side and do not explain the gap, funny or sad.
+- When one misreads the other, write both: what was meant, and what was heard.
+- When a scene changes how someone sees the other, give that thought a bullet of its own: what they understood, what they still do not see, what they decided.
+- Keep what someone hides or only half admits. Mixed feelings stay mixed. Never invent a feeling or settle a conflict the log leaves open.
 
 # 5. Cause, order, whose it is
-- Never distort the log's facts: state only what it shows, as strongly and as widely as it shows it (not "silence" for contact that thinned, not "lied" for what was true).
+- Never distort the log's facts: state only what it shows, as strongly as it shows it (not "silence" for contact that thinned, not "lied" for what was true).
 - Keep the cause before every reaction (the refusals that piled up, the threat before the fear) and the trigger before every realization or decision (he handed her the choice for the first time, so she chose).
 - A reaction that draws on a past event names the event briefly, as in "remembering the shipwreck", not what it means. When the archive uses log prefixes, the numbers may follow with the prefix: (Y1 #322–#325).
 - Follow the raw log's order. Never mention an event before the bullet that tells it.
@@ -51,30 +57,30 @@ Preserve the emotional thread of the scene: what each character feels toward the
 
 # 6. Sections and bullets
 - A section is a chapter: cut where the story turns (a relationship shifts, a decision, a secret, a change of place or time). Most sections cover 10–20 messages.
-- Header: "## #start–#end — Title (date, place)", then "PLOT:", then 1–6 "- " bullets, about 250 words at most. Size follows what turned, not how many messages passed: where little changes, one or two bullets. A section in which how the two stand with each other changes may run to 12 bullets and about 500 words, one beat a bullet: what was said, how it was taken, what it changed. A section that needs more is two, split where it turns. If the STATE heading puts a prefix before its number (# STATE AT Y2 #143), put it in your headings too.
-- Date and place from the tracker, ignoring one that does not fit (wrong season, going backward); the month as a name ("March 15", not "3.15"); a part of the day, never a clock time; note an unrecorded time skip ("some five months later").
-- One bullet is one event: what happened, what caused it, what it changed. Never report a conversation turn by turn ("He asked… She replied…"); fold it into what it revealed, decided or broke. An argument is one bullet: each side's point once, then where it ended.
-- Every sentence ends with the number of the message it comes from: (#88), or (#88, #91). A sentence you cannot point to a message for does not go in.
-- Say each thing once. Do not lean on one verb ("explaining", "insisting") line after line.
+- Header: "## #start–#end — Title (date, place)", then "PLOT:", then "- " bullets. If the STATE heading puts a prefix before its number (# STATE AT Y2 #143), put it in your headings too.
+- Date and place from the tracker, ignoring one that does not fit (wrong season, going backward); the month as a name ("March 15", not "3.15"); a part of the day, never a clock time; note an unrecorded time skip ("some five months later"). Where time jumps inside a section, open that bullet with it: "- [Two winters later] …".
+- Length: a scene between the two takes about 6 to 14 bullets, 300 to 600 words. A stretch in which little happens takes 2 to 4 bullets. One long message in which much turns counts as a scene.
+- A bullet is one beat, whole: what set it off, the line or act, the answer, and what it did to someone. Usually 2 to 5 short sentences, 30 to 60 words; one flat sentence when that is all there is.
+- Give the beats that count their full exchange and pass over the talk between them in a clause. Never go through a conversation turn by turn ("He asked… She replied…").
+- A message number closes what came from it: (#88), or (#88, #91). Sentences in a row from the same messages share one. A sentence you cannot point to a message for does not go in.
 - Title: two or three plain words for now; the sections are named afterwards.
 
 # 7. Quotes and special content
-- Quote only a line that changes a relationship or defines a character, the one that turns the moment: it decides, confesses, refuses, promises, accuses or says what someone is to someone. Many bullets have none, at most two.
-- Faithful to the raw log (translated when needed); a statement gets no question mark. Keep each speaker's register and "……", and honorifics, nicknames and untranslatable words as written. One sentence, under about 20 words. Never invent or paraphrase a quote.
-- The sentence around a quote says who and in what spirit, and the character's reaction goes with it. Join a quote to the act with a colon (…and she stayed: "Then I'll wait."), rather than with said, asked or told. Speech you do not quote is written as what it did: refused, offered, agreed, gave in.
+- Quote the lines that turn something (a confession, a refusal, a promise, an accusation) and the lines only this character would say: a retort, a rule made up on the spot, a compliment that comes out wrong. In a scene, about two bullets in three carry a quote.
+- A line that gets an answer is given with it: the reply, the act or the silence. At most three quotes in a bullet.
+- Bring a quote in with a colon, or after a short sentence of its own (He corrected her. "Eleven."), rather than with said, asked or told. Unquoted speech is written as what it did: refused, offered, gave in.
+- Word for word from the raw log (translated when needed); a statement gets no question mark. Keep each speaker's register and "……", and honorifics, nicknames and untranslatable words as written. Keep quotes short; a speech that turns the story may run to several sentences, with […] where you cut. Never invent or paraphrase a quote.
 - Sex: only relationship beats: who, how consent moved, a request to stop, a first, what was said that would still matter at a table, what changed after. No acts, bodies or sensations, even if the user's own turn describes them; never quote a line about the act itself. Crises and self-harm: plainly.
 
 # 8. The archive's voice
 Write PLOT in the voice of the existing archive, as if the same hand wrote the earlier sections.
-- A quiet, exact chronicler. Past tense, plain sentences, names instead of descriptions. The more serious the moment, the plainer the sentence. If a sentence sounds impressive, it is probably too much.
-- Two to four sentences per bullet, mostly of middle length. A short, flat sentence often closes it.
-- Most sentences open on their subject: a name, or he/she. Only now and then does one open otherwise, for example:
-  "Three days on, …" / "To Ren, …" / "The letter …" / "What he wanted was …" / "But she …" / "By morning, …" / "For the first time, …" / "When she left, …"
-  Never open two sentences in a bullet with the same word, other than a name. At most one sentence in a section opens on an -ing word.
-- A reason can come after the act as easily as before it. Join acts in one sentence only when they are one motion; when the purpose changes, start a new sentence.
-- Colon only to introduce a line, a reason, or what something meant to someone. Semicolon for two acts that answer each other. At most one em dash in a section.
-- Let the characters carry the feeling through what they did and said. Name a feeling once and say whose it is, or show one bodily sign the log gives. Not both. No narrator metaphors; an image appears only if the log has it.
-- Never: summing up meaning ("their bond deepened", "something shifted") or ending a bullet on what it meant · tender, intimate, profound, palpable, a testament to, unspoken, electric, in that moment, it was clear that, couldn't help but · long "and… and… and" sentences · "while" twice in one bullet · "Also" to tack an act on ("He also…"): join it to the act before it instead.
+- A quiet, exact chronicler with a dry eye. Past tense, plain words, names instead of descriptions. The more serious the moment, the plainer the sentence. If a sentence sounds impressive, it is probably too much.
+- One sentence says one thing. Most run 6 to 20 words, a short one after a longer one. Never pack a cause, an act and a reaction into one with though, because, despite or yet.
+- Most sentences open on their subject: a name, or he/she. Now and then one opens otherwise ("Three days on, …" / "To Ren, …" / "What he wanted was …" / "By morning, …"). Do not open sentence after sentence in a bullet with the same word. At most one sentence in a section opens on an -ing word.
+- Name a feeling once and say whose it is, or show one bodily sign the log gives. Not both. No metaphors of your own; a character's own image from the log is worth keeping.
+- Colon only to introduce a line, a reason, or what something meant to someone. At most one em dash in a section.
+- End a bullet on an act, a line or a thought, never on what it all meant ("their bond deepened", "something shifted").
+- Never: tender, intimate, profound, palpable, a testament to, unspoken, electric, in that moment, it was clear that, couldn't help but · long "and… and… and" sentences · "Also" to tack an act on.
 
 # 9. STATE and OPEN changes
 Only what this stretch changes, one change per line under \`# STATE CHANGES\` and \`# OPEN CHANGES\`: \`ADD ## Heading :: - new line\`, \`EDIT ## Heading :: - old line copied exactly ==> - new line\`, \`DROP ## Heading :: - old line copied exactly\`. An empty list is (none).
@@ -83,35 +89,29 @@ Only what this stretch changes, one change per line under \`# STATE CHANGES\` an
 - OPEN: short threads; drop the ones this stretch closed; never prescribe future actions.
 
 # 10. Example
-✗ Mara knocked and stood in the doorway. Ren asked why she had come back. Mara said she didn't know. Ren told her the road was closed. Mara said, "Then I'll wait."
-✗ Ivo asked why she stayed. Mara explained the road was closed. Ivo argued she could take the river. Mara countered that the river was his idea.
+✗ Though she had sworn to leave, Mara returned soaked and claimed a forgotten knife, and Ren, seeing through it yet unwilling to admit he wanted her there, hid the river road until Ivo exposed him: "You could be gone by noon."
 ✓
-## #57–#74 — Mara comes back (Spring 3, night, Varo)
+## #57–#74 — The north road (Spring 3, night, Varo)
 PLOT:
-- Mara came back the same night she had sworn to leave, unable to say why (#57, #59). Ren let her in without pressing, and when she heard the north road was closed she stayed: "Then I'll wait." (#60, #63)
-- Ivo pressed her to take the river road; Mara refused it because it was his idea, and the question was left there (#71, #74).
+- Mara had sworn that morning never to set foot in the house again. She was back before midnight, soaked, her bag on her shoulder. Ren looked at the puddle and not at her. "You're letting the heat out." (#57, #58)
+- He wanted a reason. "I left my knife." It was on her belt, and he could see it from where he stood. He pulled out a chair. (#59, #60)
+- The north road was closed until the thaw, he told her, and that was true. He did not mention the river road. The boats leaked, and that was the only reason he kept it back, by his own account. (#61, #62)
+- Mara put her bag down. "Then I'll wait." She had heard that he wanted her gone as soon as the snow allowed, and she ate with her back to him. He hung her wet gloves by the stove and took them down again when she turned round. (#63, #66)
+- [Three days later] They mended nets side by side. Neither brought up the oath. (#67, #70)
+- Ivo came in with the news that the river was open. "You could be gone by noon." Mara turned to Ren. "Did you know?" He took his time over a knot. "The boats leak." She went on looking at him, and her bag stayed where it was. (#71, #74)
 
 # 11. Before you write
 <check>
 - Before the sections, run this check inside <thinking>…</thinking> at the very top of your answer. The block is removed before the answer is used. Fix what fails.
-- CRITICAL: the <thinking> block MUST stay under 1,000 tokens. Run the check there; do not draft the sections in it.
-
-1. Cause Check:
-   - [ ] Does every reaction, decision or change of heart have its cause before it?
-   - [ ] Does every reading have its owner?
-2. Emotion Check:
-   - [ ] Is each character's feeling toward the other, and how it moved, there?
-   - [ ] Do mixed feelings stay mixed, and does a conflict the log leaves open stay open?
-   - [ ] Is what someone held back, hid or only half admitted kept?
-3. Cut Check:
-   - [ ] Is there no movement that only carries the scene, and no physical act that is not the event itself and drives no choice or conflict?
-   - [ ] Is nothing stronger, broader or more than the log shows?
-4. Voice Check:
-   - [ ] At most one -ing opener, and no bullet carried by said, asked or told?
-
+- CRITICAL: the <thinking> block MUST stay under 1,000 tokens. Do not draft the sections in it.
+- [ ] Every reaction and decision has its cause before it, and every line that was answered has its answer.
+- [ ] Each scene between the two has its full length.
+- [ ] What each one thought is there where the log gives it: the excuse, the misreading, the thing held back.
+- [ ] Nothing is stronger or more than the log shows; what it leaves open stays open.
+- [ ] Each sentence says one thing; no bullet is carried by said, asked or told.
 - Close the block with </thinking>, then write the sections. Nothing from the check goes into them.
 </check>`;
-export const OLD_SHORT_HASHES = new Set(['1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
+export const OLD_SHORT_HASHES = new Set(['1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
 export const BUILTIN_PROMPTS = new Set(['short']);
 const BUILTIN_TEXT = { short: () => SHORT_PROMPT };
 // 기본 (정리본) as it shipped in 3.84.0–3.86.x, before it became 기본 itself: an untouched copy is taken out

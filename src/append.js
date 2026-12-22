@@ -5,6 +5,7 @@
 // Adding new sections to the archive: the 아카이브에 추가 window, and 바로 넣기 (autoAppend) with its undo.
 // The text work it leans on (placing, rewrites, numbering, STATE lines, checks) is appendtext.js.
 
+import { MAX_BULLETS } from './rulecheck.js';
 import { appendDraftStore } from './appenddraft.js';
 import { aiHtml, askAI, askFix, stripThink, withSpinner } from './ai.js';
 import { AI_SYS_CONFLICT, AI_SYS_DRAFTFIX, AI_SYS_GAPFILL, checkAppend, confirmWhole, cutSigns, findRewrites, fixTailNumber, looksWhole, placeAppend, restoreState, spliceChanged, stateLoss, stripRewrites, tailNumberGap } from './appendtext.js';
@@ -389,13 +390,13 @@ export async function openAppend(prefill = {}) {
                 $sl.find('.na_cp_txt').append(`<div class="na_sl_list">${lossNow.missing.map((x, k) => `<label class="na_sl_row"><input type="checkbox" data-k="${k}" checked><span>${x.head ? `<small>${esc(x.head)}</small>` : ''}${esc(x.line.replace(/^\s*[-*]\s*/, ''))}</span></label>`).join('')}</div>
                     <button type="button" class="na_ck_btn na_sl_fix">${lossNow.missing.length ? '고른 줄 되살리기' : ''}${lossNow.missing.length && ren ? ' · ' : ''}${ren ? '제목 되돌리기' : ''}</button>`);
             }
-            // sections that grew past 6 bullets (the instruction's ceiling)
+            // sections that grew past the count check's ceiling
             const longs = has ? parseSections(splitTail(val)[0]).filter(x => !x.group && RANGE_HEAD.test(x.title))
-                .map(x => ({ x, n: (val.slice(x.start, x.end).match(/^\s*[-*•]\s/gm) || []).length })).filter(y => y.n > 6) : [];
+                .map(x => ({ x, n: (val.slice(x.start, x.end).match(/^\s*[-*•]\s/gm) || []).length })).filter(y => y.n > MAX_BULLETS) : [];
             const $bl = $root.find('.na_bullets');
             if (!longs.length) $bl.prop('hidden', true).empty();
             else ckRow($bl, 'warn', `불릿이 많은 섹션 ${longs.length}개`, longs.map(y => `${esc(y.x.title.split(' — ')[0])} · 불릿 ${y.n}개`).join('<br>'),
-                $root.find('.na_apf').length ? `<button type="button" class="na_ck_btn na_bullets_fix" data-ask="${esc(`${longs.map(y => `${y.x.title.split(' — ')[0]}(불릿 ${y.n}개)`).join(', ')}: 섹션마다 불릿 6개 이하로. 원인이나 결과가 같은 불릿은 합치고, 안 바뀌어도 되는 장면 묘사는 빼줘. 내용이 정말 많으면 전환점에서 섹션을 나눠줘.`)}">6개 이하로 줄여 달라고 하기</button>` : '');
+                $root.find('.na_apf').length ? `<button type="button" class="na_ck_btn na_bullets_fix" data-ask="${esc(`${longs.map(y => `${y.x.title.split(' — ')[0]}(불릿 ${y.n}개)`).join(', ')}: 섹션마다 불릿 ${MAX_BULLETS}개 이하로. 원인이나 결과가 같은 불릿은 합치고, 안 바뀌어도 되는 장면 묘사는 빼줘. 내용이 정말 많으면 전환점에서 섹션을 나눠줘.`)}">${MAX_BULLETS}개 이하로 줄여 달라고 하기</button>` : '');
             if (!has) $root.find('.na_cut').prop('hidden', true).empty();
             else if (cutLine.length) ckRow($root.find('.na_cut'), 'warn', '답이 중간에 끊긴 것 같아요', `${cutLine.map(esc).join('<br>')}<br>다른 모델로 압축했다면 그쪽 답 길이(최대 토큰)를 늘리고 다시 받아 보세요.`);
             else ckRow($root.find('.na_cut'), 'ok', '마지막 줄이 끊기지 않았어요');

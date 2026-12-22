@@ -19,7 +19,7 @@ import { translateLines, trLineOk } from './translate.js';
 import { svgA } from './theme.js';
 import { confirm, copyText, esc, timeLabel } from './util.js';
 import { nextRange, rangeRaw } from './wizard.js';
-import { checkCounts } from './rulecheck.js';
+import { MAX_BULLETS, MAX_WORDS, checkCounts } from './rulecheck.js';
 import { nameTitles } from './retitle.js';
 
 const STUDIO_SYS = `GOAL
@@ -200,7 +200,7 @@ function checkBlocks(blocks, { scene = null, st, archLang }) {
         const name = blocks.length === 1 ? '' : x.a !== null ? `#${x.a}–#${x.b}` : (x.title || '섹션');
         const body = x.bullets.join('\n').replace(CITE_RE, '');
         const n = words(body.replace(/^- /gm, ''));
-        if (n > 250) out.push(`${name ? `${name} · ` : ''}${n}단어`);
+        if (n > MAX_WORDS) out.push(`${name ? `${name} · ` : ''}${n}단어`);
         const dash = (body.match(/—/g) || []).length;
         if (dash > 1) out.push(`${name ? `${name} · ` : ''}em대쉬 ${dash}개`);
         // a later sentence pointing only to earlier messages than one before it: the order may have slipped
@@ -224,7 +224,7 @@ function checkBlocks(blocks, { scene = null, st, archLang }) {
         for (const w of body.replace(/"[^"\n]*"|“[^”\n]*”/g, ' ').match(/\b[a-z][a-z'’]{6,}\b/g) || []) if (!STOP.has(w)) freq.set(w, (freq.get(w) || 0) + 1);
         const rep = [...freq].filter(([, k]) => k >= 3).sort((a2, b2) => b2[1] - a2[1]).slice(0, 2);
         for (const [w, k] of rep) out.push(`${name ? `${name} · ` : ''}반복 "${w}" ${k}번`);
-        if (x.bullets.length > 6) out.push(`${name ? `${name} · ` : ''}불릿 ${x.bullets.length}개`);
+        if (x.bullets.length > MAX_BULLETS) out.push(`${name ? `${name} · ` : ''}불릿 ${x.bullets.length}개`);
         if (x.a !== null) {
             const outside = [...new Set([...x.bullets.join('\n').matchAll(new RegExp(CITE_RE.source, 'g'))].flatMap(mk => [...mk[0].matchAll(/#?(\d+)/g)].map(y => Number(y[1]))).filter(k => k < x.a || k > x.b))];
             if (outside.length) out.push(`${name ? `${name} · ` : ''}범위 밖 번호 ${outside.slice(0, 4).map(k => `#${k}`).join(', ')}`);
@@ -555,7 +555,7 @@ export async function openStudio() {
         const ch = t.text.search(/^# (STATE|OPEN) CHANGES/m);
         fixBusy.add(i); draw();
         try {
-            const res = await checkCounts({ text: blocks.map(x => sectionText(x, '')).join('\n\n') }, { m: getMeta(), force: true, maxWords: 250 });
+            const res = await checkCounts({ text: blocks.map(x => sectionText(x, '')).join('\n\n') }, { m: getMeta(), force: true });
             if (!res.countFixed) {
                 toastr.info(res.countError ? `못 고쳤어요: ${res.countError}` : res.countLeft ? '고친 답이 더 낫지 않아서 그대로 뒀어요' : '초과 섹션이 없어요', '고쳐 받기');
                 return;
