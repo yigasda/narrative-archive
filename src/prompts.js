@@ -119,7 +119,7 @@ Keep the existing archive's language, names and terms. The voice is this:
   - Past tense, plain words, names instead of descriptions.
   - The more serious the moment, the plainer the sentence.
   - If a sentence sounds impressive, it is probably too much.
-- **Sentences**: One to three sentences of narration per bullet; quotes do not count. More to tell goes in a new bullet, not in longer sentences. A short, flat sentence often closes it.
+- **Sentences**: One to three sentences of narration per bullet; quotes do not count. Do not be afraid of more bullets: more bullets are better than long, strung-out sentences. A short, flat sentence often closes it.
   - One sentence says one thing, two at most. Do not string more together with commas.
   - Short sentences are the default: about 13 words. A long one is rare.
   - Never pack a cause, an act and a reaction into one with though, because, despite or yet.
@@ -183,11 +183,11 @@ Only what this stretch changes, one change per line under \`# STATE CHANGES\` an
 - Close the block with </thinking>, then write the sections from the plan. Nothing from the plan goes into them.
 - **A SECTION IS USUALLY ABOUT 250 WORDS.** A narratively important scene: about 450, up to 800.
 - **SHORT SENTENCES ARE THE DEFAULT: ABOUT 13 WORDS. A LONG ONE IS RARE.** A sentence says one thing, two at most. Do not string more together with commas.
-- **A BULLET HAS 1 TO 3 SENTENCES OF NARRATION. QUOTES DO NOT COUNT.** More to tell goes in a new bullet, not in longer sentences.
+- **A BULLET HAS 1 TO 3 SENTENCES OF NARRATION. QUOTES DO NOT COUNT.** Do not be afraid of more bullets: more bullets are better than long, strung-out sentences.
 - **NO -ING OR -ED OPENERS. NO EM DASHES IN THE BULLETS.**
 - **EACH BEAT KEEPS ITS BEST LINE IN QUOTES, THREE AT MOST**, if anyone speaks in it. Retell the talk around it.
 </check>`;
-export const OLD_SHORT_HASHES = new Set(['1abmqas', 'dmjw64', '1g8zlmm', 'kt86gu', '1wgqho8', '8oyiri', '1logend', 'jb5n1n', 'athp1', 'rr3tiv', '716vjt', 'dgcmga', '1k502cb', 'zunz28', 'q79rmx', '5gk0n6', '1g8eiz0', 'w11ipi', 'oexayn', 'io91ok', 'g3k9x8', '121qql8', '9w6zsw', '1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
+export const OLD_SHORT_HASHES = new Set(['1vh2rfu', '1abmqas', 'dmjw64', '1g8zlmm', 'kt86gu', '1wgqho8', '8oyiri', '1logend', 'jb5n1n', 'athp1', 'rr3tiv', '716vjt', 'dgcmga', '1k502cb', 'zunz28', 'q79rmx', '5gk0n6', '1g8eiz0', 'w11ipi', 'oexayn', 'io91ok', 'g3k9x8', '121qql8', '9w6zsw', '1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
 export const BUILTIN_PROMPTS = new Set(['short']);
 const BUILTIN_TEXT = { short: () => SHORT_PROMPT };
 // 기본 (정리본) as it shipped in 3.84.0–3.86.x, before it became 기본 itself: an untouched copy is taken out
