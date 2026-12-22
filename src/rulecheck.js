@@ -12,7 +12,7 @@ import { archiveLang, langBlock } from './prompts.js';
 import { RANGE_HEAD, splitTail } from './sections.js';
 
 export const MAX_BULLETS = 20; // only a runaway section counts as over (6 until 1.0.22, 18 until 1.0.36)
-export const MAX_WORDS = 850; // the instruction says about 40 words of narration a beat, 800 a section at most: only a runaway section counts as over (275 until 1.0.22, 750 until 1.0.36)
+export const MAX_WORDS = 850; // the instruction says about 250, 450 up to 800 for an important scene: only a runaway section counts as over (275 until 1.0.22, 750 until 1.0.36)
 const LENGTH_PROBLEM = /^about \d+ words /;
 export const MAX_DASHES = 1;
 export const MAX_ING = 1; // "at most one sentence in a section opens on an -ing word"

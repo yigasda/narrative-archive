@@ -461,9 +461,8 @@ export const WEIGHT_LINE = {
     usual: 'THIS SCENE IS A USUAL ONE: ABOUT 250 WORDS.',
     major: 'THIS SCENE IS NARRATIVELY IMPORTANT: ABOUT 450 WORDS, UP TO 800.',
 };
-// the instruction's closing part for one scene. The length there follows the number of beats (1.0.108: "BEATS: n" on the
-// answer's first line, about 40 words of narration a beat). A scene the user marked in the list gets its own length in its
-// place. A closing part without that line (an instruction of the user's own) is left as it is
+// the instruction's closing part for one scene. A scene the user marked in the list gets its own length in place of the
+// general length line (usually 250, minor 100, important 450 to 800). A closing part without that line (an instruction of the user's own) is left as it is
 const LENGTH_LINE = /^- \*\*THIS IS A SUMMARY FOR THE ARCHIVE\.[^\n]*$/m;
 export function weighCheck(check, weight = '') {
     const t = String(check || '');
