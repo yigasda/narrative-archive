@@ -120,7 +120,7 @@ const FIX_SYS = `You fix sections of a role-play archive that break a few counte
 - Sentences opening on an -ing word: put the subject first and make the -ing word a plain verb ("Catching the sauce, he bit half" → "He caught the sauce and bit half"). Same acts, same order; no new verb for what someone said.
 - A title problem: change only the title words between the dash and the bracket. The numbers, the date and the place stay.
 - A quote not in the archive's language: translate it only when the section's problems name it, faithful to its meaning and the speaker's register; change nothing else around it. A cry, a pet name or a few words a character says in their own language stay as written, whatever else is being fixed.
-- Keep every message number, such as (#88), after the sentences it closes; sentences in a row may share one. A sentence made from two keeps the numbers of both.
+- Keep every message number, such as (#88), after the sentence it closes. A sentence made from two keeps the numbers of both; two made from one each keep its number.
 - Otherwise keep each heading line and "PLOT:" exactly as they are. Do not add facts, quotes, interpretation or a closing line about what it meant.
 Output only the fixed sections, in the same order, each starting with its heading line. Nothing else.`;
 
