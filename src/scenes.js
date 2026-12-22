@@ -441,6 +441,10 @@ export function splitCheck(text) {
     return [t.slice(0, at).trim(), t.slice(at).trim()];
 }
 
+// an answer whose last bullet stops mid-sentence was cut off on the way (a relay timeout): null, so it is not kept as a section.
+// A bullet ends on a full stop, a quote mark, a bracket or a message mark
+export const cutOff = secs => (secs.length && !/[.!?…"”’')\]]\s*$/.test(secs[secs.length - 1].bullets.at(-1) || '') ? null : secs);
+
 // the whole run: sections scene by scene, then the change lists. Same shape as draftCompress's answer.
 export async function sceneCompress({ m, g, p, items, onStep = () => {}, memo = '', chunks: given = null }) {
     const chunks = given?.length ? given : sceneChunks(items);
@@ -465,8 +469,10 @@ export async function sceneCompress({ m, g, p, items, onStep = () => {}, memo = 
         const lore = await loreBlock(formatExtract(part, g));
         const prompt = `${sys ? '[The rules for this job are in the system message. Follow them.]' : `<rules>\n${rules}\n</rules>`}${au.on ? `\n\n${auBlock(m).trim()}` : ''}\n\n<previous_section>\n${prev || '(none: this is the start of the archive)'}\n</previous_section>\n\n<recent_archive>\n${recentFor(k) || '(none)'}\n</recent_archive>${styleBlock(m)}\n\n<current_state>\n${tail || '(none)'}\n</current_state>${note ? `\n\n<work_note>\n${note}\n</work_note>` : ''}${lore}\n\n<raw_log range="#${from}–#${to}">\n${formatExtract(part, g)}\n</raw_log>${memoBlock(memo)}${langBlock(m.text, { tail: false })}\n\n${SCENE_ASK(from, to, prefix, /Start a new one only where the story turns to something else:/.test(rules))}${check ? `\n\n${check}` : ''}`;
         let got;
-        try { got = parseSceneAnswer(await ask(sceneModel(), prompt, sys, SECTION_GUARD, !!sys), from, to); }
+        try { got = cutOff(parseSceneAnswer(await ask(sceneModel(), prompt, sys, SECTION_GUARD, !!sys), from, to)); }
         catch (e) { error = e; break; }
+        // an answer cut off mid-sentence (the connection dropped) or with no bullets: the run stops, and what came before it is kept (1.0.96)
+        if (!got) { error = new Error(`#${from}–#${to} 응답이 중간에 끊겼습니다.`); break; }
         if (!got.length) { error = new Error(`#${from}–#${to} 답에 불릿이 없어요`); break; }
         const blocks = got.map(x => `## ${prefix ? `${prefix} ` : ''}#${x.a}–#${x.b} — ${x.title || 'Untitled'}\nPLOT:\n${x.bullets.join('\n')}`);
         secs.push(...blocks);

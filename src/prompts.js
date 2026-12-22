@@ -99,7 +99,7 @@ Write a memory, not a transcript: what happened, why, and what it changed.
   - Note an unrecorded time skip ("some five months later").
   - Where months or years pass inside a section, open that bullet with the date, and a character's new age when the log gives it: "- [March 1972 · Ren 14] …", or "- [1972 to 1975] …" for a stretch.
   - Hours or days go in the sentence itself ("Four days later, …").
-- **Length**: a section is about 250 words. A narratively important scene gets more: about 450, up to 800.
+- **Length**: a section is about 250 words. A minor stretch: as few as 100. A narratively important scene gets more: about 450, up to 800.
   - Nothing is added to fill.
   - One long message in which much turns is told as fully as a scene.
   - Never split a section only for its size.
@@ -181,13 +181,13 @@ Only what this stretch changes, one change per line under \`# STATE CHANGES\` an
 - [ ] Beats: list the moments that count, in order, a few words each. Each one becomes one bullet.
 - [ ] For each beat: what caused it, and the line to quote if it has one.
 - Close the block with </thinking>, then write the sections from the plan. Nothing from the plan goes into them.
-- **THIS IS A SUMMARY FOR THE ARCHIVE. A SECTION IS USUALLY ABOUT 250 WORDS.** A narratively important scene: about 450, up to 800. 800 is a ceiling, not something to fill.
+- **THIS IS A SUMMARY FOR THE ARCHIVE. A SECTION IS USUALLY ABOUT 250 WORDS.** A minor stretch: as few as 100. A narratively important scene: about 450, up to 800. 800 is a ceiling, not something to fill.
 - **SHORT SENTENCES ARE THE DEFAULT: ABOUT 13 WORDS. A LONG ONE IS RARE.** A sentence says one thing, two at most. Do not string more together with commas.
 - **A BULLET HAS 1 TO 3 SENTENCES OF NARRATION. QUOTES DO NOT COUNT.** Do not pack everything into one sentence: split it into bullets.
-- **NO -ING OR -ED OPENERS. NO EM DASHES IN THE BULLETS.**
+- **NO -ING OR -ED OPENERS. NO EM DASHES. NO QUOTES IN PARENTHESES.**
 - **EACH BEAT KEEPS ITS BEST LINE IN QUOTES, THREE AT MOST**, if anyone speaks in it. Retell the talk around it.
 </check>`;
-export const OLD_SHORT_HASHES = new Set(['6gnt7i', 'rrnw96', '1vh2rfu', '1abmqas', 'dmjw64', '1g8zlmm', 'kt86gu', '1wgqho8', '8oyiri', '1logend', 'jb5n1n', 'athp1', 'rr3tiv', '716vjt', 'dgcmga', '1k502cb', 'zunz28', 'q79rmx', '5gk0n6', '1g8eiz0', 'w11ipi', 'oexayn', 'io91ok', 'g3k9x8', '121qql8', '9w6zsw', '1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
+export const OLD_SHORT_HASHES = new Set(['ls4btq', '6gnt7i', 'rrnw96', '1vh2rfu', '1abmqas', 'dmjw64', '1g8zlmm', 'kt86gu', '1wgqho8', '8oyiri', '1logend', 'jb5n1n', 'athp1', 'rr3tiv', '716vjt', 'dgcmga', '1k502cb', 'zunz28', 'q79rmx', '5gk0n6', '1g8eiz0', 'w11ipi', 'oexayn', 'io91ok', 'g3k9x8', '121qql8', '9w6zsw', '1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
 export const BUILTIN_PROMPTS = new Set(['short']);
 const BUILTIN_TEXT = { short: () => SHORT_PROMPT };
 // 기본 (정리본) as it shipped in 3.84.0–3.86.x, before it became 기본 itself: an untouched copy is taken out
