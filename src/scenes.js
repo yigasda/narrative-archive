@@ -529,9 +529,9 @@ export const markedWeight = note => (/^[\s*_]*[[(]\s*(minor|usual|major)\s*[\])]
 // the names the plan's Length slot offers
 export const WEIGHT_NAME = { minor: 'light', usual: 'usual', major: 'narratively important' };
 export const WEIGHT_LINE = {
-    minor: 'THIS SCENE IS LIGHT: ABOUT 100 WORDS.',
-    usual: 'THIS SCENE IS A USUAL ONE: ABOUT 200 WORDS.',
-    major: 'THIS SCENE IS NARRATIVELY IMPORTANT: ABOUT 400 WORDS, UP TO 700.',
+    minor: 'THIS SCENE IS LIGHT: ABOUT 200 WORDS.',
+    usual: 'THIS SCENE IS A USUAL ONE: ABOUT 350 WORDS.',
+    major: 'THIS SCENE IS NARRATIVELY IMPORTANT: ABOUT 500 WORDS, UP TO 700.',
 };
 // the instruction's closing part for one scene. A scene the user marked in the list gets its own length in place of the
 // general length line (usually 250, minor 100, important 450 to 800). A closing part without that line (an instruction of the user's own) is left as it is

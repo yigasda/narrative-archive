@@ -12,7 +12,7 @@ import { archiveLang, langBlock } from './prompts.js';
 import { RANGE_HEAD, splitTail } from './sections.js';
 
 export const MAX_BULLETS = 20; // only a runaway section counts as over (6 until 1.0.22, 18 until 1.0.36)
-export const MAX_WORDS = 850; // the instruction says about 200, 400 up to 700 for an important scene: only a runaway section counts as over (275 until 1.0.22, 750 until 1.0.36)
+export const MAX_WORDS = 850; // the instruction says about 350, 500 up to 700 for an important scene: only a runaway section counts as over (275 until 1.0.22, 750 until 1.0.36)
 const LENGTH_PROBLEM = /^about \d+ words /;
 export const MAX_DASHES = 1;
 export const MAX_ING = 0; // "No sentence opens on an -ing or -ed word": one is already a problem (1.0.133; it let one through until then)
