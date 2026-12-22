@@ -121,7 +121,7 @@ Keep the existing archive's language, names and terms. The voice is this:
   - If a sentence sounds impressive, it is probably too much.
 - **Sentences**: Two or three sentences per bullet. A short, flat sentence often closes it.
   - One sentence says one thing.
-  - Sentences are usually about 15 words, 21 at most, short and long mixed.
+  - Sentences are usually about 13 words, 18 at most, short and long mixed.
   - Never pack a cause, an act and a reaction into one with though, because, despite or yet.
   - A reason can come after the act as easily as before it.
   - Join acts in one sentence only when they are one motion; when the purpose changes, start a new sentence.
@@ -182,12 +182,12 @@ Only what this stretch changes, one change per line under \`# STATE CHANGES\` an
 - [ ] For each beat: what caused it, and the line to quote if it has one.
 - Close the block with </thinking>, then write the sections from the plan. Nothing from the plan goes into them.
 - **A SECTION IS USUALLY ABOUT 250 WORDS.** A narratively important scene: about 450, up to 800.
-- **A SENTENCE IS USUALLY ABOUT 15 WORDS.** 21 at most.
+- **A SENTENCE IS USUALLY ABOUT 13 WORDS.** 18 at most.
 - **NO -ING OR -ED OPENERS. NO EM DASHES IN THE BULLETS.**
 - **EACH BEAT KEEPS ITS BEST LINE IN QUOTES, TWO AT MOST**, if anyone speaks in it. Retell the talk around it.
 - **START YOUR ANSWER WITH <thinking> NOW.**
 </check>`;
-export const OLD_SHORT_HASHES = new Set(['1wgqho8', '8oyiri', '1logend', 'jb5n1n', 'athp1', 'rr3tiv', '716vjt', 'dgcmga', '1k502cb', 'zunz28', 'q79rmx', '5gk0n6', '1g8eiz0', 'w11ipi', 'oexayn', 'io91ok', 'g3k9x8', '121qql8', '9w6zsw', '1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
+export const OLD_SHORT_HASHES = new Set(['kt86gu', '1wgqho8', '8oyiri', '1logend', 'jb5n1n', 'athp1', 'rr3tiv', '716vjt', 'dgcmga', '1k502cb', 'zunz28', 'q79rmx', '5gk0n6', '1g8eiz0', 'w11ipi', 'oexayn', 'io91ok', 'g3k9x8', '121qql8', '9w6zsw', '1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
 export const BUILTIN_PROMPTS = new Set(['short']);
 const BUILTIN_TEXT = { short: () => SHORT_PROMPT };
 // 기본 (정리본) as it shipped in 3.84.0–3.86.x, before it became 기본 itself: an untouched copy is taken out

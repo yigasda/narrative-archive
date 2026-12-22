@@ -42,35 +42,10 @@ export const apiFormat = t => t.fmt === 'anthropic' || t.fmt === 'openai' ? t.fm
 // Sent as output_config.effort (Anthropic format) or reasoning_effort (OpenAI format, and Vertex through SillyTavern).
 // force: the job's effort wins over the connection's, '' then meaning the model's own (compression asks for its own level;
 // the phone's jobs keep theirs whatever the connection says)
-// 강제 시작 (1.0.83): an instruction that asks for a plan in a <thinking> block at the top of the answer gets the block
-// opened for it, as an assistant turn the model carries on from. A model asked in words alone skipped the plan.
-// An API that will not take an answer started for it (400) is asked plainly from then on, and remembered.
-const PLAN_OPEN = /inside <thinking>…<\/thinking> at the very top of your answer/;
 export async function callConn(t, system, prompt, maxTokens, effort = '', force = false, keepSystem = false) {
-    const text = `${system || ''}\n${turnsOf(prompt).map(x => x.content).join('\n')}`;
-    if (PLAN_OPEN.test(text) && !t.noPrefill) {
-        let out = '', err = null;
-        try { out = String(await callConnOnce(t, system, [...turnsOf(prompt), { role: 'assistant', content: '<thinking>' }], maxTokens, effort, force, keepSystem) || ''); }
-        catch (e) { err = e; }
-        if (!err && out.trim()) {
-            // the block is closed and taken out as usual; a model that started over with its own block is not given two
-            const raw = /^\s*<thinking>/i.test(out) ? out : `<thinking>\n${out}`;
-            let got = stripThink(raw);
-            // the sections written inside the block (it was closed after them): they are kept, from the first heading on (1.0.84)
-            if (!got || /^<thinking>/i.test(got)) { const body = raw.replace(/<\/?thinking>/gi, ''), at = body.search(/^#{1,2} /m); got = at >= 0 ? body.slice(at).trim() : ''; }
-            if (got) return got;
-        }
-        // any error (APIs word a refusal in many ways: "400", "Bad Request" under a 200, …), an empty answer, or a plan with
-        // no sections after it: this model is asked plainly from now on. A real fault shows again on the plain request (1.0.85)
-        if (err) console.warn('[narrative-archive] started answer refused, asking plainly', err);
-        t.noPrefill = true; saveGlobal();
-    }
-    return stripThink(await callConnOnce(t, system, prompt, maxTokens, effort, force, keepSystem));
-}
-async function callConnOnce(t, system, prompt, maxTokens, effort = '', force = false, keepSystem = false) {
     const e = force ? effort : (t.effort || effort);
-    if (t.mode === 'vertex') return callVertex(t, system, prompt, maxTokens, e);
-    if (t.mode === 'source') return callStSource(t, system, prompt, maxTokens, e);
+    if (t.mode === 'vertex') return stripThink(await callVertex(t, system, prompt, maxTokens, e));
+    if (t.mode === 'source') return stripThink(await callStSource(t, system, prompt, maxTokens, e));
     // the instructions go at the top of the first message instead of the system part: some relays drop the system part
     // without a word, and the model then answers the bare request (a digest taken for "write the next section").
     // keepSystem: 규칙은 시스템 메시지로 is on, so the user asked for the real system part
@@ -80,7 +55,7 @@ async function callConnOnce(t, system, prompt, maxTokens, effort = '', force = f
     }
     // (the levels SillyTavern names — auto · min · low · medium · high · max — in each API's own words)
     const own = apiFormat(t) === 'anthropic' ? ({ auto: '', none: '', min: 'low' }[e] ?? e) : ({ auto: '', none: '', min: 'minimal' }[e] ?? e);
-    return apiFormat(t) === 'anthropic' ? callAnthropic(t, system, prompt, maxTokens, own) : callOpenAICompat(t, system, prompt, maxTokens, own);
+    return stripThink(apiFormat(t) === 'anthropic' ? await callAnthropic(t, system, prompt, maxTokens, own) : await callOpenAICompat(t, system, prompt, maxTokens, own));
 }
 
 // prompt: one user message, or a whole conversation [{ role: 'user' | 'assistant', content }] (압축 작업실).
