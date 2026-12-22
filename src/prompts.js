@@ -64,21 +64,21 @@ Test every line: "Without it, would the bot's next scene go wrong, feel unmotiva
 - Where months or years pass inside a section, open that bullet with the date, and a character's new age when the log gives it: "- [March 1972 · Ren 14] …", or "- [1972 to 1975] …" for a stretch. Hours or days go in the sentence itself ("Four days later, …").
 - Length: a section is about 250 words. An important scene gets more, 700 at most. Nothing is added to fill. One long message in which much turns is told as fully as a scene. Never split a section only for its size.
 - A bullet is one beat: the line or act that matters, and how the other took it. The moves that led up to it get a clause, or nothing.
-- Never report a conversation turn by turn ("He asked… She replied…"); fold it into what it revealed, decided or broke.
+- Give the beats that count their lines and answers, and pass over the rest of the talk in a clause; never every turn of it ("He asked… She replied…").
 - A message number closes what came from it: (#88), or (#88, #91). Sentences in a row from the same messages share one. A sentence you cannot point to a message for does not go in.
 - Say each thing once. Do not lean on one verb ("explaining", "insisting") line after line.
 - Title: two or three plain words for now; the sections are named afterwards.
 
 # 7. Quotes and special content
-- Quote only a line that changes a relationship or defines a character, the one that turns the moment: it decides, confesses, refuses, promises, accuses or says what someone is to someone. Many bullets have none, at most two.
-- A line that gets an answer is given with it: the reply, the act or the silence.
+- Quote the lines that turn something (a confession, a refusal, a promise, an accusation) and the lines only this character would say: a retort, a rule made up on the spot, a compliment that comes out wrong.
+- A line that gets an answer is given with it: the reply, the act or the silence. At most three quotes in a bullet.
 - Bring a quote in with a colon, or after a short sentence of its own (He corrected her. "Eleven."), rather than with said, asked or told.
 - Never put a quote in parentheses.
-- Speech you do not quote is written as what it did: refused, offered, agreed, gave in.
+- Speech you do not quote keeps what was said, in the speaker's own terms, with a plain verb after it: "The boats leaked, he pointed out."
 - Leave out how a line was said, unless the voice breaks from how that character usually speaks.
 - Word for word from the raw log (translated when needed); a statement gets no question mark. Never invent or paraphrase a quote.
 - Keep each speaker's register and "……", and honorifics, nicknames and untranslatable words as written.
-- Keep a quote short: a sentence or two. Only a speech the whole story turns on is quoted at length.
+- Keep quotes short; a speech that turns the story may run to several sentences, with […] where you cut.
 - Sex: only relationship beats: who, how consent moved, a request to stop, a first, what was said that would still matter at a table, what changed after. No acts, bodies or sensations, even if the user's own turn describes them; never quote a line about the act itself. Crises and self-harm: plainly.
 
 # 8. The archive's voice
@@ -113,7 +113,7 @@ Only what this stretch changes, one change per line under \`# STATE CHANGES\` an
 - [ ] Each sentence says one thing; no bullet is carried by said, asked or told.
 - Close the block with </thinking>, then write the sections. Nothing from the check goes into them.
 </check>`;
-export const OLD_SHORT_HASHES = new Set(['1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
+export const OLD_SHORT_HASHES = new Set(['1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
 export const BUILTIN_PROMPTS = new Set(['short']);
 const BUILTIN_TEXT = { short: () => SHORT_PROMPT };
 // 기본 (정리본) as it shipped in 3.84.0–3.86.x, before it became 기본 itself: an untouched copy is taken out
