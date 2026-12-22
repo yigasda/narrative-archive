@@ -261,6 +261,9 @@ export function answerBlocks(out) {
 }
 
 // cuts: <rules> already say where a section turns, so the list is not said twice; a prompt of the user's own gets it here
+// what the answer holds, the same words whether one scene goes or several. "Output only" alone told the model to skip the
+// plan the closing part asks for (1.0.131)
+export const OUTPUT_LINES = 'After the plan, output only, for each section:\n## #<first>–#<last> — <title> (<date>, <place>)\nPLOT:\n- <bullet>\n- <bullet>';
 // the plan line: the same words whether one scene goes or several (1.0.130)
 export const PLAN_LINE = '- Fill in the plan once for each section.';
 export const SCENE_ASK = (from, to, prefix, cuts = false) => `[THIS REQUEST]
@@ -271,11 +274,7 @@ ${PLAN_LINE}
 - <recent_archive> and <current_state> are context only: nothing in them goes into this section unless <raw_log> shows it happening.
 - <style_sample>, when present, is the voice to write in: how long its sentences run, how it quotes, how it names feelings. Take its voice, never its events or its length.
 - <work_note>, when present, is the user's own notes on this story (canon, lines to keep, past mistakes). Follow it.
-Output only, for each section:
-## #<first>–#<last> — <title> (<date>, <place>)
-PLOT:
-- <bullet>
-- <bullet>
+${OUTPUT_LINES}
 (The extension adds the log prefix${prefix ? ` "${prefix}"` : ''} and checks that the sections cover #${from}–#${to} exactly.)`;
 
 // 장면 묶음 (1.0.128): the writer gets a few scenes at a time, each still a section of its own. Given one scene, it took
@@ -292,11 +291,7 @@ ${PLAN_LINE}
 - <recent_archive> and <current_state> are context only: nothing in them goes into these sections unless <raw_log> shows it happening.
 - <style_sample>, when present, is the voice to write in: how long its sentences run, how it quotes, how it names feelings. Take its voice, never its events or its length.
 - <work_note>, when present, is the user's own notes on this story (canon, lines to keep, past mistakes). Follow it.
-Output only, for each section:
-## #<first>–#<last> — <title> (<date>, <place>)
-PLOT:
-- <bullet>
-- <bullet>
+${OUTPUT_LINES}
 (The extension adds the log prefix${prefix ? ` "${prefix}"` : ''} and checks that the sections cover #${from}–#${to} exactly.)`;
 };
 // scenes → groups sent together: up to BATCH_SCENES scenes and about BATCH_TOK tokens of raw log. A scene the user marked
