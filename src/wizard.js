@@ -68,7 +68,7 @@ OUTPUT: Korean, one bullet per problem, most serious first, exactly like this
 Always give the message number(s) you checked. If the summary is faithful, write exactly: 문제 없음`;
 
 // (an answer that is nothing but an unclosed thinking block is no draft: it comes back empty, 1.0.18)
-const cleanDraft = out => String(out || '').replace(/^```[a-z]*\n?|```\s*$/g, '').trim().replace(/^<(think|thinking|reasoning)\b[^>]*>[\s\S]*$/i, '');
+const cleanDraft = out => String(out || '').replace(/^```[a-z]*\n?|```\s*$/g, '').trim().replace(/^<(think|thinking|reasoning)\b[^>]*>[\s\S]*$/i, '').replace(/^[ \t]*(?:\*\*|__)?[ \t]*BEATS[ \t]*(?:\*\*|__)?[ \t]*[:：][^\n]*\n*/gim, '');
 
 // Turning AU on in a chat whose main-story sections sit under no divider: offer "# ── 본편 ──" above them,
 // so the reader and the timeline show the main story and the AU as two parts

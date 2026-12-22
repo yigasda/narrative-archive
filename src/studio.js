@@ -11,7 +11,7 @@ import { aiLabel, askCompress, drLabel, draftReady, stripThink } from './ai.js';
 import { openAppend } from './append.js';
 import { ctx, getMeta, globalSettings, saveGlobal, saveMeta } from './core.js';
 import { activePrompt, archiveLang, auBlock, auFix, auOf, langBlock } from './prompts.js';
-import { NOTE_PARTS, STATE_SYS, WEIGHT_LINE, weightOf, notesForChunks, answerBlocks, noteInsert, openStyleSamples, styleBlock, styleSamples, chunksFromStarts, detectScenes, pastedScenes, scenesFromPasted, lastSections, openWorkNote, parseSceneAnswer, rulesText, sceneChunks, scenesFromText, scenesText } from './scenes.js';
+import { NOTE_PARTS, STATE_SYS, WEIGHT_LINE, markedWeight, notesForChunks, answerBlocks, noteInsert, openStyleSamples, styleBlock, styleSamples, chunksFromStarts, detectScenes, pastedScenes, scenesFromPasted, lastSections, openWorkNote, parseSceneAnswer, rulesText, sceneChunks, scenesFromText, scenesText } from './scenes.js';
 import { CITE_RE, headingRanges, lastRangeEnd, splitTail, stripCites } from './sections.js';
 import { openSource } from './source.js';
 import { refreshStatus } from './status.js';
@@ -170,7 +170,7 @@ function turnsFor(st) {
             const ask = t.outline
                 ? `Scene ${t.scene + 1}/${st.scenes.length}, #${sc.a}–#${sc.b}: first give only its outline, no section yet: 3–5 numbered lines in order, each "what happened → what it changed (#N)". The user checks it before you write.`
                 : `Scene ${t.scene + 1}/${st.scenes.length}: write the section for #${sc.a}–#${sc.b}.`;
-            return { role: 'user', content: `<raw_log range="#${sc.a}–#${sc.b}">\n${raw}\n</raw_log>\n\n${ask}${t.note ? `\n\nThe user's note for this scene: ${t.note}` : ''}\n\n**${WEIGHT_LINE[weightOf(sc.note)]}**` };
+            return { role: 'user', content: `<raw_log range="#${sc.a}–#${sc.b}">\n${raw}\n</raw_log>\n\n${ask}${t.note ? `\n\nThe user's note for this scene: ${t.note}` : ''}${markedWeight(sc.note) ? `\n\n**${WEIGHT_LINE[markedWeight(sc.note)]}**` : ''}` };
         }
         if (t.kind === 'write') { const sc = st.scenes[t.scene]; return { role: 'user', content: `Write the section for #${sc.a}–#${sc.b} now, following the outline as the user corrected it.${t.note ? `\n\nThe user's note: ${t.note}` : ''}` }; }
         // the blocks go with the request itself: the copy in the system part is far back by now, and some relays drop it

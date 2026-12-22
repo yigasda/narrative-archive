@@ -272,25 +272,14 @@ STEPS
 6. A scene far longer than the rest is cut once where it turns most, sex included.
 
 OUTPUT
-One line per scene, in order: "#<its first message> <what the scene is, under 10 words>", or "#<its first message>! <…>" for a break in time. Without EARLIER, the first line starts at the first message. With EARLIER, it starts at the first message only if the story turns there; otherwise at the first turn after it.
-
-WEIGHTS
-After the scenes are cut, weigh each one against the others: [minor] leaves the story where it was, [major] is one the story turns on, [usual] is the rest. Most scenes are [usual]. Weight never decides where a scene starts.
-Under the scene lines, add a line "WEIGHTS", then one line per scene: "#<its first message> [<weight>]". Nothing else.`;
+One line per scene, in order: "#<its first message> <what the scene is, under 10 words>", or "#<its first message>! <…>" for a break in time. Without EARLIER, the first line starts at the first message. With EARLIER, it starts at the first message only if the story turns there; otherwise at the first turn after it. Nothing else.`;
 
 // "#23 Set leaves Ombos" lines → [{ start, note, keep }] inside the range, first at its start.
 // keep: a break in time, marked "#230! …" (1.0.13): that scene stays its own however short.
 // first: false for a later part of a long stretch, where the first message need not start a scene
 export function parseScenes(out, from, to, { first = true } = {}) {
     const seen = new Map();
-    // the weights come in a list of their own under a "WEIGHTS" line (1.0.107): cutting is done before any weight is written
-    const [head, ...rest] = String(out || '').split(/^[ \t#*_-]*WEIGHTS?[ \t*_:]*$/im);
-    const marks = new Map();
-    for (const line of rest.join('\n').split('\n')) {
-        const w = line.match(/^\s*[-*•]?\s*#?\[?(\d+)\]?\s*!?\s*[:.)·|–—-]?\s*[[(*_]*\s*(minor|usual|major)\b/i);
-        if (w) marks.set(Number(w[1]), w[2].toLowerCase());
-    }
-    for (const line of head.split('\n')) {
+    for (const line of String(out || '').split('\n')) {
         // the number may come in brackets, as the messages do in the raw log ("#[115] …", 1.0.106), or after its weight ("[usual] #115 …")
         const lead = line.match(/^\s*[-*•]?\s*\**\s*(\[\s*(?:minor|usual|major)\s*\])\s*\**\s*(?=#?\[?\d)/i);
         const body = lead ? line.slice(lead[0].length) : line;
@@ -302,8 +291,6 @@ export function parseScenes(out, from, to, { first = true } = {}) {
         seen.set(n, { note: mt[4].trim(), keep: !!(mt[2] || mt[3]) });
     }
     if (first && !seen.has(from)) seen.set(from, { note: '', keep: false });
-    // a weight goes in front of its scene's words, where the list the user edits shows it; one the line already carries stays
-    for (const [n, w] of marks) { const v = seen.get(n); if (v && w !== 'usual' && !/^[\s*_]*[[(]\s*(minor|usual|major)\s*[\])]/i.test(v.note)) v.note = `[${w}] ${v.note}`.trim(); }
     return [...seen.entries()].sort((x, y) => x[0] - y[0]).map(([start, v]) => ({ start, note: v.note, keep: v.keep }));
 }
 // A long stretch is read in parts of about 40,000 tokens (1.0.14): one request over a whole range (170,000 tokens for
@@ -466,20 +453,29 @@ export const cutOff = secs => (secs.length && !/[.!?…"”’')\]]\s*$/.test(se
 // note, in front of its words, through the list the user can edit. No mark, or any other word, is [usual].
 export const WEIGHTS = ['minor', 'usual', 'major'];
 export const weightOf = note => { const w = (String(note || '').match(/^[\s*_]*[[(]\s*(minor|usual|major)\s*[\])]/i) || [])[1]; return w ? w.toLowerCase() : 'usual'; };
+// '' when the note carries no mark: the scene's writer weighs it then
+export const markedWeight = note => (/^[\s*_]*[[(]\s*(minor|usual|major)\s*[\])]/i.test(String(note || '')) ? weightOf(note) : '');
 // the last lines a scene's request ends on: this scene's own length, not three to choose from
 export const WEIGHT_LINE = {
     minor: 'THIS SCENE IS MINOR: ABOUT 100 TO 150 WORDS.',
     usual: 'THIS SCENE IS A USUAL ONE: ABOUT 250 WORDS.',
     major: 'THIS SCENE IS NARRATIVELY IMPORTANT: ABOUT 450 WORDS, UP TO 800.',
 };
-// the instruction's closing part for one scene: the general length line gives way to this scene's own, and the plan
-// starts from it. A closing part without that line (an instruction of the user's own) is left as it is
-const LENGTH_LINE = /^- \*\*THIS IS A SUMMARY FOR THE ARCHIVE\. A SECTION IS USUALLY[^\n]*$/m;
-export function weighCheck(check, weight) {
+// the instruction's closing part for one scene. The length there follows the number of beats (1.0.108: "BEATS: n" on the
+// answer's first line, about 40 words of narration a beat). A scene the user marked in the list gets its own length in its
+// place. A closing part without that line (an instruction of the user's own) is left as it is
+const LENGTH_LINE = /^- \*\*THIS IS A SUMMARY FOR THE ARCHIVE\.[^\n]*$/m;
+export function weighCheck(check, weight = '') {
     const t = String(check || '');
-    if (!LENGTH_LINE.test(t)) return t;
-    return t.replace(LENGTH_LINE, `- **THIS IS A SUMMARY FOR THE ARCHIVE. ${WEIGHT_LINE[weight] || WEIGHT_LINE.usual}** That is a ceiling, not something to fill.`)
-        .replace(/^- \[ \] Beats: /m, `- [ ] Weight: this scene is marked ${weight}. Plan only as many beats as that length holds.\n- [ ] Beats: `);
+    if (!LENGTH_LINE.test(t) || !WEIGHTS.includes(weight)) return t;
+    return t.replace(LENGTH_LINE, `- **THIS IS A SUMMARY FOR THE ARCHIVE. ${WEIGHT_LINE[weight]}** That is a ceiling, not something to fill.`);
+}
+// the count line a scene's answer opens with ("BEATS: 9") → { beats (null when it has none), text (the answer without that line) }
+export function takeBeats(out) {
+    const t = String(out || '');
+    // the line must open with the word itself: a heading ("## #45–#47 — …") is never taken for it
+    const mt = t.match(/^([ \t]*(?:\*\*|__)?[ \t]*BEATS[ \t]*(?:\*\*|__)?[ \t]*[:：-][ \t]*(?:\*\*|__)?[ \t]*(\d+)\b[^\n]*)(?:\n+|$)/i);
+    return mt ? { beats: Number(mt[2]), text: t.slice(mt[0].length) } : { beats: null, text: t };
 }
 
 // the notes of the scenes as they ended up after short scraps were joined to the scene before them: each scene keeps its own
@@ -489,10 +485,14 @@ export function notesForChunks(chunks, notes) {
     return new Map(chunks.map(ch => {
         const a = ch[0].i, b = ch[ch.length - 1].i;
         const own = notes.get(a) ?? notes.get(a + 1) ?? '';
-        const inside = starts.filter(s => s >= a && s <= b).map(s => weightOf(notes.get(s)));
-        const top = WEIGHTS[Math.max(WEIGHTS.indexOf(weightOf(own)), ...inside.map(w => WEIGHTS.indexOf(w)))];
-        const words = String(own).replace(/^\s*\[[^\]]*\]\s*/, '');
-        return [a, /^\s*\[/.test(own) || top !== 'usual' ? `[${top}] ${words}`.trim() : words];
+        // only marks count: a scene with none is not "usual", it is not weighed yet (its writer will weigh it)
+        const marks = [markedWeight(own), ...starts.filter(s => s > a + 1 && s <= b).map(s => markedWeight(notes.get(s)))].filter(Boolean);
+        const mine = markedWeight(own);
+        const top = marks.length ? WEIGHTS[Math.max(...marks.map(w => WEIGHTS.indexOf(w)))] : '';
+        const words = String(own).replace(/^[\s*_]*[[(][^\])]*[\])][\s*_]*/, '');
+        // its own mark stays unless a heavier scene was joined to it
+        const keep = mine && WEIGHTS.indexOf(top) <= WEIGHTS.indexOf(mine) ? mine : top;
+        return [a, keep ? `[${keep}] ${words}`.trim() : words];
     }));
 }
 
@@ -515,14 +515,15 @@ export async function sceneCompress({ m, g, p, items, onStep = () => {}, memo = 
         onStep(k, chunks.length, from, to, 'scenes');
         // the instruction's closing "Before you write" check goes last, after SCENE_ASK, so it is the last thing read
         const [rules, check0] = splitCheck(rulesFor(from, to));
-        const check = weighCheck(check0, weightOf(notes?.get(from)));
+        const check = weighCheck(check0, markedWeight(notes?.get(from)));
         // 규칙은 시스템 메시지로: the same rules, in the system part instead of <rules>
         const sys = rulesInSystem() ? rules : '';
         // the order of a story preset: the rules first, then the context, the raw log near the end, then the request and the check
         const lore = await loreBlock(formatExtract(part, g));
         const prompt = `${sys ? '[The rules for this job are in the system message. Follow them.]' : `<rules>\n${rules}\n</rules>`}${au.on ? `\n\n${auBlock(m).trim()}` : ''}\n\n<previous_section>\n${prev || '(none: this is the start of the archive)'}\n</previous_section>\n\n<recent_archive>\n${recentFor(k) || '(none)'}\n</recent_archive>${styleBlock(m)}\n\n<current_state>\n${tail || '(none)'}\n</current_state>${note ? `\n\n<work_note>\n${note}\n</work_note>` : ''}${lore}\n\n<raw_log range="#${from}–#${to}">\n${formatExtract(part, g)}\n</raw_log>${memoBlock(memo)}${langBlock(m.text, { tail: false })}\n\n${SCENE_ASK(from, to, prefix, /Start a new one only where the story turns to something else:/.test(rules))}${check ? `\n\n${check}` : ''}`;
         let got;
-        try { got = cutOff(parseSceneAnswer(await ask(sceneModel(), prompt, sys, SECTION_GUARD, !!sys), from, to)); }
+        // the count line the answer opens with is taken off before the sections are read
+        try { got = cutOff(parseSceneAnswer(takeBeats(await ask(sceneModel(), prompt, sys, SECTION_GUARD, !!sys)).text, from, to)); }
         catch (e) { error = e; break; }
         // an answer cut off mid-sentence (the connection dropped) or with no bullets: the run stops, and what came before it is kept (1.0.96)
         if (!got) { error = new Error(`#${from}–#${to} 응답이 중간에 끊겼습니다.`); break; }
