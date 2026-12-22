@@ -13,7 +13,7 @@ import { driftHtml } from './drift.js';
 import { hasChanges, resolveChanges } from './statechg.js';
 import { checkCounts, countCheckOn, rangedBlocks } from './rulecheck.js';
 import { nameTitles } from './retitle.js';
-import { chunksFromStarts, cutScores, detectScenes, notesForChunks, pastedScenes, scenesFromPasted, sceneLines as sceneLinesOf, sceneChunks, sceneCompress, sceneModel, sceneModelLabel, sceneSize, scenesFromText, scenesText, stateModel } from './scenes.js';
+import { chunksFromStarts, cutScores, detectScenes, sectionsOnly, stateFromSections, notesForChunks, pastedScenes, scenesFromPasted, sceneLines as sceneLinesOf, sceneChunks, sceneCompress, sceneModel, sceneModelLabel, sceneSize, scenesFromText, scenesText, stateModel } from './scenes.js';
 import { buildExtract, cleanMessage, formatExtract, guessEndNumber } from './extract.js';
 import { BUILTIN_PROMPTS, FORMAT_GUIDE, LANG_NAME, SHORT_PROMPT, activePrompt, answerLangOk, archiveLang, auFix, auOf, compressParts, compressPrompt, dropReproduced, hasAuDivider, referenceSection, renderPromptSettings, sizeBlock } from './prompts.js';
 import { RANGE_HEAD, headingRanges, lastRangeEnd, parseSections, rangeIssues, splitTail, trimEnd } from './sections.js';
@@ -188,8 +188,13 @@ export function chunkItems(items, { chat = ctx().chat || [] } = {}) {
 // The draft model compresses items part by part. Each part sees the archive plus what the parts before it wrote
 // (their last section as the format sample, their STATE · OPEN as the current one). Returns the joined answer;
 // on a failure partway, what was done so far and where it stopped.
+// With the built-in instruction the parts write sections only and STATE · OPEN are written once at the end, from the new
+// sections, as 장면별 does (1.0.119): a change list with every part was a third of each answer, and a wrong edit carried on
+// into the parts after it. Any other instruction keeps writing its own lists part by part.
 export async function draftCompress({ m, g, p, items, onStep = () => {}, grade = false, memo = '' }) {
     const parts = chunkItems(items);
+    // the built-in one, also when its text was edited by hand: it applies as long as both parts are still there
+    const late = BUILTIN_PROMPTS.has(p.id) ? sectionsOnly(p.text) : null;
     const acc = [];
     let tail = '', lastChg = '', doneTo = null, error = null, dropped = 0;
     const grades = [];
@@ -200,7 +205,7 @@ export async function draftCompress({ m, g, p, items, onStep = () => {}, grade =
         const raw = formatExtract(part, g);
         const shadow = acc.length ? `${m.text}\n\n${acc.join('\n\n')}` : m.text;
         const state = tail || splitTail(m.text)[1].trim() || '(없음)';
-        const sent = compressParts(p.text, { raw, from: String(from), to: String(to), last_section: referenceSection(shadow), state, archive: shadow }, { ...m, text: shadow }, memo,
+        const sent = compressParts(late || p.text, { raw, from: String(from), to: String(to), last_section: referenceSection(shadow), state, archive: shadow }, { ...m, text: shadow }, memo,
             sizeBlock({ k, n: parts.length, count: part.length, total: items.length, from: items[0].i, to: items[items.length - 1].i, partFrom: from, partTo: to }), await loreBlock(raw));
         const prompt = sent.prompt, system = sent.system;
         let out;
@@ -231,7 +236,9 @@ export async function draftCompress({ m, g, p, items, onStep = () => {}, grade =
         dropped += dr;
         const b = trimEnd(body).replace(/\n-{3,}\s*$/, '').trim();
         if (b) acc.push(b);
-        if (t.trim() && hasChanges(t)) {
+        // STATE comes afterwards: a list the model wrote all the same is left out
+        if (late) { /* nothing to carry */ }
+        else if (t.trim() && hasChanges(t)) {
             // a list of changes: the next part reads STATE with the safe ones in; one part keeps the list for the append window
             lastChg = t.trim();
             tail = splitTail(resolveChanges(tail || splitTail(m.text)[1], `${b}\n\n---\n${t}`).text)[1].trim();
@@ -242,7 +249,11 @@ export async function draftCompress({ m, g, p, items, onStep = () => {}, grade =
             catch (e) { grades.push({ from, to, text: String(e?.message || e), error: true }); }
         }
     }
-    const outTail = parts.length === 1 && lastChg ? lastChg : tail;
+    if (late && acc.length && !error) {
+        onStep(parts.length, parts.length, items[0].i, doneTo, 'state');
+        tail = await stateFromSections({ m, secs: acc, doneTo, where: '한 번에 압축' });
+    }
+    const outTail = late ? tail : parts.length === 1 && lastChg ? lastChg : tail;
     const text = acc.length ? `${acc.join('\n\n')}${outTail ? `\n\n---\n${outTail}` : ''}` : '';
     return { text, dropped, parts: parts.length, done: error ? parts.findIndex(x => x[x.length - 1].i === doneTo) + 1 : parts.length, doneTo, error, grades };
 }
@@ -645,7 +656,7 @@ export async function openWizard() {
         const $b = $(this);
         const r = await withSpinner($b, '쓰는 중… 창을 닫지 마세요', () => compressDraft({ m, g, p, items,
             onStep: (k, total, a, b, stage) => {
-                const msg = stage === 'check' ? '형식 검사 중' : total > 1 ? `쓰는 중… ${k + 1}/${total}` : '';
+                const msg = stage === 'check' ? '형식 검사 중' : stage === 'state' ? 'STATE·OPEN 바뀌는 것 정리 중' : total > 1 ? `쓰는 중… ${k + 1}/${total}` : '';
                 if (msg) $b.html(`<i class="fa-solid fa-spinner fa-spin"></i> ${msg}`);
             } }));
         if (!r) return;

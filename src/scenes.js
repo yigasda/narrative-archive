@@ -438,6 +438,14 @@ export const normalChangeHeads = t => String(t || '').replace(/^[ \t]*(?:#{1,6}[
 const STATE_RULES = /\n# \d+\. STATE and OPEN changes\n[\s\S]*?(?=\n# \d+\. )/;
 // …and without the lines on how to hand those lists over; the language and the finished ending stay (1.0.73)
 const LIST_OUTPUT = /(\n# 1\. Output\n)- \*\*Sections\*\* covering [^\n]*\n(?: {2}- [^\n]*\n)*/;
+// the built-in instruction for 원문 그대로 when STATE · OPEN are written once at the end (1.0.119): the STATE rules go, and
+// the output line asks for the sections alone. null for a template without both parts (it keeps writing its own lists)
+export const SECTIONS_ONLY_LINE = '- **Sections** covering #{{from}}–#{{to}} with no gap or overlap, and nothing else: STATE and OPEN are written afterwards.\n';
+export function sectionsOnly(text) {
+    const t = String(text || '');
+    if (!STATE_RULES.test(t) || !LIST_OUTPUT.test(t)) return null;
+    return t.replace(STATE_RULES, '').replace(LIST_OUTPUT, `$1${SECTIONS_ONLY_LINE}`);
+}
 // the compress instruction as <rules>: the raw log and STATE are sent apart from it
 export const rulesText = (p, from, to) => fillPrompt(p.text.replace(STATE_RULES, '').replace(LIST_OUTPUT, '$1'), { raw: '(given above in <raw_log>)', state: '(given above in <current_state>)', from: String(from), to: String(to), last_section: '', archive: '', recent: '' })
     .replace(/<raw_log[^>]*>\s*\(given above in <raw_log>\)\s*<\/raw_log>\s*/, '').replace(/<current_state>\s*\(given above in <current_state>\)\s*<\/current_state>\s*/, '');
@@ -539,30 +547,40 @@ export async function sceneCompress({ m, g, p, items, onStep = () => {}, memo = 
         doneTo = to;
     }
     if (!secs.length) return { text: '', dropped: 0, parts: chunks.length, done: 0, doneTo: null, error, grades: [] };
-    // STATE · OPEN once, from the new sections (not when a scene failed): change lists against the archive's, or, when it
-    // has none yet, the first blocks in full
+    // STATE · OPEN once, from the new sections (not when a scene failed)
     let changes = '';
     if (!error) {
         onStep(chunks.length, chunks.length, items[0].i, doneTo, 'state');
-        const notes = `${note ? `\n\n<work_note>\n${note}\n</work_note>` : ''}${langBlock(m.text)}`;
-        try {
-            if (tail) {
-                const out = await ask(stateModel(), `<current_state>\n${tail}\n</current_state>\n\n<new_sections>\n${secs.join('\n\n')}\n</new_sections>${notes}`, STATE_SYS);
-                changes = normalChangeHeads(String(out || '').replace(/^```[a-z]*\n?|```\s*$/g, '').trim());
-                const at = changes.search(/^# (STATE|OPEN) CHANGES/m);
-                changes = at >= 0 ? changes.slice(at) : '';
-                if (!changes) toastr.warning('STATE·OPEN 변경 목록을 못 읽었어요 · 섹션만 넣고, STATE는 그대로 남아요', '장면별 압축');
-            } else {
-                const out = await ask(stateModel(), `<new_sections>\n${secs.join('\n\n')}\n</new_sections>${notes}`, STATE_NEW_SYS.split('{{to}}').join(String(doneTo)));
-                const full = String(out || '').replace(/^```[a-z]*\n?|```\s*$/g, '').trim();
-                const at = full.search(/^# STATE\b/m);
-                changes = at >= 0 ? full.slice(at).trim() : '';
-                if (!changes) toastr.warning('STATE·OPEN을 못 읽었어요 · 섹션만 넣어요', '장면별 압축');
-            }
-        } catch (e) { console.error('[NarrativeArchive] state changes', e); toastr.warning(`STATE·OPEN을 못 받았어요 (${e?.message || e}) · 섹션만 넣고, STATE는 추가 창에서 그대로 남아요`, '장면별 압축'); }
+        changes = await stateFromSections({ m, secs, doneTo, where: '장면별 압축' });
     }
     const text = `${secs.join('\n\n')}${changes ? `\n\n---\n${changes}` : ''}`;
     return { text, dropped: 0, parts: chunks.length, done: secs.length, doneTo, error, grades: [], scenes: chunks.map(c => [c[0].i, c[c.length - 1].i]) };
+}
+
+// STATE · OPEN once, from sections just written: change lists against the archive's, or, when it has none yet, the first
+// blocks in full. '' when it could not be had (the sections go in alone and STATE stays as it was).
+// Both ways of compressing end on this (장면별 since 3.87, 원문 그대로 with the built-in instruction since 1.0.119)
+export async function stateFromSections({ m, secs, doneTo, where = '압축' }) {
+    const tail = splitTail(m.text)[1].trim();
+    const note = String(m.workNote || '').trim();
+    const notes = `${note ? `\n\n<work_note>\n${note}\n</work_note>` : ''}${langBlock(m.text)}`;
+    let changes = '';
+    try {
+        if (tail) {
+            const out = await ask(stateModel(), `<current_state>\n${tail}\n</current_state>\n\n<new_sections>\n${secs.join('\n\n')}\n</new_sections>${notes}`, STATE_SYS);
+            changes = normalChangeHeads(String(out || '').replace(/^```[a-z]*\n?|```\s*$/g, '').trim());
+            const at = changes.search(/^# (STATE|OPEN) CHANGES/m);
+            changes = at >= 0 ? changes.slice(at) : '';
+            if (!changes) toastr.warning('STATE·OPEN 변경 목록을 못 읽었어요 · 섹션만 넣고, STATE는 그대로 남아요', where);
+        } else {
+            const out = await ask(stateModel(), `<new_sections>\n${secs.join('\n\n')}\n</new_sections>${notes}`, STATE_NEW_SYS.split('{{to}}').join(String(doneTo)));
+            const full = String(out || '').replace(/^```[a-z]*\n?|```\s*$/g, '').trim();
+            const at = full.search(/^# STATE\b/m);
+            changes = at >= 0 ? full.slice(at).trim() : '';
+            if (!changes) toastr.warning('STATE·OPEN을 못 읽었어요 · 섹션만 넣어요', where);
+        }
+    } catch (e) { console.error('[NarrativeArchive] state changes', e); toastr.warning(`STATE·OPEN을 못 받았어요 (${e?.message || e}) · 섹션만 넣고, STATE는 추가 창에서 그대로 남아요`, where); }
+    return changes;
 }
 
 // 문체 예시: one or two sections the user picked as the voice to write in. Kept as text, so they stay put
