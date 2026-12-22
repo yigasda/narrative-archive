@@ -50,14 +50,20 @@ const NO_PREFILL = /\b400\b|must end with|user role|prefill|last message|assista
 export async function callConn(t, system, prompt, maxTokens, effort = '', force = false, keepSystem = false) {
     const text = `${system || ''}\n${turnsOf(prompt).map(x => x.content).join('\n')}`;
     if (PLAN_OPEN.test(text) && !t.noPrefill) {
-        try {
-            const out = String(await callConnOnce(t, system, [...turnsOf(prompt), { role: 'assistant', content: '<thinking>' }], maxTokens, effort, force, keepSystem) || '');
+        let out = '', err = null;
+        try { out = String(await callConnOnce(t, system, [...turnsOf(prompt), { role: 'assistant', content: '<thinking>' }], maxTokens, effort, force, keepSystem) || ''); }
+        catch (e) { err = e; }
+        if (!err && out.trim()) {
             // the block is closed and taken out as usual; a model that started over with its own block is not given two
-            return stripThink(/^\s*<thinking>/i.test(out) ? out : `<thinking>\n${out}`);
-        } catch (e) {
-            if (!NO_PREFILL.test(String(e?.message || e))) throw e;
-            t.noPrefill = true; saveGlobal();
+            const raw = /^\s*<thinking>/i.test(out) ? out : `<thinking>\n${out}`;
+            let got = stripThink(raw);
+            // the sections written inside the block (it was closed after them): they are kept, from the first heading on (1.0.84)
+            if (!got || /^<thinking>/i.test(got)) { const body = raw.replace(/<\/?thinking>/gi, ''), at = body.search(/^#{1,2} /m); got = at >= 0 ? body.slice(at).trim() : ''; }
+            if (got) return got;
         }
+        // refused (400), an empty answer, or a plan with no sections after it: this model is asked plainly from now on
+        if (err && !NO_PREFILL.test(String(err?.message || err)) && !/빈 응답/.test(String(err?.message || err))) throw err;
+        t.noPrefill = true; saveGlobal();
     }
     return stripThink(await callConnOnce(t, system, prompt, maxTokens, effort, force, keepSystem));
 }
