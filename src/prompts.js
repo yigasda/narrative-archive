@@ -174,7 +174,10 @@ Only what this stretch changes, one change per line under \`# STATE CHANGES\` an
 # 11. Before you write
 <check>
 Your answer, in this order:
-1. <thinking>…</thinking>: the plan. List the beats in order, a few words each; for each, what caused it and the line to quote if it has one. Notes only, under 1,000 tokens: do not draft the sections in it. The block is removed before the answer is used.
+1. <thinking>…</thinking>: the plan. Notes only, under 1,000 tokens: do not draft the sections in it. The block is removed before the answer is used. Fill these in:
+   1. Beats: [the moments that count, in order, a few words each]
+   2. Cause: [for each beat, what caused it]
+   3. Quotes: [for each beat, the line to quote if it has one]
 2. The sections. Nothing from the plan goes into them.
 
 - Sentences: each says one thing.
@@ -184,7 +187,7 @@ Your answer, in this order:
 - **NO -ING OR -ED OPENERS. NO EM DASHES. NO QUOTES IN PARENTHESES.**
 - **EACH BEAT KEEPS ITS BEST LINE IN QUOTES, THREE AT MOST**, if anyone speaks in it. Retell the talk around it.
 </check>`;
-export const OLD_SHORT_HASHES = new Set(['wacva6', '1dujwap', '1ymlt0d', '12u55mu', 'piwj64', '1ddsmk2', '181lrhh', '15nr83k', 'ls4btq', '6gnt7i', 'rrnw96', '1vh2rfu', '1abmqas', 'dmjw64', '1g8zlmm', 'kt86gu', '1wgqho8', '8oyiri', '1logend', 'jb5n1n', 'athp1', 'rr3tiv', '716vjt', 'dgcmga', '1k502cb', 'zunz28', 'q79rmx', '5gk0n6', '1g8eiz0', 'w11ipi', 'oexayn', 'io91ok', 'g3k9x8', '121qql8', '9w6zsw', '1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
+export const OLD_SHORT_HASHES = new Set(['17uqfi6', 'wacva6', '1dujwap', '1ymlt0d', '12u55mu', 'piwj64', '1ddsmk2', '181lrhh', '15nr83k', 'ls4btq', '6gnt7i', 'rrnw96', '1vh2rfu', '1abmqas', 'dmjw64', '1g8zlmm', 'kt86gu', '1wgqho8', '8oyiri', '1logend', 'jb5n1n', 'athp1', 'rr3tiv', '716vjt', 'dgcmga', '1k502cb', 'zunz28', 'q79rmx', '5gk0n6', '1g8eiz0', 'w11ipi', 'oexayn', 'io91ok', 'g3k9x8', '121qql8', '9w6zsw', '1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
 export const BUILTIN_PROMPTS = new Set(['short']);
 const BUILTIN_TEXT = { short: () => SHORT_PROMPT };
 // 기본 (정리본) as it shipped in 3.84.0–3.86.x, before it became 기본 itself: an untouched copy is taken out
