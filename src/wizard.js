@@ -302,6 +302,9 @@ export async function quickCompress() {
     }
     let { items, raw } = rangeRaw(c, g, from, to, gapTo);
     if (!raw) return toastr.info('이 범위에 메시지가 없어요.', '한 번에 압축');
+    // messages hidden at the end are not sent: the range shown and checked stops at the last one that is (1.0.95)
+    const askedTo = to;
+    if (items[items.length - 1].i < to) to = items[items.length - 1].i;
     const p = g.prompts.find(x => x.id === g.wizPrompt) || activePrompt(g);
     const au = auOf(m);
     // left in the chat file by older versions (2단계's progress and saved list)
@@ -359,7 +362,7 @@ export async function quickCompress() {
         <label class="checkbox_label na_qc_check"><input type="checkbox" class="na_qc_grade" ${g.quickGrade ? 'checked' : ''}><span>원문 대조도 같이<small>${esc(short(aiLabel()))}가 원문과 맞춰 봐요 · 비용 추가</small></span></label>
         <details class="na_qc_more"><summary>자세히 · 모델, 지시문${scenes ? ', 장면 나누기' : ''}</summary>
         <div class="na_qc_rows">${rows.join('')}</div>
-        ${to < last ? `<small class="na_qc_note">마지막 ${last - to}개(${last === to + 1 ? `#${last}` : `#${to + 1}–#${last}`})는 지금 장면이라 남겨요</small>` : ''}
+        ${askedTo < last ? `<small class="na_qc_note">마지막 ${last - askedTo}개(${last === askedTo + 1 ? `#${last}` : `#${askedTo + 1}–#${last}`})는 지금 장면이라 남겨요</small>` : ''}
         ${scenes ? `<label class="na_qc_sclabel">장면 나누기 <small>한 줄에 장면 하나 · 앞 번호(시작)에서 나눠요 · 줄을 추가하면 나누고, 중간 줄을 지우면 앞 장면에 합쳐요 · 뒤쪽 줄을 지우면 마지막 줄의 끝 번호까지만 압축해요</small></label>
         <textarea class="text_pole na_qc_scenes" rows="${Math.min(10, Math.max(3, n))}" spellcheck="false">${esc(sceneLines)}</textarea>` : ''}
         </details>

@@ -763,6 +763,8 @@ async function setup() {
     if (after >= last || to < from) { toastr.info('압축할 메시지가 없어요.', '압축 작업실'); return false; }
     let { items } = rangeRaw(c, g, from, to, keepUpTo);
     if (!items.length) { toastr.info('이 범위에 메시지가 없어요.', '압축 작업실'); return false; }
+    // messages hidden at the end are not sent: the range shown stops at the last one that is (1.0.95)
+    if (items[items.length - 1].i < to) to = items[items.length - 1].i;
     let list = null, notes = new Map(), by = 'ai';
     // 개발자 모드 · 장면 목록: the list put in by hand is used as it is, and nothing is read
     const pasted = pastedScenes(m), got = pasted ? scenesFromPasted(items, pasted) : null;
