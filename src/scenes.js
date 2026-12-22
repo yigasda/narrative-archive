@@ -240,9 +240,10 @@ export function answerBlocks(out) {
     return blocks.filter(x => x.bullets.length);
 }
 
-const SCENE_ASK = (from, to, prefix) => `[THIS REQUEST]
+// cuts: <rules> already say where a section turns, so the list is not said twice; a prompt of the user's own gets it here
+export const SCENE_ASK = (from, to, prefix, cuts = false) => `[THIS REQUEST]
 Write the section for #${from}–#${to}, the raw log in <raw_log>, following <rules> (ignore what they say about output parts, change lists, scene lists and section counts: here you write the section for this scene and nothing else).
-- ONE section: this scene was already cut where the story turns. Write TWO only when the story clearly turns to something else inside it (a new scene opens in another time or place, an arrival or a leaving changes the situation, the mood flips, a conflict breaks out or settles, a decision is made, a secret comes out). What decides is what happens, not how much time has passed. The first then covers #${from} up to the turn and the second from the turn to #${to}, with no gap.
+- ONE section: this scene was already cut where the story turns. Write TWO only when the story clearly turns to something else inside it${cuts ? ', as <rules> describe a section' : ' (a new scene opens in another time or place, an arrival or a leaving changes the situation, the mood flips, a conflict breaks out or settles, a decision is made, a secret comes out). What decides is what happens, not how much time has passed'}. The first then covers #${from} up to the turn and the second from the turn to #${to}, with no gap.
 - <previous_section> is already written and ends right before #${from}: do not repeat its events; carry on from where it stops.
 - <recent_archive> and <current_state> are context only: nothing in them goes into this section unless <raw_log> shows it happening.
 - <style_sample>, when present, is the voice to write in: how long its sentences run, how it quotes, how it names feelings. Take its voice, never its events or its length.
@@ -423,10 +424,12 @@ Nothing else.`;
 // a change list as models write its heading ("## STATE CHANGES", "**STATE CHANGES**", "STATE CHANGES:"), made "# STATE CHANGES"
 export const normalChangeHeads = t => String(t || '').replace(/^[ \t]*(?:#{1,6}[ \t]*)?\**[ \t]*(STATE|OPEN)[ \t]+CHANGES[ \t]*\**[ \t]*:?[ \t]*\**[ \t]*$/gim, (_, k) => `# ${k.toUpperCase()} CHANGES`);
 
-// 기본's "# 9. STATE and OPEN changes": 장면별 and 작업실 ask for those lists on their own (STATE_SYS), so a scene goes without it (1.0.26)
+// 기본's "# 10. STATE and OPEN changes": 장면별 and 작업실 ask for those lists on their own (STATE_SYS), so a scene goes without it (1.0.26)
 const STATE_RULES = /\n# \d+\. STATE and OPEN changes\n[\s\S]*?(?=\n# \d+\. )/;
+// …and without the lines on how to hand those lists over; the language and the finished ending stay (1.0.73)
+const LIST_OUTPUT = /(\n# 1\. Output\n)- \*\*Sections\*\* covering [^\n]*\n(?: {2}- [^\n]*\n)*/;
 // the compress instruction as <rules>: the raw log and STATE are sent apart from it
-export const rulesText = (p, from, to) => fillPrompt(p.text.replace(STATE_RULES, ''), { raw: '(given above in <raw_log>)', state: '(given above in <current_state>)', from: String(from), to: String(to), last_section: '', archive: '', recent: '' })
+export const rulesText = (p, from, to) => fillPrompt(p.text.replace(STATE_RULES, '').replace(LIST_OUTPUT, '$1'), { raw: '(given above in <raw_log>)', state: '(given above in <current_state>)', from: String(from), to: String(to), last_section: '', archive: '', recent: '' })
     .replace(/<raw_log[^>]*>\s*\(given above in <raw_log>\)\s*<\/raw_log>\s*/, '').replace(/<current_state>\s*\(given above in <current_state>\)\s*<\/current_state>\s*/, '');
 
 // the rules without their closing "# N. Before you write" section, and that section ('' when the template has none)
@@ -460,7 +463,7 @@ export async function sceneCompress({ m, g, p, items, onStep = () => {}, memo = 
         const sys = rulesInSystem() ? rules : '';
         // the order of a story preset: the rules first, then the context, the raw log near the end, then the request and the check
         const lore = await loreBlock(formatExtract(part, g));
-        const prompt = `${sys ? '[The rules for this job are in the system message. Follow them.]' : `<rules>\n${rules}\n</rules>`}${au.on ? `\n\n${auBlock(m).trim()}` : ''}\n\n<previous_section>\n${prev || '(none: this is the start of the archive)'}\n</previous_section>\n\n<recent_archive>\n${recentFor(k) || '(none)'}\n</recent_archive>${styleBlock(m)}\n\n<current_state>\n${tail || '(none)'}\n</current_state>${note ? `\n\n<work_note>\n${note}\n</work_note>` : ''}${lore}\n\n<raw_log range="#${from}–#${to}">\n${formatExtract(part, g)}\n</raw_log>${memoBlock(memo)}${langBlock(m.text, { tail: false })}\n\n${SCENE_ASK(from, to, prefix)}${check ? `\n\n${check}` : ''}`;
+        const prompt = `${sys ? '[The rules for this job are in the system message. Follow them.]' : `<rules>\n${rules}\n</rules>`}${au.on ? `\n\n${auBlock(m).trim()}` : ''}\n\n<previous_section>\n${prev || '(none: this is the start of the archive)'}\n</previous_section>\n\n<recent_archive>\n${recentFor(k) || '(none)'}\n</recent_archive>${styleBlock(m)}\n\n<current_state>\n${tail || '(none)'}\n</current_state>${note ? `\n\n<work_note>\n${note}\n</work_note>` : ''}${lore}\n\n<raw_log range="#${from}–#${to}">\n${formatExtract(part, g)}\n</raw_log>${memoBlock(memo)}${langBlock(m.text, { tail: false })}\n\n${SCENE_ASK(from, to, prefix, /Start a new one only where the story turns to something else:/.test(rules))}${check ? `\n\n${check}` : ''}`;
         let got;
         try { got = parseSceneAnswer(await ask(sceneModel(), prompt, sys, SECTION_GUARD, !!sys), from, to); }
         catch (e) { error = e; break; }

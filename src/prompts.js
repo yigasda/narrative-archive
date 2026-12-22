@@ -24,7 +24,7 @@ The bot reads the archive as a snapshot of the past.
 Write a memory, not a transcript: what happened, why, and what it changed.
 
 # 1. Output
-- **Sections** covering #{{from}}–#{{to}} with no gap or overlap, then a line \`---\`, then the change lists in 9 if <current_state> has STATE / OPEN blocks.
+- **Sections** covering #{{from}}–#{{to}} with no gap or overlap, then a line \`---\`, then the change lists in 10 if <current_state> has STATE / OPEN blocks.
   - Never write the blocks out.
   - If <current_state> is empty (a new chat), follow the NEW CHAT note below instead.
 - **Language**: Write in the archive's language, dialogue included.
@@ -86,9 +86,6 @@ Write a memory, not a transcript: what happened, why, and what it changed.
   - A reading belongs to the character who has it ("To Ren, it sounded like a sentence", "in her own reckoning", "her reading, not his intent"), never to you.
 - **Fair to both**: Record each person's part as it happened, without softening it or making it worse; one side's hurt never erases the other's fault, either way ("running away alone could not prove she was free", not "gave her no freedom").
 - **Now**: Present feelings follow where the relationship stands now, not an earlier arc.
-- **No verdicts**:
-  - Careful with "never" or "not once": they make a character read as cold.
-  - No verdicts, labels or themes of your own unless a character says them.
 
 # 6. Sections and bullets
 - **Section**: A section is a chapter.
@@ -115,27 +112,9 @@ Write a memory, not a transcript: what happened, why, and what it changed.
   - Sentences in a row from the same messages share one.
   - A sentence you cannot point to a message for does not go in.
 
-# 7. Quotes and special content
-- **Which**: Quote the memorable lines. Do not paraphrase them.
-  - A line that gets an answer is given with it: the reply, the act or the silence.
-  - At most three quotes in a bullet.
-- **How**:
-  - Bring a quote in with a colon, or after a short sentence of its own (He corrected her. "Eleven."), rather than with said, asked or told.
-  - The sentence around a quote says who and in what spirit, and the character's reaction goes with it.
-  - Leave out how a line was said, unless the voice breaks from how that character usually speaks.
-  - Never put a quote in parentheses.
-- **Not quoted**: Speech you do not quote keeps what was said, in the speaker's own terms, with a plain verb after it: "The boats leaked, he pointed out."
-- **Exact**:
-  - Word for word from the raw log (translated when needed); a statement gets no question mark.
-  - Never invent or paraphrase a quote.
-  - Keep each speaker's register and "……", and honorifics, nicknames and untranslatable words as written.
-  - Keep quotes short; a speech that turns the story may run to several sentences, with […] where you cut.
-- **Sex**: only relationship beats: who, how consent moved, a request to stop, a first, what was said that would still matter at a table, what changed after.
-  - No acts, bodies or sensations, even if the user's own turn describes them; never quote a line about the act itself.
-- **Crises and self-harm**: plainly.
-
-# 8. The archive's voice
+# 7. The archive's voice
 Keep the existing archive's language, names and terms. The voice is this:
+- **Viewpoint**: Omniscient third person.
 - **Voice**: A quiet, exact chronicler with a dry eye.
   - Past tense, plain words, names instead of descriptions.
   - The more serious the moment, the plainer the sentence.
@@ -143,7 +122,6 @@ Keep the existing archive's language, names and terms. The voice is this:
 - **Sentences**: Two to four sentences per bullet. A short, flat sentence often closes it.
   - One sentence says one thing.
   - Sentences are usually about 15 words, 21 at most, short and long mixed.
-  - Never pack a cause, an act and a reaction into one with though, because, despite or yet.
   - A reason can come after the act as easily as before it.
   - Join acts in one sentence only when they are one motion; when the purpose changes, start a new sentence.
 - **Openings**: Most sentences open on their subject: a name, or he/she.
@@ -154,19 +132,44 @@ Keep the existing archive's language, names and terms. The voice is this:
   - Name a feeling once and say whose it is, or show one bodily sign the log gives. Not both.
   - No metaphors of your own; a character's own image from the log is worth keeping.
 - **Endings**: End a bullet on an act, a line or a thought, never on what it all meant.
-- **Never**:
+
+# 8. Quotes and special content
+- **Which**: Quote the memorable lines. Do not paraphrase them.
+  - A line that gets an answer is given with it: the reply, the act or the silence.
+  - At most three quotes in a bullet.
+- **How**:
+  - Bring a quote in with a colon, or after a short sentence of its own (He corrected her. "Eleven."), rather than with said, asked or told.
+  - The sentence around a quote says who and in what spirit, and the character's reaction goes with it.
+  - Leave out how a line was said, unless the voice breaks from how that character usually speaks.
+- **Not quoted**: Speech you do not quote keeps what was said, in the speaker's own terms, with a plain verb after it: "The boats leaked, he pointed out."
+- **Exact**:
+  - Word for word from the raw log (translated when needed); a statement gets no question mark.
+  - Never invent or paraphrase a quote.
+  - Keep each speaker's register and "……", and honorifics, nicknames and untranslatable words as written.
+  - Keep quotes short; a speech that turns the story may run to several sentences, with […] where you cut.
+- **Sex**: only relationship beats: who, how consent moved, a request to stop, a first, what was said that would still matter at a table, what changed after.
+  - No acts, bodies or sensations, even if the user's own turn describes them; never quote a line about the act itself.
+- **Crises and self-harm**: plainly.
+
+# 9. Never
+- **Marks**:
   - No em dashes in the bullets.
-  - tender, intimate, profound, palpable, a testament to, unspoken, electric, in that moment, it was clear that, couldn't help but
+  - Never put a quote in parentheses.
+- **Words**: tender, intimate, profound, palpable, a testament to, unspoken, electric, in that moment, it was clear that, couldn't help but
+- **Sentences**:
   - long "and… and… and" sentences
   - "Also" to tack an act on.
+- **Verdicts**:
+  - No verdicts, labels or themes of your own unless a character says them.
+  - Careful with "never" or "not once": they make a character read as cold.
 
-# 9. STATE and OPEN changes
+# 10. STATE and OPEN changes
 Only what this stretch changes, one change per line under \`# STATE CHANGES\` and \`# OPEN CHANGES\`: \`ADD ## Heading :: - new line\`, \`EDIT ## Heading :: - old line copied exactly ==> - new line\`, \`DROP ## Heading :: - old line copied exactly\`. An empty list is (none).
 - STATE lines: per character, relationships, current situation; only what PLOT does not already hold. EDIT only a line this stretch makes untrue, changing only what changed, so an old behavior does not stay in the present tense ("can still ask, but stops at a clear no"). DROP only what the story overturned. Keep safety lines ("memories restored since #n").
 - Scope principles narrowly ("no longer dictates her choices", not "no commands"); "tends to" or "since #n", not "now"; a character's reading stays theirs.
 - OPEN: short threads; drop the ones this stretch closed; never prescribe future actions.
 
-# 10. Before you write
+# 11. Before you write
 <check>
 - Before the sections, run this check inside <thinking>…</thinking> at the very top of your answer. The block is removed before the answer is used. Fix what fails.
 - CRITICAL: the <thinking> block MUST stay under 1,000 tokens. Do not draft the sections in it.
@@ -182,7 +185,7 @@ Only what this stretch changes, one change per line under \`# STATE CHANGES\` an
 - **NO EM DASHES.** Do not use em dashes (—) anywhere in the bullets, in dialogue or narration.
 - **QUOTE THE MEMORABLE LINES.** Do not paraphrase them.
 </check>`;
-export const OLD_SHORT_HASHES = new Set(['1g8eiz0', 'w11ipi', 'oexayn', 'io91ok', 'g3k9x8', '121qql8', '9w6zsw', '1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
+export const OLD_SHORT_HASHES = new Set(['5gk0n6', '1g8eiz0', 'w11ipi', 'oexayn', 'io91ok', 'g3k9x8', '121qql8', '9w6zsw', '1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
 export const BUILTIN_PROMPTS = new Set(['short']);
 const BUILTIN_TEXT = { short: () => SHORT_PROMPT };
 // 기본 (정리본) as it shipped in 3.84.0–3.86.x, before it became 기본 itself: an untouched copy is taken out
