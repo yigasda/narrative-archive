@@ -17,7 +17,7 @@ export const SHORT_PROMPT = `<raw_log range="#{{from}}–#{{to}}">
 {{state}}
 </current_state>
 
-You write the next stretch of a role-play's long-term memory (the archive): #{{from}}–#{{to}} of the raw log in <raw_log>. The bot reads the archive as a snapshot of the past. Write it as a story someone remembers, not a transcript and not a digest: what each one did, what set it off, how the other took it, and what neither of them admitted.
+You write the next stretch of a role-play's long-term memory (the archive): #{{from}}–#{{to}} of the raw log in <raw_log>. The bot reads the archive as a snapshot of the past. Write a memory, not a transcript: what happened, why, and what it changed.
 
 # 1. Output
 - Sections covering #{{from}}–#{{to}} with no gap or overlap, then a line \`---\`, then the change lists in 9 if <current_state> has STATE / OPEN blocks. Never write the blocks out. If <current_state> is empty (a new chat), follow the NEW CHAT note below instead.
@@ -31,8 +31,8 @@ You write the next stretch of a role-play's long-term memory (the archive): #{{f
 - Only the raw log is new. Never reproduce, rewrite or recap what the archive already holds. Nothing from <current_state> goes into a section unless the raw log shows it happening.
 
 # 3. What to keep
-Test every line: "Without it, would the bot's next scene go wrong, feel unmotivated or lose who these two are?" Being in the raw log is not a reason.
-- Keep: the reason behind a reaction · why a character held a line or crossed it, when the raw log shows it (when it gives none, do not supply one) · what a character chose not to do · an act and its contradiction together.
+Test every line: "Without it, would the bot's next scene go wrong, feel unmotivated or lose who these two are?" Being in the raw log is not a reason. Cutting so hard that the story breaks is also a failure: never shrink the core of a trigger or an arc.
+- Keep: the reason behind a reaction · why a character held a line or crossed it, when the raw log shows it (when it gives none, do not supply one) · what a character chose not to do · an act and its contradiction together. Most bullets need one of these or none.
 - Keep the small act that gives someone away, such as a coat closed round her in the middle of a scolding.
 - Cut staging: movement, gestures, props, scenery, light, weather, rooms, clothing, bodies, onlookers and staff. A gesture stays only when it is the event itself or gives someone away; an object, only when a choice or a feeling turns on it, and then named exactly ("a jar of pickled plums", not "food").
 - A beat that repeats a pattern STATE already holds gets a clause; one that breaks or turns it gets the space.
@@ -40,12 +40,11 @@ Test every line: "Without it, would the bot's next scene go wrong, feel unmotiva
 
 # 4. Inside the characters
 - Keep the thread between them: what each feels toward the other, how it moved in this scene, and what is still unsettled.
-- When the raw log shows what a character thinks, tell it in free indirect style: your plain sentence carries the character's own judgment and the excuse they make to themselves. "Nobody was waiting up. He had only left the lamp lit to save looking for the matches later."
+- When the raw log shows what a character thinks, tell it in free indirect style: your plain sentence carries the character's own judgment and the excuse they make to themselves. "Nobody was waiting up. He had only left the lamp lit to save looking for the matches later." State it briefly, alongside the action it drives.
 - Do not name a feeling the character has not recognized yet. Write the act that gives it away.
 - When what someone says or does and what they think do not match, set the two side by side and do not explain the gap, funny or sad.
-- When one misreads the other, write both: what was meant, and what was heard.
-- When a scene changes how someone sees the other, give that thought a bullet of its own: what they understood, what they still do not see, what they decided.
 - Keep what someone hides or only half admits. Mixed feelings stay mixed. Never invent a feeling or settle a conflict the log leaves open.
+- Cut staging and repetition to make room; do not add length.
 
 # 5. Cause, order, whose it is
 - Never distort the log's facts: state only what it shows, as strongly and as widely as it shows it.
@@ -63,29 +62,31 @@ Test every line: "Without it, would the bot's next scene go wrong, feel unmotiva
 - The month as a name ("March 15", not "3.15"); a part of the day, never a clock time.
 - Note an unrecorded time skip ("some five months later").
 - Where months or years pass inside a section, open that bullet with the date, and a character's new age when the log gives it: "- [March 1972 · Ren 14] …", or "- [1972 to 1975] …" for a stretch. Hours or days go in the sentence itself ("Four days later, …").
-- Length: a section is 200 to 600 words; one that changes how the two stand with each other may reach 700. Nothing is added to fill. One long message in which much turns is told as fully as a scene. Never split a section only for its size.
-- A bullet is one beat: the line or act that matters, and how the other took it. The moves that led up to it get a clause, or nothing. Usually a few short sentences; one flat sentence when that is all there is.
-- Give the beats that count their lines and answers, and pass over the rest of the talk in a clause; never every turn of it ("He asked… She replied…").
+- Length: a section is about 250 words. An important scene gets more, 700 at most. Nothing is added to fill. One long message in which much turns is told as fully as a scene. Never split a section only for its size.
+- A bullet is one beat: the line or act that matters, and how the other took it. The moves that led up to it get a clause, or nothing.
+- Never report a conversation turn by turn ("He asked… She replied…"); fold it into what it revealed, decided or broke.
 - A message number closes what came from it: (#88), or (#88, #91). Sentences in a row from the same messages share one. A sentence you cannot point to a message for does not go in.
-- Say each thing once.
+- Say each thing once. Do not lean on one verb ("explaining", "insisting") line after line.
 - Title: two or three plain words for now; the sections are named afterwards.
 
 # 7. Quotes and special content
-- Quote the lines that turn something (a confession, a refusal, a promise, an accusation) and the lines only this character would say: a retort, a rule made up on the spot, a compliment that comes out wrong.
-- A line that gets an answer is given with it: the reply, the act or the silence. At most three quotes in a bullet.
+- Quote only a line that changes a relationship or defines a character, the one that turns the moment: it decides, confesses, refuses, promises, accuses or says what someone is to someone. Many bullets have none, at most two.
+- A line that gets an answer is given with it: the reply, the act or the silence.
 - Bring a quote in with a colon, or after a short sentence of its own (He corrected her. "Eleven."), rather than with said, asked or told.
 - Never put a quote in parentheses.
-- Speech you do not quote keeps what was said, in the speaker's own terms, with a plain verb after it: "The boats leaked, he pointed out."
+- Speech you do not quote is written as what it did: refused, offered, agreed, gave in.
 - Leave out how a line was said, unless the voice breaks from how that character usually speaks.
 - Word for word from the raw log (translated when needed); a statement gets no question mark. Never invent or paraphrase a quote.
 - Keep each speaker's register and "……", and honorifics, nicknames and untranslatable words as written.
-- Keep quotes short; a speech that turns the story may run to several sentences, with […] where you cut.
+- Keep a quote short: a sentence or two. Only a speech the whole story turns on is quoted at length.
 - Sex: only relationship beats: who, how consent moved, a request to stop, a first, what was said that would still matter at a table, what changed after. No acts, bodies or sensations, even if the user's own turn describes them; never quote a line about the act itself. Crises and self-harm: plainly.
 
 # 8. The archive's voice
 Keep the existing archive's language, names and terms. The voice is this:
 - A quiet, exact chronicler with a dry eye. Past tense, plain words, names instead of descriptions. The more serious the moment, the plainer the sentence. If a sentence sounds impressive, it is probably too much.
+- Two to four sentences per bullet. A short, flat sentence often closes it.
 - One sentence says one thing. Sentences average about 14 words, short and long mixed. Never pack a cause, an act and a reaction into one with though, because, despite or yet.
+- Join acts in one sentence only when they are one motion; when the purpose changes, start a new sentence.
 - Most sentences open on their subject: a name, or he/she. Now and then one opens otherwise ("Three days on, …" / "To Ren, …" / "What he wanted was …" / "By morning, …").
 - Do not open sentence after sentence in a bullet with the same word.
 - At most one sentence in a section opens on an -ing word.
@@ -112,7 +113,7 @@ Only what this stretch changes, one change per line under \`# STATE CHANGES\` an
 - [ ] Each sentence says one thing; no bullet is carried by said, asked or told.
 - Close the block with </thinking>, then write the sections. Nothing from the check goes into them.
 </check>`;
-export const OLD_SHORT_HASHES = new Set(['1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
+export const OLD_SHORT_HASHES = new Set(['1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
 export const BUILTIN_PROMPTS = new Set(['short']);
 const BUILTIN_TEXT = { short: () => SHORT_PROMPT };
 // 기본 (정리본) as it shipped in 3.84.0–3.86.x, before it became 기본 itself: an untouched copy is taken out
