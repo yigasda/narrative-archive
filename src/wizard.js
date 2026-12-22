@@ -30,6 +30,7 @@ Check a SUMMARY of a role-play log against the RAW LOG it was made from, so noth
 YOU GET
 - RAW LOG: the original messages. Each starts with its number in brackets, like [512], and the speaker's name.
 - SUMMARY: section blocks ("## #from–#to — title" with bullet points). It may end with STATE and OPEN blocks.
+- BEFORE (sometimes): the section just before the SUMMARY, with the messages it was made from. It is there to read, not to check.
 
 HOW TO WORK
 Step 1. Read the whole RAW LOG, to the last message.
@@ -57,6 +58,7 @@ DO NOT REPORT
 - the summary being shorter than the log: shortening is its job
 - STATE and OPEN facts that come from before this log (they carry over from the archive); only check what they say about events in this log
 - a 지어냄 you are not sure about after reading the log again
+- anything in BEFORE, and a name, object or fact the SUMMARY carries over from BEFORE (a "plum tart" named there and only called "the pastry" in the RAW LOG is not wrong)
 
 OUTPUT: Korean, one bullet per problem, most serious first, exactly like this
 - 지어냄: <what is wrong> (#<message number>)
@@ -269,10 +271,15 @@ export async function compressDraft(args) {
 // stretch named a problem or two and let the rest go; a section's own request can also be run again when it fails.
 // → [{ key: '0-21', from, to, title, text (the verdict, or the error), error }]
 export const gradeBlocks = text => rangedBlocks(splitTail(String(text || ''))[0]).map(b => { const [a, z] = b.key.split('-').map(Number); return { key: b.key, from: Math.min(a, z), to: Math.max(a, z), title: b.head.replace(/^##\s+/, '').trim(), section: b.text }; });
-export async function gradeSection(c, g, b) {
-    const raw = rangeRaw(c, { ...g, skipHidden: false }, b.from, Math.min(b.to, (c.chat?.length || 0) - 1)).raw;
+// prev: the section just before b (a gradeBlocks entry) — its summary and its messages go along as BEFORE, so that what b
+// carries over from it (an object named there, a name) is not taken for made up (1.0.99)
+export async function gradeSection(c, g, b, prev = null) {
+    const last = (c.chat?.length || 0) - 1;
+    const raw = rangeRaw(c, { ...g, skipHidden: false }, b.from, Math.min(b.to, last)).raw;
+    const prevRaw = prev ? rangeRaw(c, { ...g, skipHidden: false }, prev.from, Math.min(prev.to, last)).raw : '';
+    const before = prevRaw ? `[BEFORE]\n${prev.section}\n\n${prevRaw}\n\n` : '';
     if (!raw) return { key: b.key, from: b.from, to: b.to, title: b.title, text: `#${b.from}–#${b.to} 원문이 이 채팅에 없습니다.`, error: true };
-    try { return { key: b.key, from: b.from, to: b.to, title: b.title, text: String(await askAI(`[RAW LOG]\n${raw}\n\n[SUMMARY]\n${b.section}`, { system: AI_SYS_GRADE, maxTokens: 6000 }) || '').trim(), error: false }; }
+    try { return { key: b.key, from: b.from, to: b.to, title: b.title, text: String(await askAI(`${before}[RAW LOG]\n${raw}\n\n[SUMMARY]\n${b.section}`, { system: AI_SYS_GRADE, maxTokens: 6000 }) || '').trim(), error: false }; }
     catch (e) { return { key: b.key, from: b.from, to: b.to, title: b.title, text: String(e?.message || e), error: true }; }
 }
 // only: keys to grade (the rest keep what `have` holds for them). onStep(done, total)
@@ -280,7 +287,7 @@ export async function gradeSections(c, g, text, { only = null, have = [], onStep
     const blocks = gradeBlocks(text), old = new Map(have.map(x => [x.key, x]));
     const todo = blocks.filter(b => !only || only.includes(b.key));
     const got = new Map();
-    for (const [k, b] of todo.entries()) { onStep(k, todo.length); got.set(b.key, await gradeSection(c, g, b)); }
+    for (const [k, b] of todo.entries()) { onStep(k, todo.length); got.set(b.key, await gradeSection(c, g, b, blocks[blocks.indexOf(b) - 1] || null)); }
     return blocks.map(b => got.get(b.key) || old.get(b.key)).filter(Boolean);
 }
 export const gradeClean = x => !x.error && /^\s*문제 없음\.?\s*$/.test(x.text);
