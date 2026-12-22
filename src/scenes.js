@@ -471,8 +471,8 @@ export const weightOf = note => { const w = (String(note || '').match(/^[\s*_]*[
 export const markedWeight = note => (/^[\s*_]*[[(]\s*(minor|usual|major)\s*[\])]/i.test(String(note || '')) ? weightOf(note) : '');
 // the last lines a scene's request ends on: this scene's own length, not three to choose from
 export const WEIGHT_LINE = {
-    minor: 'THIS SCENE IS MINOR: ABOUT 100 TO 150 WORDS.',
-    usual: 'THIS SCENE IS A USUAL ONE: ABOUT 250 WORDS.',
+    minor: 'THIS SCENE IS MINOR: ABOUT 140 WORDS.',
+    usual: 'THIS SCENE IS A USUAL ONE: ABOUT 300 WORDS.',
     major: 'THIS SCENE IS NARRATIVELY IMPORTANT: ABOUT 450 WORDS, UP TO 800.',
 };
 // the instruction's closing part for one scene. A scene the user marked in the list gets its own length in place of the
@@ -481,7 +481,8 @@ const LENGTH_LINE = /^- \*\*THIS IS A SUMMARY FOR THE ARCHIVE\.[^\n]*$/m;
 export function weighCheck(check, weight = '') {
     const t = String(check || '');
     if (!LENGTH_LINE.test(t) || !WEIGHTS.includes(weight)) return t;
-    return t.replace(LENGTH_LINE, `- **THIS IS A SUMMARY FOR THE ARCHIVE. ${WEIGHT_LINE[weight]}** That is a ceiling, not something to fill.`);
+    // the plan's own Length slot goes with it: the length is given, not picked (1.0.122)
+    return t.replace(LENGTH_LINE, `- **THIS IS A SUMMARY FOR THE ARCHIVE. ${WEIGHT_LINE[weight]}** That is a ceiling, not something to fill.`).replace(/^ {3}\d+\. Length: \[[^\n]*\]\n/m, '');
 }
 // the count line a scene's answer opens with ("BEATS: 9") → { beats (null when it has none), text (the answer without that line) }
 export function takeBeats(out) {
