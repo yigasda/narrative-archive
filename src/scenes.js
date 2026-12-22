@@ -265,7 +265,7 @@ YOU GET
 STEPS
 1. Read to the end.
 2. A new scene starts where the story turns: time or place changes, the mood flips, a conflict breaks out or settles, someone arrives or leaves, a decision is made, a secret comes out. Another room during the same visit is not a change of place. Not every exchange: a scene usually runs 10–40 messages, and a shorter one is rare unless time jumps.
-3. Where months or years pass, or what happened is undone and the story returns to an earlier moment, a new scene always starts, even one message long: put "!" right after its number.
+3. Months or years told in passing are a scene of their own: put "!" right after its number. Put "!" too where what happened is undone and the story returns to an earlier moment. Days or weeks later, step 2 decides as usual.
 4. When a change begins with a user's message, the scene starts at that message.
 5. Sex is cut like any other scene, wherever the relationship turns. Its line names no act.
 6. A scene far longer than the rest is cut once where it turns most, sex included.
