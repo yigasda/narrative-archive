@@ -91,7 +91,7 @@ Keep the existing archive's language, names and terms. The voice is this:
 - Do not open sentence after sentence in a bullet with the same word.
 - At most one sentence in a section opens on an -ing word.
 - Name a feeling once and say whose it is, or show one bodily sign the log gives. Not both. No metaphors of your own; a character's own image from the log is worth keeping.
-- At most one em dash in a section.
+- No em dashes in the bullets.
 - End a bullet on an act, a line or a thought, never on what it all meant.
 - Never: tender, intimate, profound, palpable, a testament to, unspoken, electric, in that moment, it was clear that, couldn't help but · long "and… and… and" sentences · "Also" to tack an act on.
 
@@ -108,12 +108,13 @@ Only what this stretch changes, one change per line under \`# STATE CHANGES\` an
 - [ ] Beats: none that counts is missing.
 - [ ] Cut: no movement is left that only carries the scene, and nothing is there to fill.
 - [ ] Facts: nothing is stronger or more than the log shows; what it leaves open stays open. Every reading has its owner.
-- [ ] Sentences: each says one thing. At most one -ing opener and one em dash in a section; no bullet is carried by said, asked or told.
+- [ ] Sentences: each says one thing. At most one -ing opener in a section; no bullet is carried by said, asked or told.
 - Close the block with </thinking>, then write the sections. Nothing from the check goes into them.
 - **A SECTION IS USUALLY ABOUT 250 WORDS.** An important scene: 700 at most.
 - **A SENTENCE IS USUALLY ABOUT 15 WORDS.** 21 at most.
+- **NO EM DASHES.** Do not use em dashes (—) anywhere in the bullets, in dialogue or narration.
 </check>`;
-export const OLD_SHORT_HASHES = new Set(['1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
+export const OLD_SHORT_HASHES = new Set(['9w6zsw', '1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
 export const BUILTIN_PROMPTS = new Set(['short']);
 const BUILTIN_TEXT = { short: () => SHORT_PROMPT };
 // 기본 (정리본) as it shipped in 3.84.0–3.86.x, before it became 기본 itself: an untouched copy is taken out
