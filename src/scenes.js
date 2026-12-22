@@ -203,8 +203,10 @@ export function lastSections(text, n) {
 
 // a scene's answer → one or two sections; their numbers are checked against the scene: the first starts at its first
 // message, the last ends at its last, no gap or overlap between. A split the model numbered wrong is put back to one section.
-export function parseSceneAnswer(out, from, to) {
-    const secs = answerBlocks(out).slice(0, 2);
+export const parseSceneAnswer = (out, from, to) => fitBlocks(answerBlocks(out), from, to);
+// one scene's sections out of the blocks an answer gave for it: one, or two when the model split it at a turn
+export function fitBlocks(blocks, from, to) {
+    const secs = blocks.slice(0, 2);
     if (!secs.length) return [];
     if (secs.length === 2) {
         const cut = secs[1].a;
@@ -213,6 +215,24 @@ export function parseSceneAnswer(out, from, to) {
         return [{ title: secs[0].title, a: from, b: to, bullets: [...secs[0].bullets, ...secs[1].bullets] }];
     }
     return [{ ...secs[0], a: from, b: to }];
+}
+// a group's answer → each scene's sections, in order. A block belongs to the scene its first number falls in; a block
+// without numbers goes to the next scene still empty. It stops at the first scene the answer has nothing for
+export function groupSections(blocks, ranges) {
+    if (ranges.length === 1) return fitBlocks(blocks, ranges[0][0], ranges[0][1]);
+    const per = ranges.map(() => []);
+    for (const bl of blocks) {
+        let k = Number.isFinite(bl.a) ? ranges.findIndex(([a, b]) => bl.a >= a && bl.a <= b) : -1;
+        if (k < 0) k = per.findIndex(x => !x.length);
+        if (k >= 0) per[k].push(bl);
+    }
+    const out = [];
+    for (const [k, [a, b]] of ranges.entries()) {
+        const got = fitBlocks(per[k], a, b);
+        if (!got.length) break;
+        out.push(...got);
+    }
+    return out;
 }
 // an answer's section blocks: [{ title, a, b, bullets }] (a / b null when the heading has no numbers); blocks without bullets are left out
 export function answerBlocks(out) {
@@ -254,6 +274,46 @@ PLOT:
 - <bullet>
 - <bullet>
 (The extension adds the log prefix${prefix ? ` "${prefix}"` : ''} and checks that the sections cover #${from}–#${to} exactly.)`;
+
+// 장면 묶음 (1.0.128): the writer gets a few scenes at a time, each still a section of its own. Given one scene, it took
+// that scene for the whole job and wrote it full, a light one as long as a heavy one; given several side by side, it
+// sizes them against each other (the 원문 그대로 runs came out the reference's size where the same instruction did not here)
+export const BATCH_ASK = (ranges, prefix) => {
+    const from = ranges[0][0], to = ranges[ranges.length - 1][1];
+    return `[THIS REQUEST]
+Write the sections for #${from}–#${to}, the raw log in <raw_log>, following <rules> (ignore what they say about output parts, change lists, scene lists and section counts: here you write these sections and nothing else).
+- ${ranges.length} sections, one for each scene, in this order: ${ranges.map(([a, b]) => `#${a}–#${b}`).join(', ')}. The scenes were already cut where the story turns: keep these ranges exactly.
+- Size each section on its own: a light scene stays short beside an important one.
+- Fill in the plan once for each section.
+- <previous_section> is already written and ends right before #${from}: do not repeat its events; carry on from where it stops.
+- <recent_archive> and <current_state> are context only: nothing in them goes into these sections unless <raw_log> shows it happening.
+- <style_sample>, when present, is the voice to write in: how long its sentences run, how it quotes, how it names feelings. Take its voice, never its events or its length.
+- <work_note>, when present, is the user's own notes on this story (canon, lines to keep, past mistakes). Follow it.
+Output only, for each section:
+## #<first>–#<last> — <title> (<date>, <place>)
+PLOT:
+- <bullet>
+- <bullet>
+(The extension adds the log prefix${prefix ? ` "${prefix}"` : ''} and checks that the sections cover #${from}–#${to} exactly.)`;
+};
+// scenes → groups sent together: up to BATCH_SCENES scenes and about BATCH_TOK tokens of raw log. A scene the user marked
+// by hand goes alone, with its own length
+export const BATCH_TOK = 20000, BATCH_SCENES = 4;
+const tokOf = t => Math.ceil(String(t || '').length / 3.6);
+export function batchScenes(chunks, { tok = BATCH_TOK, max = BATCH_SCENES, alone = () => false } = {}) {
+    const out = [];
+    let cur = [], sum = 0;
+    for (const ch of chunks) {
+        const t = ch.reduce((a, x) => a + tokOf(x.text) + 8, 0), solo = alone(ch);
+        if (cur.length && (solo || cur.length >= max || sum + t > tok)) { out.push(cur); cur = []; sum = 0; }
+        cur.push(ch); sum += t;
+        if (solo) { out.push(cur); cur = []; sum = 0; }
+    }
+    if (cur.length) out.push(cur);
+    return out;
+}
+// the plan is filled in once a section: its size limit is a section's
+const planPerSection = check => String(check || '').replace('Notes only, under 1,000 tokens:', 'Notes only, under 1,000 tokens a section:');
 
 // 장면 나누기: the AI 기능 모델 reads the whole stretch once and names where the story turns
 export const SCENES_SYS = `GOAL
@@ -526,28 +586,36 @@ export async function sceneCompress({ m, g, p, items, onStep = () => {}, memo = 
     const rulesFor = (from, to) => rulesText(p, from, to);
     const secs = [];
     let prev = recentAll[recentAll.length - 1] || '', doneTo = null, error = null;
-    for (const [k, part] of chunks.entries()) {
+    const groups = batchScenes(chunks, { alone: ch => !!markedWeight(notes?.get(ch[0].i)) });
+    let at = 0;
+    for (const [k, group] of groups.entries()) {
+        const part = group.flat();
         const from = part[0].i, to = part[part.length - 1].i;
-        onStep(k, chunks.length, from, to, 'scenes');
-        // the instruction's closing "Before you write" check goes last, after SCENE_ASK, so it is the last thing read
+        const ranges = group.map(ch => [ch[0].i, ch[ch.length - 1].i]);
+        onStep(at, chunks.length, from, to, 'scenes');
+        at += group.length;
+        // the instruction's closing "Before you write" check goes last, after the request, so it is the last thing read
         const [rules, check0] = splitCheck(rulesFor(from, to));
-        const check = weighCheck(check0, markedWeight(notes?.get(from)));
+        const check = group.length > 1 ? planPerSection(check0) : weighCheck(check0, markedWeight(notes?.get(from)));
         // 규칙은 시스템 메시지로: the same rules, in the system part instead of <rules>
         const sys = rulesInSystem() ? rules : '';
         // the order of a story preset: the rules first, then the context, the raw log near the end, then the request and the check
         const lore = await loreBlock(formatExtract(part, g));
-        const prompt = `${sys ? '[The rules for this job are in the system message. Follow them.]' : `<rules>\n${rules}\n</rules>`}${au.on ? `\n\n${auBlock(m).trim()}` : ''}\n\n<previous_section>\n${prev || '(none: this is the start of the archive)'}\n</previous_section>\n\n<recent_archive>\n${recentFor(k) || '(none)'}\n</recent_archive>${styleBlock(m)}\n\n<current_state>\n${tail || '(none)'}\n</current_state>${note ? `\n\n<work_note>\n${note}\n</work_note>` : ''}${lore}\n\n<raw_log range="#${from}–#${to}">\n${formatExtract(part, g)}\n</raw_log>${memoBlock(memo)}${langBlock(m.text, { tail: false })}\n\n${SCENE_ASK(from, to, prefix, /Start a new one only where the story turns to something else:/.test(rules))}${check ? `\n\n${check}` : ''}`;
+        const request = group.length > 1 ? BATCH_ASK(ranges, prefix) : SCENE_ASK(from, to, prefix, /Start a new one only where the story turns to something else:/.test(rules));
+        const prompt = `${sys ? '[The rules for this job are in the system message. Follow them.]' : `<rules>\n${rules}\n</rules>`}${au.on ? `\n\n${auBlock(m).trim()}` : ''}\n\n<previous_section>\n${prev || '(none: this is the start of the archive)'}\n</previous_section>\n\n<recent_archive>\n${recentFor(k) || '(none)'}\n</recent_archive>${styleBlock(m)}\n\n<current_state>\n${tail || '(none)'}\n</current_state>${note ? `\n\n<work_note>\n${note}\n</work_note>` : ''}${lore}\n\n<raw_log range="#${from}–#${to}">\n${formatExtract(part, g)}\n</raw_log>${memoBlock(memo)}${langBlock(m.text, { tail: false })}\n\n${request}${check ? `\n\n${check}` : ''}`;
         let got;
         // the count line the answer opens with is taken off before the sections are read
-        try { got = cutOff(parseSceneAnswer(takeBeats(await ask(sceneModel(), prompt, sys, SECTION_GUARD, !!sys)).text, from, to)); }
+        try { got = cutOff(groupSections(answerBlocks(takeBeats(await ask(sceneModel(), prompt, sys, SECTION_GUARD, !!sys)).text), ranges)); }
         catch (e) { error = e; break; }
         // an answer cut off mid-sentence (the connection dropped) or with no bullets: the run stops, and what came before it is kept (1.0.96)
         if (!got) { error = new Error(`#${from}–#${to} 응답이 중간에 끊겼습니다.`); break; }
         if (!got.length) { error = new Error(`#${from}–#${to} 답에 불릿이 없어요`); break; }
         const blocks = got.map(x => `## ${prefix ? `${prefix} ` : ''}#${x.a}–#${x.b} — ${x.title || 'Untitled'}\nPLOT:\n${x.bullets.join('\n')}`);
         secs.push(...blocks);
-        prev = blocks.join('\n\n');
-        doneTo = to;
+        prev = blocks[blocks.length - 1];
+        // a group that came back short of its last scenes: what it gave is kept and the run stops there
+        doneTo = got[got.length - 1].b;
+        if (doneTo < to) { error = new Error(`#${doneTo + 1}–#${to} 섹션이 답에 없습니다.`); break; }
     }
     if (!secs.length) return { text: '', dropped: 0, parts: chunks.length, done: 0, doneTo: null, error, grades: [] };
     // STATE · OPEN once, from the new sections (not when a scene failed)
