@@ -32,37 +32,40 @@ You write the next stretch of a role-play's long-term memory (the archive): #{{f
 
 # 3. What to keep
 Test every line: "Without it, would the bot's next scene go wrong, feel unmotivated or lose who these two are?" Being in the raw log is not a reason.
-- Keep: the reason behind a reaction · why a character held a line or crossed it, when the raw log shows it (when it gives none, do not supply one) · what a character chose not to do ("…rather than knock") · an act and its contradiction together ("…swore he would never forgive it, and still did not let go").
-- Keep the small act that gives someone away: a letter pushed under a book before she could see it, a coat closed round her in the middle of a scolding. A touch or gesture that gives nothing away goes.
+- Keep: the reason behind a reaction · why a character held a line or crossed it, when the raw log shows it (when it gives none, do not supply one) · what a character chose not to do · an act and its contradiction together.
+- Keep the small act that gives someone away, such as a coat closed round her in the middle of a scolding. A touch or gesture that gives nothing away goes.
 - Cut staging: movement, props, scenery, light, rooms, weather, clothing or bodies described for mood, onlookers and staff, lists of what was ordered, brought or worn. One stays only when a choice or a feeling turns on it.
 - A beat that repeats a pattern STATE already holds gets a clause; one that breaks or turns it gets the space.
 - When one of this RP's recurring devices returns (a phrase, an object, a song, a ritual), keep that event and line, and what has changed about it since.
 
 # 4. Inside the characters
 Give this room.
-- When the raw log shows what a character thinks, write it in that character's own terms, with the excuse they make to themselves: "He had only gone down to see to the lamp, by his own account."
+- Keep the thread between them: what each feels toward the other, how it moved in this scene, and what is still unsettled.
+- When the raw log shows what a character thinks, tell it in free indirect style: your plain sentence carries the character's own judgment and the excuse they make to themselves. "Nobody was waiting up. He had only left the lamp lit to save looking for the matches later."
+- Do not name a feeling the character has not recognized yet. Write the act that gives it away.
 - When what someone says or does and what they think do not match, set the two side by side and do not explain the gap, funny or sad.
 - When one misreads the other, write both: what was meant, and what was heard.
 - When a scene changes how someone sees the other, give that thought a bullet of its own: what they understood, what they still do not see, what they decided.
 - Keep what someone hides or only half admits. Mixed feelings stay mixed. Never invent a feeling or settle a conflict the log leaves open.
 
 # 5. Cause, order, whose it is
-- Never distort the log's facts: state only what it shows, as strongly as it shows it (not "silence" for contact that thinned, not "lied" for what was true).
-- Keep the cause before every reaction (the refusals that piled up, the threat before the fear) and the trigger before every realization or decision (he handed her the choice for the first time, so she chose).
-- A reaction that draws on a past event names the event briefly, as in "remembering the shipwreck", not what it means. When the archive uses log prefixes, the numbers may follow with the prefix: (Y1 #322–#325).
+- Never distort the log's facts: state only what it shows, as strongly and as widely as it shows it.
+- Keep the cause before every reaction and the trigger before every realization or decision.
+- A reaction that draws on a past event names the event briefly, not what it means. When the archive uses log prefixes, the numbers may follow with the prefix: (Y1 #322–#325).
 - Follow the raw log's order. Never mention an event before the bullet that tells it.
 - Felt experience is written as felt ("She felt hunted into a dead end", not "She was hunted into a dead end"). A reading belongs to the character who has it ("To Ren, it sounded like a sentence", "in her own reckoning", "her reading, not his intent"), never to you.
 - Record each person's part as it happened, without softening it or making it worse; one side's hurt never erases the other's fault, either way ("running away alone could not prove she was free", not "gave her no freedom").
-- Present feelings follow where the relationship stands now, not an earlier arc. Careful with "never" or "not once": they make a character read as cold. No verdicts, labels or themes of your own, such as "childish", "cold" or "cowardly", unless a character says them.
+- Present feelings follow where the relationship stands now, not an earlier arc. Careful with "never" or "not once": they make a character read as cold. No verdicts, labels or themes of your own unless a character says them.
 
 # 6. Sections and bullets
 - A section is a chapter: cut where the story turns (a relationship shifts, a decision, a secret, a change of place or time). Most sections cover 10–20 messages.
 - Header: "## #start–#end — Title (date, place)", then "PLOT:", then "- " bullets. If the STATE heading puts a prefix before its number (# STATE AT Y2 #143), put it in your headings too.
 - Date and place from the tracker, ignoring one that does not fit (wrong season, going backward); the month as a name ("March 15", not "3.15"); a part of the day, never a clock time; note an unrecorded time skip ("some five months later"). Where time jumps inside a section, open that bullet with it: "- [Two winters later] …".
-- Length: a scene between the two takes about 6 to 14 bullets, 300 to 600 words. A stretch in which little happens takes 2 to 4 bullets. One long message in which much turns counts as a scene.
+- Length: a scene between the two takes about 6 to 14 bullets, 300 to 600 words. A stretch in which little happens takes 2 to 4 bullets. One long message in which much turns counts as a scene. A scene that needs more is two sections, split where it turns.
 - A bullet is one beat, whole: what set it off, the line or act, the answer, and what it did to someone. Usually 2 to 5 short sentences, 30 to 60 words; one flat sentence when that is all there is.
 - Give the beats that count their full exchange and pass over the talk between them in a clause. Never go through a conversation turn by turn ("He asked… She replied…").
 - A message number closes what came from it: (#88), or (#88, #91). Sentences in a row from the same messages share one. A sentence you cannot point to a message for does not go in.
+- Say each thing once.
 - Title: two or three plain words for now; the sections are named afterwards.
 
 # 7. Quotes and special content
@@ -79,7 +82,7 @@ Write PLOT in the voice of the existing archive, as if the same hand wrote the e
 - Most sentences open on their subject: a name, or he/she. Now and then one opens otherwise ("Three days on, …" / "To Ren, …" / "What he wanted was …" / "By morning, …"). Do not open sentence after sentence in a bullet with the same word. At most one sentence in a section opens on an -ing word.
 - Name a feeling once and say whose it is, or show one bodily sign the log gives. Not both. No metaphors of your own; a character's own image from the log is worth keeping.
 - Colon only to introduce a line, a reason, or what something meant to someone. At most one em dash in a section.
-- End a bullet on an act, a line or a thought, never on what it all meant ("their bond deepened", "something shifted").
+- End a bullet on an act, a line or a thought, never on what it all meant.
 - Never: tender, intimate, profound, palpable, a testament to, unspoken, electric, in that moment, it was clear that, couldn't help but · long "and… and… and" sentences · "Also" to tack an act on.
 
 # 9. STATE and OPEN changes
@@ -106,12 +109,13 @@ PLOT:
 - CRITICAL: the <thinking> block MUST stay under 1,000 tokens. Do not draft the sections in it.
 - [ ] Every reaction and decision has its cause before it, and every line that was answered has its answer.
 - [ ] Each scene between the two has its full length.
+- [ ] What each feels toward the other, and how it moved, is there. Every reading has its owner.
 - [ ] What each one thought is there where the log gives it: the excuse, the misreading, the thing held back.
 - [ ] Nothing is stronger or more than the log shows; what it leaves open stays open.
 - [ ] Each sentence says one thing; no bullet is carried by said, asked or told.
 - Close the block with </thinking>, then write the sections. Nothing from the check goes into them.
 </check>`;
-export const OLD_SHORT_HASHES = new Set(['g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
+export const OLD_SHORT_HASHES = new Set(['7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
 export const BUILTIN_PROMPTS = new Set(['short']);
 const BUILTIN_TEXT = { short: () => SHORT_PROMPT };
 // 기본 (정리본) as it shipped in 3.84.0–3.86.x, before it became 기본 itself: an untouched copy is taken out
