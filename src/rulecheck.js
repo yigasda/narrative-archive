@@ -11,8 +11,8 @@ import { globalSettings } from './core.js';
 import { archiveLang, langBlock } from './prompts.js';
 import { RANGE_HEAD, splitTail } from './sections.js';
 
-export const MAX_BULLETS = 18; // the instruction asks for about 6 to 14 in a full scene (6 until 1.0.22)
-export const MAX_WORDS = 750; // the instruction asks for 300 to 600 in a full scene: only a runaway section counts as over (275 until 1.0.22)
+export const MAX_BULLETS = 20; // only a runaway section counts as over (6 until 1.0.22, 18 until 1.0.36)
+export const MAX_WORDS = 850; // the instruction sets no length: only a runaway section counts as over (275 until 1.0.22, 750 until 1.0.36)
 export const MAX_DASHES = 1;
 export const MAX_ING = 1; // "at most one sentence in a section opens on an -ing word"
 // words that end in -ing and open a sentence without being a participle

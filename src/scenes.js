@@ -242,11 +242,10 @@ export function answerBlocks(out) {
 
 const SCENE_ASK = (from, to, prefix) => `[THIS REQUEST]
 Write the section for #${from}–#${to}, the raw log in <raw_log>, following <rules> (ignore what they say about output parts, change lists, scene lists and section counts: here you write the section for this scene and nothing else).
-- ONE section when the scene is one movement. When how the two stand with each other changes inside it, such as a confession, a refusal or someone leaving, write TWO: the first covers #${from} up to the turn and the second from the turn to #${to}, with no gap.
+- ONE section: this scene was already cut where the story turns. Write TWO only when the story clearly turns to something else inside it (a new scene opens in another time or place, an arrival or a leaving changes the situation, the mood flips, a conflict breaks out or settles, a decision is made, a secret comes out). What decides is what happens, not how much time has passed. The first then covers #${from} up to the turn and the second from the turn to #${to}, with no gap.
 - <previous_section> is already written and ends right before #${from}: do not repeat its events; carry on from where it stops.
 - <recent_archive> and <current_state> are context only: nothing in them goes into this section unless <raw_log> shows it happening.
-- <style_sample>, when present, is the voice to write in: how long its sentences run, how it quotes, how it names feelings. Take its voice, never its events. Without it, follow the voice of <recent_archive>.
-- The line that turns a scene is quoted, not referred to. Vary sentence shape: a short sentence after a long one, no chain of "-ing" clauses.
+- <style_sample>, when present, is the voice to write in: how long its sentences run, how it quotes, how it names feelings. Take its voice, never its events.
 - <work_note>, when present, is the user's own notes on this story (canon, lines to keep, past mistakes). Follow it.
 Output only, for each section:
 ## #<first>–#<last> — <title> (<date>, <place>)
