@@ -89,7 +89,7 @@ body.na_darkui .na_ap3_ti.b { background: #2E2E34; color: #9DBCE6; --axfg: #9DBC
 .na_ap3_tt b { font-size: 14.5px; font-weight: 700; }
 .na_ap3_tt small { font-size: 12px; color: var(--na-sub, var(--na-dim)); opacity: 1; }
 .na_ap3_ar { color: var(--na-dim); --axfg: var(--na-dim); font-size: 18px; --axfs: 18px}
-.na_ap3 .na_ap2_checks .na_grade_out, .na_ap3 .na_ap2_checks .na_conflict_out { margin: 0 14px 14px; }
+.na_ap3 .na_ap2_checks .na_grade_out, .na_ap3 .na_ap2_checks .na_conflict_out { margin: 0 14px 14px; } .na_grade_sec { padding: 8px 0; border-top: 1px solid var(--na-line2, var(--na-line)); --c-bwt: 1px; --c-bst: solid; --c-bct: var(--na-line2, var(--na-line)); } .na_grade_sec > b, .na_grade_err { display: block; font-size: 0.857em; --axfs: 0.857em; color: var(--na-dim); --axfg: var(--na-dim); overflow-wrap: anywhere; } .na_grade_again { margin-top: 8px; }
 /* dark (시안 A): a near-black warm window, darker cards with a faint top light, no tinted fills — the parts are
    neutral and the colour is in a thin line or the text: my request edged in orange, replies with a coloured bar */
 body.na_darkui dialog.popup.na_ap3_dlg:has(.na_ap3):not(#na_x) { background: #17171A; }

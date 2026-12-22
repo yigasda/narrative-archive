@@ -69,7 +69,7 @@ export async function openAppend(prefill = {}) {
           <div class="na_ap3_sect">AI 도구</div>
           <div class="na_v2_card na_ap3_tools">
             <button type="button" class="na_ap3_tool na_ap_style" title="문장 결만 아카이브처럼 다듬어요 · 내용 · 출처 번호 · 인용 · 불릿 수는 그대로 · 원문 없이 섹션만 보내요 · AI 기능 모델"><span class="na_ap3_ti a">${svgA('<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>', 17)}</span><span class="na_ap3_tt"><b>문체 다듬기</b><small>내용은 그대로, 문장 결만 아카이브처럼</small></span><span class="na_ap3_ar">›</span></button>
-            ${(pre.grade || pre.gradeLater) && !restored ? '' : `<button type="button" class="na_ap3_tool na_ap_grade" title="붙여넣은 섹션을 그 번호의 원문과 맞춰 봐요 · AI 기능 모델"><span class="na_ap3_ti b">${svgA('<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 14l2 2 4-4"/>', 17)}</span><span class="na_ap3_tt"><b>원문 대조</b><small>이 번호의 원문과 맞는지 AI가 봐요</small></span><span class="na_ap3_ar">›</span></button>`}
+            ${`<button type="button" class="na_ap3_tool na_ap_grade" title="붙여넣은 섹션을 그 번호의 원문과 맞춰 봐요 · AI 기능 모델"><span class="na_ap3_ti b">${svgA('<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 14l2 2 4-4"/>', 17)}</span><span class="na_ap3_tt"><b>원문 대조</b><small>이 번호의 원문과 맞는지 AI가 봐요</small></span><span class="na_ap3_ar">›</span></button>`}
             <button type="button" class="na_ap3_tool na_ai_conflict" title="기존 아카이브와 어긋나는 이름·날짜·사실·해결된 떡밥을 AI가 찾아요"><span class="na_ap3_ti c">${svgB(SVG_B.star, 17)}</span><span class="na_ap3_tt"><b>충돌 검사</b><small>이름 · 날짜 · 사실 · 해결된 떡밥이 어긋나는지</small></span><span class="na_ap3_ar">›</span></button>
           </div>
         </div>
@@ -637,17 +637,31 @@ export async function openAppend(prefill = {}) {
         const v = $ta.val().trim();
         const rs = headingRanges(splitTail(v)[0]);
         if (!rs.length) return toastr.info('번호가 붙은 섹션(## #시작–#끝)이 있어야 원문과 맞춰 볼 수 있어요.');
-        const from = Math.min(...rs.map(x => Math.min(x.from, x.to))), to = Math.max(...rs.map(x => Math.max(x.from, x.to)));
-        const { rangeRaw, AI_SYS_GRADE } = await import('./wizard.js');
-        const raw = rangeRaw(c, { ...globalSettings(), skipHidden: false }, from, Math.min(to, last)).raw;
-        if (!raw) return toastr.info(`#${from}–#${to} 원문이 이 채팅에 없어요.`);
-        const out = await withSpinner($(this), '대조하는 중', () => askAI(`[RAW LOG]\n${raw}\n\n[SUMMARY]\n${v}`, { system: AI_SYS_GRADE, maxTokens: 6000 }));
-        if (out === null) return;
-        const ok = /^\s*문제 없음\.?\s*$/.test(out);
-        $root.find('.na_grade_out').prop('hidden', false).toggleClass('na_ai_ok', ok)
-            .html(ok ? '<i class="fa-solid fa-circle-check"></i> 원문 대조: 잘 맞아요' : `<div class="na_ai_box_head"><i class="fa-solid fa-clipboard-check"></i> 원문 대조 <span class="na_dim">· 참고용</span></div>${driftHtml(out, m)}${gradeFix(out)}`);
+        // every section on its own, against the raw log of its own numbers (1.0.98)
+        await regrade($(this), null);
     });
     $root.on('click', '.na_grade_out .na_cite_msg', function () { const n = Number(this.dataset.msg); openSource(n, n, `#${n}`); });
+    // 섹션별 채점 (1.0.98): one row a section. A section that could not be graded keeps its reason, and 다시 채점 sends only those again
+    let sectionGrades = [];
+    const gradeClean = x => !x.error && /^\s*문제 없음\.?\s*$/.test(x.text);
+    const showSections = list => {
+        sectionGrades = list;
+        const bad = list.filter(x => !gradeClean(x)), failed = list.filter(x => x.error);
+        const head = `<div class="na_ai_box_head"><i class="fa-solid fa-clipboard-check"></i> 원문 대조 <span class="na_dim">· 섹션 ${list.length}개${bad.length ? ` 중 ${bad.length}개 확인` : ' 모두 일치'}</span></div>`;
+        const rows = bad.map(x => `<div class="na_grade_sec${x.error ? ' err' : ''}"><b>#${x.from}–#${x.to}</b>${x.error ? `<span class="na_grade_err">채점 실패 · ${esc(x.text)}</span>` : driftHtml(x.text, m)}</div>`).join('');
+        const found = bad.filter(x => !x.error).map(x => `[#${x.from}–#${x.to}]\n${x.text}`).join('\n\n');
+        $root.find('.na_grade_out').prop('hidden', false).toggleClass('na_ai_ok', !bad.length)
+            .html(bad.length ? `${head}${rows}${failed.length ? `<button type="button" class="na_ck_btn na_grade_again">실패한 섹션 ${failed.length}개 다시 채점</button>` : ''}${found ? gradeFix(found) : ''}` : '<i class="fa-solid fa-circle-check"></i> 원문 대조: 모든 섹션이 원문과 일치합니다');
+    };
+    // only: the keys to grade again (null = every section in the box as it stands now)
+    const regrade = async ($btn, only) => {
+        const { gradeSections } = await import('./wizard.js');
+        const list = await withSpinner($btn, '대조하는 중', () => gradeSections(c, globalSettings(), $ta.val(), { only, have: sectionGrades }));
+        if (list === null) return;
+        if (!list.length) return toastr.info('번호가 붙은 섹션(## #시작–#끝)이 있어야 원문과 맞춰 볼 수 있어요.');
+        showSections(list);
+    };
+    $root.on('click', '.na_grade_again', function () { regrade($(this), sectionGrades.filter(x => x.error).map(x => x.key)); });
     // 한 번에 압축 with 채점: the grader's verdict on the summary, message numbers open the raw log
     const showGrade = (grade, error) => {
         const ok = /^\s*문제 없음\.?\s*$/.test(grade);
@@ -656,12 +670,13 @@ export async function openAppend(prefill = {}) {
                 : ok ? '<i class="fa-solid fa-circle-check"></i> 채점: 원문과 잘 맞아요'
                 : `<div class="na_ai_box_head"><i class="fa-solid fa-clipboard-check"></i> 채점 <span class="na_dim">· 참고용</span></div>${driftHtml(grade, m)}${gradeFix(grade)}`);
     };
-    if (pre.grade && !restored) showGrade(pre.grade, pre.gradeError);
+    if (pre.sectionGrades && !restored) showSections(pre.sectionGrades);
+    else if (pre.grade && !restored) showGrade(pre.grade, pre.gradeError);
     // still running when the window opens: the box says so and fills in when the verdict comes
     if (pre.gradeLater && !restored) {
         $root.find('.na_grade_out').prop('hidden', false).removeClass('na_ai_ok')
             .html('<div class="na_ai_box_head"><i class="fa-solid fa-spinner fa-spin"></i> 원문과 대조하는 중 <span class="na_dim">· 기다리지 않고 추가해도 돼요</span></div>');
-        pre.gradeLater.then(r => { if ($root.closest('body').length) showGrade(r.grade, r.gradeError); });
+        pre.gradeLater.then(r => { if (!$root.closest('body').length) return; if (r.sectionGrades) showSections(r.sectionGrades); else showGrade(r.grade, r.gradeError); });
     }
     if (restored) {
         if(pre.expectTo===undefined) pre.expectTo=restored.expectTo;

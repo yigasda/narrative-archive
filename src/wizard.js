@@ -11,7 +11,7 @@ import { autoAppend, openAppend } from './append.js';
 import { commitText, ctx, getMeta, globalSettings, pickedTo, saveGlobal, saveMeta } from './core.js';
 import { driftHtml } from './drift.js';
 import { hasChanges, resolveChanges } from './statechg.js';
-import { checkCounts, countCheckOn } from './rulecheck.js';
+import { checkCounts, countCheckOn, rangedBlocks } from './rulecheck.js';
 import { nameTitles } from './retitle.js';
 import { chunksFromStarts, cutScores, detectScenes, pastedScenes, scenesFromPasted, sceneChunks, sceneCompress, sceneModel, sceneModelLabel, sceneSize, scenesFromText, scenesText, stateModel } from './scenes.js';
 import { buildExtract, cleanMessage, formatExtract, guessEndNumber } from './extract.js';
@@ -265,6 +265,26 @@ export async function compressDraft(args) {
     return out;
 }
 
+// 섹션별 채점 (1.0.98): each section is checked on its own, against the raw log of its own numbers. One request for the whole
+// stretch named a problem or two and let the rest go; a section's own request can also be run again when it fails.
+// → [{ key: '0-21', from, to, title, text (the verdict, or the error), error }]
+export const gradeBlocks = text => rangedBlocks(splitTail(String(text || ''))[0]).map(b => { const [a, z] = b.key.split('-').map(Number); return { key: b.key, from: Math.min(a, z), to: Math.max(a, z), title: b.head.replace(/^##\s+/, '').trim(), section: b.text }; });
+export async function gradeSection(c, g, b) {
+    const raw = rangeRaw(c, { ...g, skipHidden: false }, b.from, Math.min(b.to, (c.chat?.length || 0) - 1)).raw;
+    if (!raw) return { key: b.key, from: b.from, to: b.to, title: b.title, text: `#${b.from}–#${b.to} 원문이 이 채팅에 없습니다.`, error: true };
+    try { return { key: b.key, from: b.from, to: b.to, title: b.title, text: String(await askAI(`[RAW LOG]\n${raw}\n\n[SUMMARY]\n${b.section}`, { system: AI_SYS_GRADE, maxTokens: 6000 }) || '').trim(), error: false }; }
+    catch (e) { return { key: b.key, from: b.from, to: b.to, title: b.title, text: String(e?.message || e), error: true }; }
+}
+// only: keys to grade (the rest keep what `have` holds for them). onStep(done, total)
+export async function gradeSections(c, g, text, { only = null, have = [], onStep = () => {} } = {}) {
+    const blocks = gradeBlocks(text), old = new Map(have.map(x => [x.key, x]));
+    const todo = blocks.filter(b => !only || only.includes(b.key));
+    const got = new Map();
+    for (const [k, b] of todo.entries()) { onStep(k, todo.length); got.set(b.key, await gradeSection(c, g, b)); }
+    return blocks.map(b => got.get(b.key) || old.get(b.key)).filter(Boolean);
+}
+export const gradeClean = x => !x.error && /^\s*문제 없음\.?\s*$/.test(x.text);
+
 // several parts' grades in one box: "#0–#40" headings above each part's lines
 const joinGrades = gs => {
     if (!gs.length) return { grade: '', gradeError: false };
@@ -391,8 +411,7 @@ export async function quickCompress() {
         // 장면별 writes scene by scene; its sections are checked against the whole range once at the end
         if (scenes && gradeNow && r.text && !r.error) {
             $(toast).find('.toast-message').text('원문 대조 중 · 탭을 유지하세요');
-            try { r.grades = [{ from, to, text: String(await askAI(`[RAW LOG]\n${raw}\n\n[SUMMARY]\n${r.text}`, { system: AI_SYS_GRADE, maxTokens: 6000 }) || '').trim() }]; }
-            catch (e) { r.grades = [{ from, to, text: String(e?.message || e), error: true }]; }
+            r.sectionGrades = await gradeSections(c, g, r.text);
         }
     } finally { quickBusy = false; toastr.clear(toast); }
     if (r.error) {
@@ -411,7 +430,8 @@ export async function quickCompress() {
     refreshStatus();
     // 바로 넣기: straight in when every check passes, with a way back; otherwise the window, saying why
     if (globalSettings().quickAuto) {
-        const jg = joinGrades(r.grades);
+        const sg = r.sectionGrades;
+        const jg = sg ? { grade: sg.some(x => !gradeClean(x)) ? sg.filter(x => !gradeClean(x)).map(x => `[#${x.from}–#${x.to}]${x.error ? ' 채점 못 함:' : ''}\n${x.text}`).join('\n\n') : (sg.length ? '문제 없음' : ''), gradeError: false } : joinGrades(r.grades);
         const res = await autoAppend({ text, end: guessEndNumber(text) ?? upto, expectTo: upto, grade: jg.gradeError ? '' : jg.grade });
         if (res.ok) {
             delete getMeta().pendingDraft; await saveMeta();
@@ -421,10 +441,9 @@ export async function quickCompress() {
         toastr.info(`확인할 게 있어서 추가 창을 열어요 · ${res.why.join(' · ')}`, '바로 넣기', { timeOut: 8000 });
     }
     const later = globalSettings().quickGrade && !gradeNow
-        ? askAI(`[RAW LOG]\n${upto === to ? raw : rangeRaw(c, g, from, upto).raw}\n\n[SUMMARY]\n${text}`, { system: AI_SYS_GRADE, maxTokens: 6000 })
-            .then(t => ({ grade: String(t || '').trim(), gradeError: false }), e => ({ grade: String(e?.message || e), gradeError: true }))
+        ? gradeSections(c, g, text).then(list => ({ sectionGrades: list }), e => ({ grade: String(e?.message || e), gradeError: true }))
         : null;
-    await openAppend({ text, end: guessEndNumber(text) ?? upto, expectTo: upto, ...(later ? { gradeLater: later } : joinGrades(r.grades)) });
+    await openAppend({ text, end: guessEndNumber(text) ?? upto, expectTo: upto, ...(later ? { gradeLater: later } : r.sectionGrades ? { sectionGrades: r.sectionGrades } : joinGrades(r.grades)) });
     if ((getMeta().boundary ?? -1) >= upto) { delete getMeta().pendingDraft; await saveMeta(); }
 }
 
