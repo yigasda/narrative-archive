@@ -12,19 +12,28 @@ import { archiveLang, langBlock } from './prompts.js';
 import { RANGE_HEAD, splitTail } from './sections.js';
 
 export const MAX_BULLETS = 20; // only a runaway section counts as over (6 until 1.0.22, 18 until 1.0.36)
-export const MAX_WORDS = 850; // the instruction says about 200, 300 up to 700 for an important scene: only a runaway section counts as over (275 until 1.0.22, 750 until 1.0.36)
+export const MAX_WORDS = 850; // the instruction says about 200, 400 up to 700 for an important scene: only a runaway section counts as over (275 until 1.0.22, 750 until 1.0.36)
 const LENGTH_PROBLEM = /^about \d+ words /;
 export const MAX_DASHES = 1;
-export const MAX_ING = 1; // "at most one sentence in a section opens on an -ing word"
-// words that end in -ing and open a sentence without being a participle
+export const MAX_ING = 0; // "No sentence opens on an -ing or -ed word": one is already a problem (1.0.133; it let one through until then)
+// words that end in -ing or -ed and open a sentence without being a participle
 const NOT_ING = new Set(['during', 'nothing', 'something', 'everything', 'anything', 'morning', 'evening', 'spring', 'according']);
-// the sentences of a section that open on an -ing word; quoted lines are not counted (they stay as spoken)
+const NOT_ED = new Set(['indeed', 'hundred', 'naked', 'wicked', 'sacred', 'alfred', 'ahmed', 'mohammed']);
+// participles that do not end in -ed ("Sent to bed, he …", "Left alone, she …")
+const ED_FORMS = new Set(['Sent', 'Kept', 'Left', 'Caught', 'Held', 'Told', 'Given', 'Taken', 'Seen', 'Shaken', 'Drawn', 'Struck', 'Stung', 'Torn', 'Worn', 'Lost', 'Bound', 'Thrown', 'Driven', 'Hidden', 'Frozen', 'Gone', 'Made', 'Brought', 'Led', 'Fed']);
+// the opener is a participle when the sentence then comes round to its subject after a comma ("Startled, Ren fell", "Seeing
+// the gate shut, he asked"). An -ing word that is the subject itself is not one ("Walking away alone felt like clean air")
+const TO_SUBJECT = /,\s+(?:[A-Z][a-z]+|he|she|they|it|his|her|their)\b/;
+// the sentences of a section that open on an -ing or -ed word; quoted lines are not counted (they stay as spoken)
 export function ingOpeners(plain) {
     const out = [];
     for (const b of plain) {
-        for (const x of b.replace(/["“]([^"”]*)["”]/g, (_, q) => (/[.!?…]$/.test(q.trim()) ? 'Q.' : 'Q')).split(/(?<=[.!?])\s+(?=[A-Z])/)) {
-            const w = (x.trim().match(/^([A-Z][a-z]{2,}ing)\b/) || [])[1];
-            if (w && !NOT_ING.has(w.toLowerCase())) out.push(x.trim().split(/\s+/).slice(0, 2).join(' '));
+        for (const x of b.replace(/^\s*\[[^\]]*\]\s*/, '').replace(/["“]([^"”]*)["”]/g, (_, q) => (/[.!?…]$/.test(q.trim()) ? 'Q.' : 'Q')).split(/(?<=[.!?])\s+(?=[A-Z])/)) {
+            const t = x.trim(), w = (t.match(/^([A-Z][a-z]+)\b/) || [])[1];
+            if (!w || !TO_SUBJECT.test(t)) continue;
+            const ing = /ing$/.test(w) && w.length >= 6 && !NOT_ING.has(w.toLowerCase());
+            const ed = (/ed$/.test(w) && w.length >= 5 && !NOT_ED.has(w.toLowerCase())) || ED_FORMS.has(w);
+            if (ing || ed) out.push(t.split(/\s+/).slice(0, 2).join(' '));
         }
     }
     return out;
@@ -105,7 +114,7 @@ export function sectionProblems(text, { english = false, counts = true, maxWords
         const raw = (bullets.join(' ').match(/["“][^"”]*[\uac00-\ud7af][^"”]*["”]/g) || []).filter(q => (q.match(/[\uac00-\ud7af]+/g) || []).length > 3);
         if (quotes && raw.length) out.push(`${raw.length} quote${raw.length > 1 ? 's' : ''} not in English: ${raw.slice(0, 3).join(' ')} (translate each into English, faithful to its meaning and the speaker's register)`);
         const ing = openers ? ingOpeners(plain) : [];
-        if (ing.length > MAX_ING) out.push(`${ing.length} sentences open on an -ing word: ${ing.map(x => `"${x}…"`).join(', ')} (at most ${MAX_ING}: keep one, turn the others subject first)`);
+        if (ing.length > MAX_ING) out.push(`${ing.length} sentence${ing.length > 1 ? 's open' : ' opens'} on an -ing or -ed word: ${ing.map(x => `"${x}…"`).join(', ')} (rewrite each one subject first)`);
     }
     return out;
 }
@@ -117,7 +126,7 @@ const FIX_SYS = `You fix sections of a role-play archive that break a few counte
 - Too many em dashes: rewrite the extra ones with a comma or a new sentence.
 - A sentence where the narrator speaks as itself (it corrects itself midway, says "I" or "my", exclaims): it is a slip. Write only what happened, in plain third person, and drop the aside and whatever was taken back.
 - Banned wording: say the same thing plainly, without it and without a new image.
-- Sentences opening on an -ing word: put the subject first and make the -ing word a plain verb ("Catching the sauce, he bit half" → "He caught the sauce and bit half"). Same acts, same order; no new verb for what someone said.
+- Sentences opening on an -ing or -ed word: put the subject first and make the opening word a plain verb or a plain clause ("Catching the sauce, he bit half" → "He caught the sauce and bit half"; "Startled, he stepped back" → "He started and stepped back"). Same acts, same order; no new verb for what someone said. Do not join it to the sentence before or after: the sentence count stays.
 - A title problem: change only the title words between the dash and the bracket. The numbers, the date and the place stay.
 - A quote not in the archive's language: translate it only when the section's problems name it, faithful to its meaning and the speaker's register; change nothing else around it. A cry, a pet name or a few words a character says in their own language stay as written, whatever else is being fixed.
 - Keep every message number, such as (#88), after the sentence it closes. A sentence made from two keeps the numbers of both; two made from one each keep its number.

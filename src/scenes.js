@@ -531,7 +531,7 @@ export const WEIGHT_NAME = { minor: 'light', usual: 'usual', major: 'narratively
 export const WEIGHT_LINE = {
     minor: 'THIS SCENE IS LIGHT: ABOUT 100 WORDS.',
     usual: 'THIS SCENE IS A USUAL ONE: ABOUT 200 WORDS.',
-    major: 'THIS SCENE IS NARRATIVELY IMPORTANT: ABOUT 300 WORDS, UP TO 700.',
+    major: 'THIS SCENE IS NARRATIVELY IMPORTANT: ABOUT 400 WORDS, UP TO 700.',
 };
 // the instruction's closing part for one scene. A scene the user marked in the list gets its own length in place of the
 // general length line (usually 250, minor 100, important 450 to 800). A closing part without that line (an instruction of the user's own) is left as it is
