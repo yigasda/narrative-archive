@@ -86,7 +86,9 @@ export function sectionProblems(text, { english = false, counts = true, maxWords
     if (english) {
         const hits = [...new Set((plain.join(' ').match(bannedRe) || []).map(w => w.toLowerCase()))];
         if (hits.length) out.push(`banned wording: ${hits.map(w => `"${w}"`).join(', ')} (say the same thing plainly without it)`);
-        const raw = (bullets.join(' ').match(/["“][^"”]*[\uac00-\ud7af][^"”]*["”]/g) || []);
+        // a cry, a pet name or a few words kept in the speaker's own language are that character's voice and stay ("왁!!", "자기야, …");
+        // only a line that runs on in Korean, more than three Korean words, is sent back to be translated (1.0.103)
+        const raw = (bullets.join(' ').match(/["“][^"”]*[\uac00-\ud7af][^"”]*["”]/g) || []).filter(q => (q.match(/[\uac00-\ud7af]+/g) || []).length > 3);
         if (quotes && raw.length) out.push(`${raw.length} quote${raw.length > 1 ? 's' : ''} not in English: ${raw.slice(0, 3).join(' ')} (translate each into English, faithful to its meaning and the speaker's register)`);
         const ing = openers ? ingOpeners(plain) : [];
         if (ing.length > MAX_ING) out.push(`${ing.length} sentences open on an -ing word: ${ing.map(x => `"${x}…"`).join(', ')} (at most ${MAX_ING}: keep one, turn the others subject first)`);
