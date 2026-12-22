@@ -62,7 +62,7 @@ Test every line: "Without it, would the bot's next scene go wrong, feel unmotiva
 - The month as a name ("March 15", not "3.15"); a part of the day, never a clock time.
 - Note an unrecorded time skip ("some five months later").
 - Where months or years pass inside a section, open that bullet with the date, and a character's new age when the log gives it: "- [March 1972 · Ren 14] …", or "- [1972 to 1975] …" for a stretch. Hours or days go in the sentence itself ("Four days later, …").
-- Length: a section is about 250 words. An important scene gets more, 700 at most. Nothing is added to fill. One long message in which much turns is told as fully as a scene. Never split a section only for its size.
+- Length: a section is about 250 words. A narratively important scene gets more, 700 at most. Nothing is added to fill. One long message in which much turns is told as fully as a scene. Never split a section only for its size.
 - A bullet is one beat: the line or act that matters, and how the other took it. The moves that led up to it get a clause, or nothing.
 - Give the beats that count their lines and answers, and pass over the rest of the talk in a clause; never every turn of it ("He asked… She replied…").
 - A message number closes what came from it: (#88), or (#88, #91). Sentences in a row from the same messages share one. A sentence you cannot point to a message for does not go in.
@@ -110,11 +110,11 @@ Only what this stretch changes, one change per line under \`# STATE CHANGES\` an
 - [ ] Facts: nothing is stronger or more than the log shows; what it leaves open stays open. Every reading has its owner.
 - [ ] Sentences: each says one thing. At most one -ing opener in a section; no bullet is carried by said, asked or told.
 - Close the block with </thinking>, then write the sections. Nothing from the check goes into them.
-- **A SECTION IS USUALLY ABOUT 250 WORDS.** An important scene: 700 at most.
+- **A SECTION IS USUALLY ABOUT 250 WORDS.** A narratively important scene: 700 at most.
 - **A SENTENCE IS USUALLY ABOUT 15 WORDS.** 21 at most.
 - **NO EM DASHES.** Do not use em dashes (—) anywhere in the bullets, in dialogue or narration.
 </check>`;
-export const OLD_SHORT_HASHES = new Set(['9w6zsw', '1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
+export const OLD_SHORT_HASHES = new Set(['121qql8', '9w6zsw', '1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
 export const BUILTIN_PROMPTS = new Set(['short']);
 const BUILTIN_TEXT = { short: () => SHORT_PROMPT };
 // 기본 (정리본) as it shipped in 3.84.0–3.86.x, before it became 기본 itself: an untouched copy is taken out
