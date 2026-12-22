@@ -264,28 +264,31 @@ YOU GET
 
 STEPS
 1. Read to the end.
-2. A new scene starts where the story turns: time or place changes, the mood flips, a conflict breaks out or settles, someone arrives or leaves, a decision is made, a secret comes out. Another room during the same visit is not a change of place. Not every exchange: a scene usually runs 10–40 messages, but a sharp turn can be 3–5.
+2. A new scene starts where the story turns: time or place changes, the mood flips, a conflict breaks out or settles, someone arrives or leaves, a decision is made, a secret comes out. Not every exchange: a scene usually runs 10–40 messages, but a sharp turn can be 3–5.
 3. A break in time always starts a scene, even when that scene is one message long: months or years pass, or what happened is undone and the story returns to an earlier moment. Days or weeks passing is an ordinary change of time, not a break. Put "!" right after that scene's number.
 4. When a change begins with a user's message, the scene starts at that message.
 5. Sex is one scene from where it begins to where it ends, whatever acts it runs through. Cut inside it only where the relationship turns: consent moves, someone asks to stop, or something is said that matters afterwards. Its line names no act.
+6. Put "+" right after the number of a scene that only carries on the one before it: no time has passed and nothing has turned between the characters; they have moved, or gone on to the next thing.
 
 OUTPUT
-One line per scene, in order: "#<its first message> <what the scene is, under 10 words>", or "#<its first message>! <…>" for a break in time. Without EARLIER, the first line starts at the first message. With EARLIER, it starts at the first message only if the story turns there; otherwise at the first turn after it. Nothing else.`;
+One line per scene, in order: "#<its first message> <what the scene is, under 10 words>", or "#<its first message>! <…>" for a break in time, or "#<its first message>+ <…>" for a scene that only carries on. Without EARLIER, the first line starts at the first message. With EARLIER, it starts at the first message only if the story turns there; otherwise at the first turn after it. Nothing else.`;
 
 // "#23 Set leaves Ombos" lines → [{ start, note, keep }] inside the range, first at its start.
 // keep: a break in time, marked "#230! …" (1.0.13): that scene stays its own however short.
+// cont: a scene that only carries on the one before it, marked "#9+ …" (1.0.49): chunksFromStarts joins it to that one.
 // first: false for a later part of a long stretch, where the first message need not start a scene
 export function parseScenes(out, from, to, { first = true } = {}) {
     const seen = new Map();
     for (const line of String(out || '').split('\n')) {
-        const mt = line.match(/^\s*[-*•]?\s*#?(\d+)\s*(!?)(?:\s*[–—~-]\s*#?\d+)?\s*(!?)\s*[:.)·|-]?\s*(.*)$/);
+        const mt = line.match(/^\s*[-*•]?\s*#?(\d+)\s*([!+]?)(?:\s*[–—~-]\s*#?\d+)?\s*([!+]?)\s*[:.)·|-]?\s*(.*)$/);
         if (!mt) continue;
         const n = Number(mt[1]);
         if (n < from || n > to || seen.has(n)) continue;
-        seen.set(n, { note: mt[4].trim(), keep: !!(mt[2] || mt[3]) });
+        const mark = mt[2] + mt[3];
+        seen.set(n, { note: mt[4].trim(), keep: mark.includes('!'), ...(mark.includes('+') && !mark.includes('!') ? { cont: true } : {}) });
     }
     if (first && !seen.has(from)) seen.set(from, { note: '', keep: false });
-    return [...seen.entries()].sort((x, y) => x[0] - y[0]).map(([start, v]) => ({ start, note: v.note, keep: v.keep }));
+    return [...seen.entries()].sort((x, y) => x[0] - y[0]).map(([start, v]) => ({ start, ...v }));
 }
 // A long stretch is read in parts of about 40,000 tokens (1.0.14): one request over a whole range (170,000 tokens for
 // 265 messages) missed turns late in it. Each part starts just before a user turn; with no user turn for half a part
@@ -328,16 +331,19 @@ export async function detectScenes(items, g, onStep = () => {}) {
 export function chunksFromStarts(items, starts, { size = sceneSize(), exact = false, chat = ctx().chat || [] } = {}) {
     const idx = new Map(items.map((x, k) => [x.i, k]));
     const back = k => (!exact && k > 0 && !chat[items[k].i]?.is_user && chat[items[k - 1].i]?.is_user ? k - 1 : k);
-    const found = starts.map(s => ({ k: idx.get(s.start ?? s), keep: !!s.keep })).filter(x => x.k !== undefined).map(x => ({ ...x, k: back(x.k) }));
+    const found = starts.map(s => ({ k: idx.get(s.start ?? s), keep: !!s.keep, cont: !!s.cont })).filter(x => x.k !== undefined).map(x => ({ ...x, k: back(x.k) }));
     // a break in time (parseScenes' keep) is never joined to the scene before it
     const kept = new Set(found.filter(x => x.keep).map(x => items[x.k].i));
+    // a scene that only carries on ("+") joins the one before it, up to the scene size
+    const conts = new Set(found.filter(x => x.cont && !x.keep).map(x => items[x.k].i));
     const ks = [...new Set([0, ...found.map(x => x.k)])].sort((a, b) => a - b);
     let groups = ks.map((k, j) => items.slice(k, ks[j + 1] ?? items.length)).filter(x => x.length);
     if (exact) return groups;
     const max = Math.round(size * 1.5);
     const merged = [];
     for (const gr of groups) {
-        if (merged.length && gr.length < 5 && !kept.has(gr[0].i) && merged[merged.length - 1].length + gr.length <= max) merged[merged.length - 1] = merged[merged.length - 1].concat(gr);
+        const last = merged.length ? merged[merged.length - 1].length : 0;
+        if (merged.length && !kept.has(gr[0].i) && ((gr.length < 5 && last + gr.length <= max) || (conts.has(gr[0].i) && last + gr.length <= size))) merged[merged.length - 1] = merged[merged.length - 1].concat(gr);
         else merged.push(gr);
     }
     const out = [];
