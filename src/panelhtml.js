@@ -167,7 +167,8 @@ export function renderPanel() {
                   </div>
                 </div>
                 <div class="na_cp_tiles">
-                  <button type="button" class="na_cp_tile" id="na_apply_hide"><span class="na_cp_ico">${svgA('M17.9 17.9A10 10 0 0 1 12 20c-7 0-10-8-10-8a18 18 0 0 1 5.1-5.9M9.9 4.2A9 9 0 0 1 12 4c7 0 10 8 10 8a18 18 0 0 1-2.2 3.2M1 1l22 22', 17)}</span><b>숨기기 다시 적용</b><small>경계선 앞만 숨기고 뒤는 보이게</small></button>
+                  <button type="button" class="na_cp_tile" id="na_apply_hide"><span class="na_cp_ico">${svgA('M17.9 17.9A10 10 0 0 1 12 20c-7 0-10-8-10-8a18 18 0 0 1 5.1-5.9M9.9 4.2A9 9 0 0 1 12 4c7 0 10 8 10 8a18 18 0 0 1-2.2 3.2M1 1l22 22', 17)}</span><b>숨기기 다시 적용</b><small>경계선 앞만 숨김</small></button>
+                  <button type="button" class="na_cp_tile" id="na_hide_range"><span class="na_cp_ico">${svgA('M4 9h16M4 15h16M10 3 8 21M16 3l-2 18', 17)}</span><b>번호로 숨기기</b><small>원하는 번호만 숨김</small></button>
                   <button type="button" class="na_cp_tile" id="na_unhide"><span class="na_cp_ico">${svgA('<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>', 17)}</span><b>숨김 해제</b><small id="na_hidden_n">숨긴 메시지 다시 보이게</small></button>
                 </div>
                 <div class="na_v2_label">따로 하기</div>

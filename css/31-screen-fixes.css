@@ -145,10 +145,10 @@ body.na_darkui .na_cp_bar .raw { background: #B8964E; }
 .na_cp_wiz { padding: 14px 16px; }
 .na_cp_wiz b { font-size: 1.107em; }
 .na_cp_wiz small, #na_settings .na_tab_pane .na_cp_wiz small { color: #fff; opacity: 0.85; font-size: 0.857em; }
-.na_cp_tile { gap: 6px; }
+.na_cp_tile { gap: 6px; padding: 11px 9px; min-width: 0; }
 .na_cp_ico { width: 32px; height: 32px; border-radius: 10px; --axr: 10px; background: var(--na-card2); display: grid; place-items: center; color: var(--na-mute, inherit); --axfg: var(--na-mute, inherit)}
-.na_cp_tile b { font-size: 0.964em; }
-.na_cp_tile small { font-size: 0.821em; }
+.na_cp_tile b { font-size: 0.89em; letter-spacing: -0.03em; white-space: nowrap; }
+.na_cp_tile small { font-size: 0.79em; white-space: nowrap; letter-spacing: -0.02em; }
 .na_cp .na_v2_label { font-size: 0.929em; --axfs: 0.929em; margin: 4px 2px -4px}
 .na_cp_num { font-size: 0.893em; --axfs: 0.893em}
 body:not(.na_darkui) .na_cp_num { color: #8A3A12; --axfg: #8A3A12}

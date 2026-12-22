@@ -501,7 +501,7 @@
 .na_cp_wiz > i:first-child { font-size: 1.25em; }
 .na_cp_wiz > span { flex: 1; display: flex; flex-direction: column; line-height: 1.3; }
 .na_cp_wiz small { opacity: 0.85; font-size: 0.8em; }
-.na_cp_tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.na_cp_tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .na_cp_tile { display: flex; flex-direction: column; align-items: flex-start; padding: 12px; --c-r: 16px; --c-bw: 1px; --c-bs: solid; --c-bc: var(--na-line); --c-bwt: 1px; --c-bst: solid; --c-bct: var(--na-line); --c-bg: var(--na-card); --c-fg: inherit; font: inherit; --axfs: inherit; --axff: inherit; text-align: left; cursor: pointer}
 .na_cp_tile > i { width: 32px; height: 32px; border-radius: 10px; background: var(--na-card2); display: grid; place-items: center; margin-bottom: 2px; }
 .na_cp_tile small { color: var(--na-dim); line-height: 1.35; }

@@ -18,7 +18,7 @@ import { openExtract } from './extract.js';
 import { fadeCfg, fadeFilling, fillFade, openFadePicker } from './fade.js';
 import { openGrade } from './gradeui.js';
 import { openHealth } from './health.js';
-import { applyHide, openUnhide, syncTrackedBoundary } from './hide.js';
+import { applyHide, openHideRange, openUnhide, syncTrackedBoundary } from './hide.js';
 import { applyInjection } from './inject.js';
 import { openKeywordTest } from './keywords.js';
 import { openKnowledge } from './knowledge.js';
@@ -356,6 +356,7 @@ export function bindPanel() {
     $('#na_branches, #na_branch_fix').on('click', needChat(openBranches));
     $('#na_open_append').on('click', needChat(openAppend));
     $('#na_apply_hide').on('click', needChat(() => applyHide()));
+    $('#na_hide_range').on('click', needChat(openHideRange));
     $('#na_unhide').on('click', needChat(openUnhide));
 
     // --- find & replace on the saved archive (sections tab)

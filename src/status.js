@@ -91,7 +91,7 @@ export async function refreshStatus() {
     renderNext(m, { afterTok, health: h });
 
     const hn = hiddenIndexes().length;
-    $('#na_hidden_n').text(hn ? `지금 숨긴 메시지 ${hn}개` : '숨긴 메시지 없음');
+    $('#na_hidden_n').text(hn ? `${fmt(hn)}개 숨김` : '숨긴 메시지 없음');
     { const gs = globalSettings(), ap = activePrompt(gs); $('#na_plib_sum').text(`${gs.prompts.length}개 · ${ap.fav ? '즐겨찾기 ★' : '지금'} ${ap.name}`); }
     $('#na_since').html(m.boundary >= 0 ? `
       <div class="na_cp_hhead"><span>경계선 #${m.boundary} 뒤에 쌓인 원문</span><span>마지막 #${last}</span></div>

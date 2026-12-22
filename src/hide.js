@@ -4,11 +4,11 @@
 // 이 파일의 코드 · 지시문은 다른 프로젝트에 복사 · 옮겨 쓰기 · 참고해서 비슷하게 만들 수 없습니다.
 // Hiding already-compressed messages and showing them again.
 
-import { ctx, getMeta, saveMeta } from './core.js';
-import { buildExtract, extractToText, guessEndNumber } from './extract.js';
+import { ctx, getMeta, globalSettings, saveMeta } from './core.js';
+import { buildExtract, cleanMessage, extractToText, guessEndNumber } from './extract.js';
 import { syncPanel } from './panel.js';
 import { refreshStatus } from './status.js';
-import { countTokens, fmt } from './util.js';
+import { countTokens, esc, fmt } from './util.js';
 
 export const lastIndex = () => (ctx().chat?.length || 0) - 1;
 
@@ -23,6 +23,94 @@ export function syncTrackedBoundary(m) {
 }
 
 export const hiddenIndexes = () => (ctx().chat || []).flatMap((x, i) => x?.is_system ? [i] : []);
+
+// 번호로 숨기기 (1.0.58): the mark sits on the message itself, so it moves with it when messages are deleted or the chat
+// is branched. One shown again with SillyTavern's own eye button no longer counts.
+export const handHidden = x => !!(x?.na_hide && x.is_system);
+// the stretches of a–b that hold no hand-hidden message: [[from, to], …]
+export function openRuns(chat, a, b) {
+    const out = [];
+    for (let i = a; i <= b; i++) {
+        if (handHidden(chat[i])) continue;
+        const r = out[out.length - 1];
+        if (r && r[1] === i - 1) r[1] = i; else out.push([i, i]);
+    }
+    return out;
+}
+const slash = cmd => ctx().executeSlashCommandsWithOptions(cmd, { handleParserErrors: true, handleExecutionErrors: true });
+// SillyTavern saves the chat as it hides, so the marks are set first
+export async function hideRange(a, b) {
+    const chat = ctx().chat || [];
+    for (let i = a; i <= b; i++) if (chat[i] && !chat[i].is_system) chat[i].na_hide = true;
+    await slash(`/hide ${a}-${b}`);
+}
+
+export async function openHideRange() {
+    const c = ctx();
+    const chat = c.chat || [];
+    const last = lastIndex();
+    if (last < 0) return toastr.info('메시지가 없습니다.');
+    const total = last + 1, bnd = getMeta()?.boundary ?? -1;
+    const pct = i => `${(i / total * 100).toFixed(2)}%`;
+    const runs = [];
+    for (const i of hiddenIndexes()) { const r = runs[runs.length - 1]; r && r[1] === i - 1 ? r[1] = i : runs.push([i, i]); }
+    const field = (label, cls) => `<label><small>${label}</small><span><i>#</i><input type="text" inputmode="numeric" class="na_hr_in ${cls}"></span></label>`;
+    const $root = $(`
+      <div class="na_popup na_v2 na_uh2 na_hr">
+        <div class="na_v2_title"><b>번호로 숨기기</b><small>선택한 메시지를 모델에게 보내지 않음</small></div>
+        <div class="na_v2_card na_uh2_map">
+          <div class="na_uh2_count"><b class="na_hr_n">0</b><span>개 선택 · 전체 ${fmt(total)}개</span></div>
+          <div class="na_uh2_bar">
+            <div class="na_uh2_track">${runs.map(([a, b]) => `<span style="left:${pct(a)};width:${pct(b - a + 1)}"></span>`).join('')}</div>
+            <div class="na_uh2_sel" hidden></div>
+          </div>
+          <div class="na_uh2_axis"><span>#0</span>${bnd >= 0 && bnd < last ? `<span>경계선 #${bnd}</span>` : ''}<span>#${last}</span></div>
+        </div>
+        <div class="na_uh2_range">
+          ${field('부터', 'na_hr_from')}
+          <svg class="na_uh2_arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          ${field('까지', 'na_hr_to')}
+        </div>
+        <div class="na_v2_card na_hr_pv" hidden></div>
+        <div class="na_uh2_warn" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>아카이브에 없는 범위입니다. 숨기면 모델이 못 봅니다.</span></div>
+        <button type="button" class="na_v2_btn primary wide na_uh2_go"></button>
+      </div>`);
+    // one number alone means that message; null while nothing usable is typed
+    const range = () => {
+        const [x, y] = ['.na_hr_from', '.na_hr_to'].map(s => parseInt($root.find(s).val(), 10));
+        const ns = [x, y].filter(n => Number.isFinite(n) && n >= 0);
+        if (!ns.length || Math.min(...ns) > last) return null;
+        return [Math.min(...ns), Math.min(Math.max(...ns), last)];
+    };
+    const line = i => {
+        const x = chat[i], g = globalSettings();
+        const text = (cleanMessage(x?.mes, { ...g, stripTags: true }) || String(x?.mes || '')).replace(/[*_`#]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 160);
+        return `<div class="na_hr_m"><span>#${i}</span><p><b>${esc(x?.name || '')}</b> ${esc(text)}</p></div>`;
+    };
+    const draw = () => {
+        const r = range(), [a, b] = r || [0, -1];
+        const open = chat.slice(a, b + 1).filter(x => x && !x.is_system).length;
+        $root.find('.na_hr_n').text(fmt(open));
+        $root.find('.na_uh2_sel').prop('hidden', !r).css({ left: pct(a), width: pct(Math.max(1, b - a + 1)) });
+        $root.find('.na_hr_pv').prop('hidden', !r).html(!r ? '' : line(a) + (b - a > 1 ? `<div class="na_hr_gap">${fmt(b - a - 1)}개 더</div>` : '') + (b > a ? line(b) : ''));
+        $root.find('.na_uh2_warn').prop('hidden', !(open && chat.some((x, i) => i > bnd && i >= a && i <= b && !x?.is_system)));
+        const name = a === b ? `#${a}` : `#${a} – #${b}`;
+        $root.find('.na_uh2_go').prop('disabled', !open).text(!r ? '번호 입력' : open ? `${name} · ${fmt(open)}개 숨기기` : '이미 숨긴 범위');
+        return { r, open, name };
+    };
+    $root.find('input').on('input change', draw);
+    $root.find('.na_uh2_go').on('click', async function () {
+        const { r, open, name } = draw();
+        if (!r || !open) return;
+        $(this).prop('disabled', true);
+        await hideRange(...r);
+        toastr.success(`${name} 숨김 (${fmt(open)}개)`);
+        refreshStatus();
+        $root.closest('dialog').find('.popup-button-ok').trigger('click');
+    });
+    draw();
+    await c.callGenericPopup($root, c.POPUP_TYPE.TEXT, '', { wide: false, okButton: '닫기' });
+}
 
 export async function openUnhide() {
     const c = ctx();
@@ -92,7 +180,8 @@ export async function openUnhide() {
     $root.find('.na_uh2_go').on('click', async () => {
         const [a, b, n] = count();
         if (!n) return;
-        await c.executeSlashCommandsWithOptions(`/unhide ${a}-${b}`, { handleParserErrors: true, handleExecutionErrors: true });
+        for (let i = a; i <= b; i++) if (c.chat[i]) delete c.chat[i].na_hide;
+        await slash(`/unhide ${a}-${b}`);
         toastr.success(`#${a} ~ #${b} 숨김 해제 (${n}개)`);
         refreshStatus();
         $root.closest('dialog').find('.popup-button-ok').trigger('click');
@@ -116,10 +205,9 @@ export async function applyHide({ silent = false } = {}) {
     await saveMeta();
     const hideEnd = m.boundary - Math.max(0, Number(m.keep) || 0);
     const last = lastIndex();
-    const run = cmd => ctx().executeSlashCommandsWithOptions(cmd, { handleParserErrors: true, handleExecutionErrors: true });
-    // only up to the boundary: everything after it is shown again
-    if (hideEnd >= 0) await run(`/hide 0-${Math.min(hideEnd, last)}`);
-    if (hideEnd + 1 <= last) await run(`/unhide ${Math.max(0, hideEnd + 1)}-${last}`);
+    // only up to the boundary: everything after it is shown again, except what was hidden by number
+    if (hideEnd >= 0) await slash(`/hide 0-${Math.min(hideEnd, last)}`);
+    for (const [a, b] of openRuns(ctx().chat, Math.max(0, hideEnd + 1), last)) await slash(`/unhide ${a}-${b}`);
     syncPanel();
     if (!silent) toastr.success(hideEnd >= 0 ? `#0 ~ #${hideEnd} 숨김 · #${hideEnd + 1}부터 보임 (마지막 ${m.keep}개 남김)` : '숨길 메시지가 없어서 모두 보이게 했어요');
 }
