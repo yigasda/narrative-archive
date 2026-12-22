@@ -260,7 +260,7 @@ export async function compressDraft(args) {
     if (named.titleError) toastr.warning(`제목을 새로 짓지 못해서 처음 제목을 그대로 뒀어요 (${named.titleError})`, '형식 검사', { timeOut: 6000 });
     if (!countCheckOn()) return named;
     const out = await checkCounts(named, { m: args.m, memo: args.memo });
-    if (out.countFixed) toastr.info(`섹션 ${out.countFixed}개가 불릿·단어·엠대시·-ing·제목 규칙을 넘어서 그 섹션만 다시 고쳐 받았어요${out.countLeft ? ` · ${out.countLeft}개는 아직 넘어요` : ''}`, '형식 검사', { timeOut: 5000 });
+    if (out.countFixed) toastr.info(`섹션 ${out.countFixed}개가 불릿·단어·괄호 대사·엠대시·-ing·제목 규칙을 넘어서 그 섹션만 다시 고쳐 받았어요${out.countLeft ? ` · ${out.countLeft}개는 아직 넘어요` : ''}`, '형식 검사', { timeOut: 5000 });
     else if (out.countLeft) toastr.warning(`섹션 ${out.countLeft}개가 규칙을 넘는데 고친 답이 더 낫지 않아서 그대로 뒀어요${out.countError ? ` (${out.countError})` : ''}`, '형식 검사', { timeOut: 6000 });
     return out;
 }

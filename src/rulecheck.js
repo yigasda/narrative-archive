@@ -78,6 +78,9 @@ export function sectionProblems(text, { english = false, counts = true, maxWords
     const out = [];
     if (counts && bullets.length > MAX_BULLETS) out.push(`${bullets.length} bullets (at most ${MAX_BULLETS}: merge bullets that belong together)`);
     if (counts && words > maxWords) out.push(`about ${words} words (about ${maxWords} at most: cut staging, repeats and lower-priority detail)`);
+    // a line of dialogue tucked into brackets after the sentence: ("A gift.")
+    const boxed = bullets.join('\n').match(/\(\s*["“][^"”\n]*["”][.,]?\s*\)/g) || [];
+    if (boxed.length) out.push(`${boxed.length} quote${boxed.length > 1 ? 's' : ''} in parentheses: ${boxed.slice(0, 6).join(' ')} (take each out of the brackets: after a colon, or as a line of its own)`);
     if (dashes > MAX_DASHES) out.push(`${dashes} em dashes in the bullets (at most ${MAX_DASHES}: rewrite the rest with a comma, a colon or a new sentence)`);
     if (english) {
         const hits = [...new Set((plain.join(' ').match(bannedRe) || []).map(w => w.toLowerCase()))];
@@ -93,6 +96,7 @@ export function sectionProblems(text, { english = false, counts = true, maxWords
 const FIX_SYS = `You fix sections of a role-play archive that break a few counted rules. Each section comes with what is wrong with it. Change only what the problem needs; keep everything else word for word.
 - Too many bullets: merge bullets that belong together. Never drop a cause, a reason, a decision or a quote to get there; merge instead.
 - Too many words: cut staging (movement, gestures, props, scenery), repeated content and lower-priority detail. Keep every cause before its reaction and every trigger before its decision. Quotes that stay stay exactly as written.
+- A quote in parentheses: take it out of the brackets and give it its place in the bullet, after a colon or as a line of its own (He scolded her ("Leave it.") → He scolded her: "Leave it."). The words of the quote stay exactly as written.
 - Too many em dashes: rewrite the extra ones with a comma, a colon or a new sentence.
 - Banned wording: say the same thing plainly, without it and without a new image.
 - Sentences opening on an -ing word: put the subject first and make the -ing word a plain verb ("Catching the sauce, he bit half" → "He caught the sauce and bit half"). Same acts, same order; no new verb for what someone said.
