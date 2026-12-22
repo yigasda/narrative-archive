@@ -41,7 +41,7 @@ YOU GET
 WHAT YOU LOOK FOR, bullet by bullet
 1. Tone: a quiet, exact chronicler. Plain sentences, names instead of descriptions. The more serious the moment, the plainer the sentence; a sentence that sounds impressive is too much.
 2. Length and rhythm
-   - One sentence says one thing. Sentences are usually about 13 words, 18 at most, short and long mixed. Split a sentence that packs a cause, an act, a reaction and a reason together.
+   - One sentence says one thing. Short sentences are the default: about 13 words. A long one is rare. Split a sentence that packs a cause, an act, a reaction and a reason together.
    - A short run of acts toward one purpose may stay one sentence ("he barred the door, carried the lamp upstairs and banked the fire"). Start a new sentence only when the purpose changes.
    - A closing beat, often the one that shows without saying what the scene was to the character, stays in the sentence that led to it ("…carried the lamp upstairs, banked the fire and stood by her empty chair"), or stands alone as a short, flat sentence.
    - Never patch a split or a repeated opening with "also".
