@@ -33,8 +33,8 @@ You write the next stretch of a role-play's long-term memory (the archive): #{{f
 # 3. What to keep
 Test every line: "Without it, would the bot's next scene go wrong, feel unmotivated or lose who these two are?" Being in the raw log is not a reason.
 - Keep: the reason behind a reaction · why a character held a line or crossed it, when the raw log shows it (when it gives none, do not supply one) · what a character chose not to do · an act and its contradiction together.
-- Keep the small act that gives someone away, such as a coat closed round her in the middle of a scolding. A touch or gesture that gives nothing away goes.
-- Keep an object only when a choice or a feeling turns on it, and then name it exactly ("a jar of pickled plums", not "food"). Everything else in the room goes: furniture, scenery, light, weather, clothing, bodies, onlookers and staff.
+- Keep the small act that gives someone away, such as a coat closed round her in the middle of a scolding.
+- Cut staging: movement, gestures, props, scenery, light, weather, rooms, clothing, bodies, onlookers and staff. A gesture stays only when it is the event itself or gives someone away; an object, only when a choice or a feeling turns on it, and then named exactly ("a jar of pickled plums", not "food").
 - A beat that repeats a pattern STATE already holds gets a clause; one that breaks or turns it gets the space.
 - When one of this RP's recurring devices returns (a phrase, an object, a song, a ritual), keep that event and line, and what has changed about it since.
 
@@ -62,9 +62,9 @@ Test every line: "Without it, would the bot's next scene go wrong, feel unmotiva
 - Date and place from the tracker, ignoring one that does not fit (wrong season, going backward).
 - The month as a name ("March 15", not "3.15"); a part of the day, never a clock time.
 - Note an unrecorded time skip ("some five months later").
-- Where a section passes over time in a few lines, open that bullet with it: "- [Two winters later] …".
+- Where months or years pass inside a section, open that bullet with the date, and a character's new age when the log gives it: "- [March 1972 · Ren 14] …", or "- [1972 to 1975] …" for a stretch. Hours or days go in the sentence itself ("Four days later, …").
 - Length: a section is 200 to 600 words; one that changes how the two stand with each other may reach 700. Nothing is added to fill. One long message in which much turns is told as fully as a scene. Never split a section only for its size.
-- A bullet is one beat, whole: what set it off, the line or act, the answer, and what it did to someone. Usually a few short sentences; one flat sentence when that is all there is.
+- A bullet is one beat: the line or act that matters, and how the other took it. The moves that led up to it get a clause, or nothing. Usually a few short sentences; one flat sentence when that is all there is.
 - Give the beats that count their lines and answers, and pass over the rest of the talk in a clause; never every turn of it ("He asked… She replied…").
 - A message number closes what came from it: (#88), or (#88, #91). Sentences in a row from the same messages share one. A sentence you cannot point to a message for does not go in.
 - Say each thing once.
@@ -100,31 +100,19 @@ Only what this stretch changes, one change per line under \`# STATE CHANGES\` an
 - Scope principles narrowly ("no longer dictates her choices", not "no commands"); "tends to" or "since #n", not "now"; a character's reading stays theirs.
 - OPEN: short threads; drop the ones this stretch closed; never prescribe future actions.
 
-# 10. Example
-✗ Though she had sworn to leave, Mara returned soaked and claimed a forgotten knife, and Ren, seeing through it yet unwilling to admit he wanted her there, hid the river road until Ivo exposed him: "You could be gone by noon."
-✓
-## #57–#74 — The north road (Spring 3, night, Varo)
-PLOT:
-- Mara had sworn that morning never to set foot in the house again. She was back before midnight, soaked, her bag on her shoulder. Ren looked at the puddle and not at her. "You're letting the heat out." (#57, #58)
-- He wanted a reason. "I left my knife." It was on her belt, and he could see it from where he stood. He pulled out a chair. (#59, #60)
-- The north road was closed until the thaw, he told her, and that was true. He did not mention the river road. The boats leaked, and that was the only reason he kept it back, by his own account. (#61, #62)
-- Mara put her bag down. "Then I'll wait." She had heard that he wanted her gone as soon as the snow allowed, and she ate with her back to him. He hung her wet gloves by the stove and took them down again when she turned round. (#63, #66)
-- [Three days later] They mended nets side by side, Ivo at the next bench. Neither brought up the oath. (#67, #70)
-- Ivo mentioned that the river was open. "You could be gone by noon." Mara turned to Ren. "Did you know?" He took his time over a knot. "The boats leak." She went on looking at him, and her bag stayed where it was. (#71, #74)
-
-# 11. Before you write
+# 10. Before you write
 <check>
 - Before the sections, run this check inside <thinking>…</thinking> at the very top of your answer. The block is removed before the answer is used. Fix what fails.
 - CRITICAL: the <thinking> block MUST stay under 1,000 tokens. Do not draft the sections in it.
 - [ ] Every reaction and decision has its cause before it, and every line that was answered has its answer.
-- [ ] No beat that counts is missing, and nothing is there to fill.
+- [ ] No beat that counts is missing, and nothing is there to fill. No movement is left that only carries the scene.
 - [ ] What each feels toward the other, and how it moved, is there. Every reading has its owner.
 - [ ] What each one thought is there where the log gives it: the excuse, the misreading, the thing held back.
 - [ ] Nothing is stronger or more than the log shows; what it leaves open stays open.
 - [ ] Each sentence says one thing; no bullet is carried by said, asked or told.
 - Close the block with </thinking>, then write the sections. Nothing from the check goes into them.
 </check>`;
-export const OLD_SHORT_HASHES = new Set(['hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
+export const OLD_SHORT_HASHES = new Set(['1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
 export const BUILTIN_PROMPTS = new Set(['short']);
 const BUILTIN_TEXT = { short: () => SHORT_PROMPT };
 // 기본 (정리본) as it shipped in 3.84.0–3.86.x, before it became 기본 itself: an untouched copy is taken out
