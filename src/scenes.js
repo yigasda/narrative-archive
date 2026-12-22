@@ -423,8 +423,10 @@ Nothing else.`;
 // a change list as models write its heading ("## STATE CHANGES", "**STATE CHANGES**", "STATE CHANGES:"), made "# STATE CHANGES"
 export const normalChangeHeads = t => String(t || '').replace(/^[ \t]*(?:#{1,6}[ \t]*)?\**[ \t]*(STATE|OPEN)[ \t]+CHANGES[ \t]*\**[ \t]*:?[ \t]*\**[ \t]*$/gim, (_, k) => `# ${k.toUpperCase()} CHANGES`);
 
+// 기본's "# 9. STATE and OPEN changes": 장면별 and 작업실 ask for those lists on their own (STATE_SYS), so a scene goes without it (1.0.26)
+const STATE_RULES = /\n# \d+\. STATE and OPEN changes\n[\s\S]*?(?=\n# \d+\. )/;
 // the compress instruction as <rules>: the raw log and STATE are sent apart from it
-export const rulesText = (p, from, to) => fillPrompt(p.text, { raw: '(given above in <raw_log>)', state: '(given above in <current_state>)', from: String(from), to: String(to), last_section: '', archive: '', recent: '' })
+export const rulesText = (p, from, to) => fillPrompt(p.text.replace(STATE_RULES, ''), { raw: '(given above in <raw_log>)', state: '(given above in <current_state>)', from: String(from), to: String(to), last_section: '', archive: '', recent: '' })
     .replace(/<raw_log[^>]*>\s*\(given above in <raw_log>\)\s*<\/raw_log>\s*/, '').replace(/<current_state>\s*\(given above in <current_state>\)\s*<\/current_state>\s*/, '');
 
 // the rules without their closing "# N. Before you write" section, and that section ('' when the template has none)
