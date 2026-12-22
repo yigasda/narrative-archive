@@ -471,9 +471,9 @@ export const weightOf = note => { const w = (String(note || '').match(/^[\s*_]*[
 export const markedWeight = note => (/^[\s*_]*[[(]\s*(minor|usual|major)\s*[\])]/i.test(String(note || '')) ? weightOf(note) : '');
 // the last lines a scene's request ends on: this scene's own length, not three to choose from
 export const WEIGHT_LINE = {
-    minor: 'THIS SCENE IS MINOR: ABOUT 140 WORDS.',
-    usual: 'THIS SCENE IS A USUAL ONE: ABOUT 300 WORDS.',
-    major: 'THIS SCENE IS NARRATIVELY IMPORTANT: ABOUT 450 WORDS, UP TO 800.',
+    minor: 'THIS SCENE IS MINOR: ABOUT 100 WORDS.',
+    usual: 'THIS SCENE IS A USUAL ONE: ABOUT 250 WORDS.',
+    major: 'THIS SCENE IS NARRATIVELY IMPORTANT: ABOUT 300 WORDS, UP TO 700.',
 };
 // the instruction's closing part for one scene. A scene the user marked in the list gets its own length in place of the
 // general length line (usually 250, minor 100, important 450 to 800). A closing part without that line (an instruction of the user's own) is left as it is
