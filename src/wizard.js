@@ -287,7 +287,10 @@ export async function gradeSections(c, g, text, { only = null, have = [], onStep
     const blocks = gradeBlocks(text), old = new Map(have.map(x => [x.key, x]));
     const todo = blocks.filter(b => !only || only.includes(b.key));
     const got = new Map();
-    for (const [k, b] of todo.entries()) { onStep(k, todo.length); got.set(b.key, await gradeSection(c, g, b, blocks[blocks.indexOf(b) - 1] || null)); }
+    const sofar = () => blocks.map(b => got.get(b.key) || (todo.includes(b) ? null : old.get(b.key))).filter(Boolean);
+    // onStep(done, total, list so far): before the first section, then after each one, so the window can show them as they come (1.0.101)
+    onStep(0, todo.length, sofar());
+    for (const [k, b] of todo.entries()) { got.set(b.key, await gradeSection(c, g, b, blocks[blocks.indexOf(b) - 1] || null)); onStep(k + 1, todo.length, sofar()); }
     return blocks.map(b => got.get(b.key) || old.get(b.key)).filter(Boolean);
 }
 export const gradeClean = x => !x.error && /^\s*문제 없음\.?\s*$/.test(x.text);
@@ -448,7 +451,7 @@ export async function quickCompress() {
         toastr.info(`확인할 게 있어서 추가 창을 열어요 · ${res.why.join(' · ')}`, '바로 넣기', { timeOut: 8000 });
     }
     const later = globalSettings().quickGrade && !gradeNow
-        ? gradeSections(c, g, text).then(list => ({ sectionGrades: list }), e => ({ grade: String(e?.message || e), gradeError: true }))
+        ? (() => { const live = { onStep: null }; const run = gradeSections(c, g, text, { onStep: (...a) => live.onStep?.(...a) }).then(list => ({ sectionGrades: list }), e => ({ grade: String(e?.message || e), gradeError: true })); run.live = live; return run; })()
         : null;
     await openAppend({ text, end: guessEndNumber(text) ?? upto, expectTo: upto, ...(later ? { gradeLater: later } : r.sectionGrades ? { sectionGrades: r.sectionGrades } : joinGrades(r.grades)) });
     if ((getMeta().boundary ?? -1) >= upto) { delete getMeta().pendingDraft; await saveMeta(); }

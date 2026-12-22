@@ -644,19 +644,27 @@ export async function openAppend(prefill = {}) {
     // 섹션별 채점 (1.0.98): one row a section. A section that could not be graded keeps its reason, and 다시 채점 sends only those again
     let sectionGrades = [];
     const gradeClean = x => !x.error && /^\s*문제 없음\.?\s*$/.test(x.text);
-    const showSections = list => {
+    // run: { done, total } while sections are still being graded — the head counts them, and the rows fill in one by one
+    const showSections = (list, run = null) => {
         sectionGrades = list;
         const bad = list.filter(x => !gradeClean(x)), failed = list.filter(x => x.error);
-        const head = `<div class="na_ai_box_head"><i class="fa-solid fa-clipboard-check"></i> 원문 대조 <span class="na_dim">· 섹션 ${list.length}개${bad.length ? ` 중 ${bad.length}개 확인` : ' 모두 일치'}</span></div>`;
+        // sections that do not match the log, and sections that could not be graded, counted apart
+        const off = bad.length - failed.length, tally = `${off ? ` · ${off}개 불일치` : ''}${failed.length ? ` · ${failed.length}개 실패` : ''}`;
+        const head = run
+            ? `<div class="na_ai_box_head"><i class="fa-solid fa-spinner fa-spin"></i> 원문 대조 <span class="na_dim">· ${run.done}/${run.total}${tally}</span></div>`
+            : `<div class="na_ai_box_head"><i class="fa-solid fa-clipboard-check"></i> 원문 대조 <span class="na_dim">· 섹션 ${list.length}개${tally || ' · 모두 일치'}</span></div>`;
         const rows = bad.map(x => `<div class="na_grade_sec${x.error ? ' err' : ''}"><b>#${x.from}–#${x.to}</b>${x.error ? `<span class="na_grade_err">채점 실패 · ${esc(x.text)}</span>` : driftHtml(x.text, m)}</div>`).join('');
         const found = bad.filter(x => !x.error).map(x => `[#${x.from}–#${x.to}]\n${x.text}`).join('\n\n');
         $root.find('.na_grade_out').prop('hidden', false).toggleClass('na_ai_ok', !bad.length)
-            .html(bad.length ? `${head}${rows}${failed.length ? `<button type="button" class="na_ck_btn na_grade_again">실패한 섹션 ${failed.length}개 다시 채점</button>` : ''}${found ? gradeFix(found) : ''}` : '<i class="fa-solid fa-circle-check"></i> 원문 대조: 모든 섹션이 원문과 일치합니다');
+            .toggleClass('na_ai_ok', !run && !bad.length)
+            .html(run ? `${head}${rows}` : bad.length ? `${head}${rows}${failed.length ? `<button type="button" class="na_ck_btn na_grade_again">실패한 섹션 ${failed.length}개 다시 채점</button>` : ''}${found ? gradeFix(found) : ''}` : '<i class="fa-solid fa-circle-check"></i> 원문 대조: 모든 섹션이 원문과 일치합니다');
     };
     // only: the keys to grade again (null = every section in the box as it stands now)
     const regrade = async ($btn, only) => {
         const { gradeSections } = await import('./wizard.js');
-        const list = await withSpinner($btn, '대조하는 중', () => gradeSections(c, globalSettings(), $ta.val(), { only, have: sectionGrades }));
+        const have = sectionGrades;
+        const list = await withSpinner($btn, '대조하는 중', () => gradeSections(c, globalSettings(), $ta.val(), { only, have, onStep: (done, total, sofar) => showSections(sofar, { done, total }) }));
+        if (list === null) sectionGrades = have;
         if (list === null) return;
         if (!list.length) return toastr.info('번호가 붙은 섹션(## #시작–#끝)이 있어야 원문과 맞춰 볼 수 있어요.');
         showSections(list);
@@ -675,7 +683,8 @@ export async function openAppend(prefill = {}) {
     // still running when the window opens: the box says so and fills in when the verdict comes
     if (pre.gradeLater && !restored) {
         $root.find('.na_grade_out').prop('hidden', false).removeClass('na_ai_ok')
-            .html('<div class="na_ai_box_head"><i class="fa-solid fa-spinner fa-spin"></i> 원문과 대조하는 중 <span class="na_dim">· 기다리지 않고 추가해도 돼요</span></div>');
+            .html('<div class="na_ai_box_head"><i class="fa-solid fa-spinner fa-spin"></i> 원문 대조 <span class="na_dim">· 기다리지 않고 추가해도 돼요</span></div>');
+        if (pre.gradeLater.live) pre.gradeLater.live.onStep = (done, total, sofar) => { if ($root.closest('body').length) showSections(sofar, { done, total }); };
         pre.gradeLater.then(r => { if (!$root.closest('body').length) return; if (r.sectionGrades) showSections(r.sectionGrades); else showGrade(r.grade, r.gradeError); });
     }
     if (restored) {
