@@ -58,7 +58,7 @@ DO NOT REPORT
 - the summary being shorter than the log: shortening is its job
 - STATE and OPEN facts that come from before this log (they carry over from the archive); only check what they say about events in this log
 - a 지어냄 you are not sure about after reading the log again
-- anything in BEFORE, and a name, object or fact the SUMMARY carries over from BEFORE (a "plum tart" named there and only called "the pastry" in the RAW LOG is not wrong)
+- anything in BEFORE, and a name, object or fact the SUMMARY carries over from BEFORE
 
 OUTPUT: Korean, one bullet per problem, most serious first, exactly like this
 - 지어냄: <what is wrong> (#<message number>)
