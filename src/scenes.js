@@ -329,8 +329,13 @@ export async function detectScenes(items, g, onStep = () => {}) {
     }
     return list.length > 1 || items.length <= sceneSize() * 1.5 ? list : null;
 }
-// scene starts → item groups: a start on a bot reply moves back to the user turn it answers, a scrap of a few messages
-// joins the scene before it (the section writer can still split it off), a scene far over the size is cut at a user turn
+// scene starts → item groups: a start on a bot reply moves back to the user turn it answers, a short scene joins the scene
+// before it (the section writer can still split it off), a scene far over the size is cut at a user turn.
+// Short: under SHORT_SCENE messages. The divider cuts the same stretch whole one time and in two the next; joining here
+// makes the list come out the same (1.0.116). Eight, not ten (the low end the divider is told): a scene of eight that
+// opens a year later came without its "!" and must not be joined. A scrap under 5 may fill the scene before it up to 1.5
+// sizes, as before; a longer short scene only up to one size, so that a row of short scenes does not roll up into one
+export const SHORT_SCENE = 8;
 export function chunksFromStarts(items, starts, { size = sceneSize(), exact = false, chat = ctx().chat || [] } = {}) {
     const idx = new Map(items.map((x, k) => [x.i, k]));
     const back = k => (!exact && k > 0 && !chat[items[k].i]?.is_user && chat[items[k - 1].i]?.is_user ? k - 1 : k);
@@ -343,7 +348,8 @@ export function chunksFromStarts(items, starts, { size = sceneSize(), exact = fa
     const max = Math.round(size * 1.5);
     const merged = [];
     for (const gr of groups) {
-        if (merged.length && gr.length < 5 && !kept.has(gr[0].i) && merged[merged.length - 1].length + gr.length <= max) merged[merged.length - 1] = merged[merged.length - 1].concat(gr);
+        const room = gr.length < 5 ? max : size;
+        if (merged.length && gr.length < SHORT_SCENE && !kept.has(gr[0].i) && merged[merged.length - 1].length + gr.length <= room) merged[merged.length - 1] = merged[merged.length - 1].concat(gr);
         else merged.push(gr);
     }
     const out = [];
