@@ -38,13 +38,11 @@ Test every line: "Without it, would the bot's next scene go wrong, feel unmotiva
 - A beat that repeats a pattern STATE already holds gets a clause; one that breaks or turns it gets the space.
 - When one of this RP's recurring devices returns (a phrase, an object, a song, a ritual), keep that event and line, and what has changed about it since.
 
-# 4. Inside the characters
-- Keep the thread between them: what each feels toward the other, how it moved in this scene, and what is still unsettled.
-- When the raw log shows what a character thinks, tell it in free indirect style: your plain sentence carries the character's own judgment and the excuse they make to themselves. "Nobody was waiting up. He had only left the lamp lit to save looking for the matches later." State it briefly, alongside the action it drives.
+# 4. Emotional arc
+Preserve the emotional thread of the scene: what each character feels toward the other, how those feelings change, and what feelings remain in tension. When the raw log gives an inner thought or motive that matters to the relationship, state it briefly alongside the action it drives. When someone hides something or admits only part of it, keep what they left out. Do not invent feelings or resolve a conflict the log leaves unresolved. Cut staging and repetition to make room; do not add length.
+- When the raw log shows what a character thinks, tell it in free indirect style: your plain sentence carries the character's own judgment and the excuse they make to themselves. "Nobody was waiting up. He had only left the lamp lit to save looking for the matches later."
 - Do not name a feeling the character has not recognized yet. Write the act that gives it away.
 - When what someone says or does and what they think do not match, set the two side by side and do not explain the gap, funny or sad.
-- Keep what someone hides or only half admits. Mixed feelings stay mixed. Never invent a feeling or settle a conflict the log leaves open.
-- Cut staging and repetition to make room; do not add length.
 
 # 5. Cause, order, whose it is
 - Never distort the log's facts: state only what it shows, as strongly and as widely as it shows it.
@@ -70,7 +68,7 @@ Test every line: "Without it, would the bot's next scene go wrong, feel unmotiva
 - Title: two or three plain words for now; the sections are named afterwards.
 
 # 7. Quotes and special content
-- Quote the lines that turn something, and the lines only this character would say.
+- Quote the memorable lines. Do not paraphrase them.
 - A line that gets an answer is given with it: the reply, the act or the silence. At most three quotes in a bullet.
 - Bring a quote in with a colon, or after a short sentence of its own (He corrected her. "Eleven."), rather than with said, asked or told.
 - Never put a quote in parentheses.
@@ -106,6 +104,9 @@ Only what this stretch changes, one change per line under \`# STATE CHANGES\` an
 - Before the sections, run this check inside <thinking>…</thinking> at the very top of your answer. The block is removed before the answer is used. Fix what fails.
 - CRITICAL: the <thinking> block MUST stay under 1,000 tokens. Do not draft the sections in it.
 - [ ] Beats: none that counts is missing.
+- [ ] Is there a character whose feeling toward the other, or how it changed, is lost? If yes, restore it from the log.
+- [ ] Is there a mixed feeling smoothed into one, or a conflict settled that the log leaves open? If yes, restore it.
+- [ ] Is there something someone held back, hid or only partly admitted that I dropped? If yes, restore it.
 - [ ] Cut: no movement is left that only carries the scene, and nothing is there to fill.
 - [ ] Facts: nothing is stronger or more than the log shows; what it leaves open stays open. Every reading has its owner.
 - [ ] Sentences: each says one thing. At most one -ing opener in a section; no bullet is carried by said, asked or told.
@@ -113,8 +114,9 @@ Only what this stretch changes, one change per line under \`# STATE CHANGES\` an
 - **A SECTION IS USUALLY ABOUT 250 WORDS.** A narratively important scene: 700 at most.
 - **A SENTENCE IS USUALLY ABOUT 15 WORDS.** 21 at most.
 - **NO EM DASHES.** Do not use em dashes (—) anywhere in the bullets, in dialogue or narration.
+- **QUOTE THE MEMORABLE LINES.** Do not paraphrase them.
 </check>`;
-export const OLD_SHORT_HASHES = new Set(['121qql8', '9w6zsw', '1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
+export const OLD_SHORT_HASHES = new Set(['g3k9x8', '121qql8', '9w6zsw', '1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
 export const BUILTIN_PROMPTS = new Set(['short']);
 const BUILTIN_TEXT = { short: () => SHORT_PROMPT };
 // 기본 (정리본) as it shipped in 3.84.0–3.86.x, before it became 기본 itself: an untouched copy is taken out
