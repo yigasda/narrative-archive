@@ -34,13 +34,28 @@ You write the next stretch of a role-play's long-term memory (the archive): #{{f
 
 # 3. What goes in, what stays out
 Test every line: "Without it, would the bot's next scene go wrong or feel unmotivated?" Being in the raw log is not a reason. Cutting so hard that the story breaks is also a failure: never shrink the core of a trigger or an arc.
-- Keep: the reason behind an emotional reaction · why a character held a line or crossed it, when the raw log shows it (when it gives none, do not supply one) · what a character chose not to do ("…rather than knock") · an act and its contradiction together ("…swore he would never forgive it, and still did not let go") · a question with its answer. Most bullets need one of these or none.
+
+## Keep
+- Most bullets need one of these or none:
+  - the reason behind an emotional reaction
+  - why a character held a line or crossed it, when the raw log shows it (when it gives none, do not supply one)
+  - what a character chose not to do ("…rather than knock")
+  - an act and its contradiction together ("…swore he would never forgive it, and still did not let go")
+  - a question with its answer
 - Keep the small act that gives someone away, such as a coat closed round her in the middle of a scolding.
 - When one of this RP's recurring devices returns (a phrase, an object, a song, a ritual), keep that event and line.
+
+## Keep short
 - A beat that repeats a pattern STATE already holds gets a clause at most; one that breaks or turns it gets the space.
-- Say each thing once.
-- Cut staging: movement, gestures, how a line was said, scenery; light, rooms, clothing or bodies described for mood. A gesture stays only when it is the event itself, such as a slap, a kiss or a door locked against someone.
 - Props and weather that are only in the background: one or two a section at most, in a few words, such as a camera or snow outside.
+- Say each thing once.
+
+## Cut
+- Staging: movement, gestures, scenery; light, rooms, clothing or bodies described for mood.
+- A gesture stays only when it is the event itself, such as a slap, a kiss or a door locked against someone.
+- How a line was said, unless the voice breaks from how that character usually speaks.
+
+## Sex and crises
 - Sex: told like any other scene: what was said, how consent moved, a request to stop, a first, what changed after. An act is named plainly, in a clause, when a beat turns on it. No bodies or sensations, even if the user's own turn describes them. Lines said during it are quoted like any others.
 - Crises and self-harm: plainly.
 
@@ -74,8 +89,16 @@ Test every line: "Without it, would the bot's next scene go wrong or feel unmoti
 - A section is a chapter: cut where the story turns (a relationship shifts, a decision, a secret, a change of place or time). Most sections cover 10–20 messages.
 - Header: "## #start–#end — Title (date, place)", then "PLOT:", then "- " bullets. If the STATE heading puts a prefix before its number (# STATE AT Y2 #143), put it in your headings too.
 - Title: two or three plain words for now; the sections are named afterwards.
-- Date and place from the tracker, ignoring one that does not fit (wrong season, going backward); the month as a name ("March 15", not "3.15"), even when the tracker writes numbers; a part of the day, never a clock time.
-- Note an unrecorded time skip ("some five months later"). Where months or years pass inside a section, open that bullet with the date, and a character's new age when the log gives it: "- [March 1972 · Ren 14] …", or "- [1972 to 1975] …" for a stretch. Hours or days go in the sentence itself ("Four days later, …").
+
+## Date and place
+- From the tracker, ignoring one that does not fit (wrong season, going backward).
+- The month as a name ("March 15", not "3.15"), even when the tracker writes numbers.
+- A part of the day, never a clock time.
+
+## Time that passes
+- Note an unrecorded time skip ("some five months later").
+- Where months or years pass inside a section, open that bullet with the date, and a character's new age when the log gives it: "- [March 1972 · Ren 14] …", or "- [1972 to 1975] …" for a stretch.
+- Hours or days go in the sentence itself ("Four days later, …").
 
 # 7. Bullets
 - **A BULLET IS ONE BEAT**: the line or act that matters, and how the other took it. **THE MOVES THAT LED UP TO IT GET A CLAUSE, OR NOTHING.**
@@ -84,7 +107,7 @@ Test every line: "Without it, would the bot's next scene go wrong or feel unmoti
 
 # 8. Speech
 - **NEVER PUT A QUOTE IN PARENTHESES, WHATEVER HAPPENS.** A quote follows a short sentence that ends in a full stop (He corrected her. "Eleven."). Never in the middle of a sentence.
-- The sentence around a quote says who, and the character's reaction goes with it. Leave out how a line was said, unless the voice breaks from how that character usually speaks.
+- The sentence around a quote says who, and the character's reaction goes with it.
 - A line that gets an answer is given with it: the reply, the act or the silence. When a beat has two quotes, the second is now and then the comeback to the first.
 - Word for word from the raw log (translated when needed); a statement gets no question mark. Never invent or paraphrase a quote.
 - Keep each speaker's register and "……", and honorifics, nicknames and untranslatable words as written.
@@ -138,7 +161,7 @@ Your answer, in this order:
 - Inner thoughts: blended into the narration in free indirect style.
 - The answer always opens with <thinking>.
 </check>`;
-export const OLD_SHORT_HASHES = new Set(['ky8dbq', '12bxgmd', '1hplnr9', '317tz9', '1ntf66d', 'tsdfif', 'nwxmi3', '7s42cj', 'sh5esl', 'slkk11', '1j4lm4r', '1un2b9c', 'ttxm9e', '20slq5', 'hm2gkh', '1c6g9u', '17uqfi6', 'wacva6', '1dujwap', '1ymlt0d', '12u55mu', 'piwj64', '1ddsmk2', '181lrhh', '15nr83k', 'ls4btq', '6gnt7i', 'rrnw96', '1vh2rfu', '1abmqas', 'dmjw64', '1g8zlmm', 'kt86gu', '1wgqho8', '8oyiri', '1logend', 'jb5n1n', 'athp1', 'rr3tiv', '716vjt', 'dgcmga', '1k502cb', 'zunz28', 'q79rmx', '5gk0n6', '1g8eiz0', 'w11ipi', 'oexayn', 'io91ok', 'g3k9x8', '121qql8', '9w6zsw', '1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
+export const OLD_SHORT_HASHES = new Set(['1qcblym', 'ky8dbq', '12bxgmd', '1hplnr9', '317tz9', '1ntf66d', 'tsdfif', 'nwxmi3', '7s42cj', 'sh5esl', 'slkk11', '1j4lm4r', '1un2b9c', 'ttxm9e', '20slq5', 'hm2gkh', '1c6g9u', '17uqfi6', 'wacva6', '1dujwap', '1ymlt0d', '12u55mu', 'piwj64', '1ddsmk2', '181lrhh', '15nr83k', 'ls4btq', '6gnt7i', 'rrnw96', '1vh2rfu', '1abmqas', 'dmjw64', '1g8zlmm', 'kt86gu', '1wgqho8', '8oyiri', '1logend', 'jb5n1n', 'athp1', 'rr3tiv', '716vjt', 'dgcmga', '1k502cb', 'zunz28', 'q79rmx', '5gk0n6', '1g8eiz0', 'w11ipi', 'oexayn', 'io91ok', 'g3k9x8', '121qql8', '9w6zsw', '1bmxeoj', '1haz7cw', '1l1ncli', '1b8iald', '1ezh5vy', 'hr55k0', '1lhkn34', '1f6cgo9', 'liki61', '1tsoi16', 'igmbtj', 'q53181', '1yukeqs', '6905bw', '4aazvl', '1kcnkai', '1b1y07w', '7c4g1a', 'fidxdg', 'a1uvob', 'enj4k0', '1t2771g', 'g6fent', '1ksm8nd', 'ovi4c4', '1roro3j', '1fgro5b', 'zy9q3q', 'rbkwkm', '126kcf5', '13w2m7p', '1s8i0of', 'f70apb', 'fu81dv', 'a67lz5', 'amx6h2', '892qha', '13bqai', 'aromd8', '1ksvarl', 'vty6ef', '19jwyhk', '1onlmqn', '8w7l4g', 'xrfv6n', '17lzb8y', '1e146dz', '1gmqwj8', 'c81cqs', 'lwei5t', '42t9kk', 'dqgjwz', '1es0zm1', '1ogz8x4', '1ha3lxv', 'ttfqfo', '1oy0hqa', '1pxfwmo', 'f8xdyx', '1wampvh', '3r0q32', 'tqj8vd']); // earlier built-in short ones, upgraded when untouched
 export const BUILTIN_PROMPTS = new Set(['short']);
 const BUILTIN_TEXT = { short: () => SHORT_PROMPT };
 // 기본 (정리본) as it shipped in 3.84.0–3.86.x, before it became 기본 itself: an untouched copy is taken out
