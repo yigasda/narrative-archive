@@ -16,14 +16,16 @@ import { splitTail } from './sections.js';
 
 // the voice rules of the instruction in use: 기본's "# 6.", an older basic's <tone> + <archive_voice>,
 // or 기본's for an instruction that has neither
-// the voice section of a numbered instruction, whatever its number (§8 in 기본)
+// the voice section of a numbered instruction, whatever its number (§9 in 기본)
 const VOICE_TIDY = /^# \d+\. The archive's voice\n([\s\S]*?)\n# \d+\./m;
+// the voice lines that stand in other parts since 1.0.140: how a feeling is told, no summed-up meaning, how a bullet closes
+const VOICE_ELSEWHERE = /^- (?:Let the characters carry the feeling|Never sum up meaning|A short, flat sentence often closes)[^\n]*$/gm;
 const NEVER_PART = /^# \d+\. Never\n([\s\S]*?)\n# \d+\./m;
 export function voiceRules(text) {
     const t = String(text || '');
     const a = VOICE_TIDY.exec(t);
     // what it must never do sits in a part of its own since 1.0.73
-    if (a) return [a[1].trim(), NEVER_PART.exec(t)?.[1].trim()].filter(Boolean).join('\n');
+    if (a) return [a[1].trim(), ...(t.replace(a[0], '').match(VOICE_ELSEWHERE) || []), NEVER_PART.exec(t)?.[1].trim()].filter(Boolean).join('\n');
     const tone = /<tone>[\s\S]*?<\/tone>/.exec(t)?.[0] || '', voice = /<archive_voice>[\s\S]*?<\/archive_voice>/.exec(t)?.[0] || '';
     if (voice) return `${tone}\n\n${voice}`.trim();
     return voiceRules(SHORT_PROMPT);
